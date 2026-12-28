@@ -1,383 +1,51 @@
 <!DOCTYPE html>
-<html lang="ko"><head><meta charset="utf-8">
-<title>유리수 덧셈 뺄셈 풀이</title>
-<meta name="claude:search" content="중1 유리수의 덧셈과 뺄셈을 수직선 위 캐릭터를 돌리고 걷게 하며 이해하고, 한 단계씩 직접 푸는 연습 화면. 절댓값, 뺄셈을 덧셈으로 바꾸기, 정수, 분수와 소수, 혼합 계산, 확인 테스트가 있고 틀리면 어느 단계에서 왜 틀렸는지 바로 알려 준다. 노란 머리띠, 모눈 공책, 수직선 화살표가 있는 밝은 화면. 수학 문제 풀이, 오답 피드백, 온라인 학습지.">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="ko"><head><meta charset="utf-8"><script>
+// 예전에 보낸 단원 링크(/rational-math/?unit=번호)를 유리수 챕터로 이어 줌
+if(/[?&]unit=[0-6](&|$)/.test(location.search))location.replace('rational-add/'+location.search)</script><title>중등 수학</title><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="직접 움직이고 풀면서 배우는 중등 수학. 챕터를 골라 시작하세요.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap">
 <style>
-:root{color-scheme:light;--ink:#17213a;--soft:#4c5872;--sun:#ffd43b;--plus:#1450d2;--minus:#d5330f;--line:#cfd9ea;--go:#17213a;--okbg:#e2edff;--nobg:#ffe9e1}
+:root{color-scheme:light;--ink:#17213a;--soft:#4c5872;--sun:#ffd43b;--plus:#1450d2;--minus:#d5330f}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:#fff;color:var(--ink);font:17px/1.6 "IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;overflow-x:clip;word-break:keep-all}
-button,input{font:inherit;color:inherit}button{cursor:pointer}
-:focus-visible{outline:3px solid var(--plus);outline-offset:2px}
+body{margin:0;background:#fff;color:var(--ink);font:17px/1.6 "IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all}
 .w{max-width:1120px;margin:auto;padding-inline:max(16px,4vw)}
-header{background:var(--sun);padding-top:22px}
-h1{font-size:clamp(28px,5vw,40px);line-height:1.1;margin:0 0 4px}
-header p{margin:0 0 14px}
-nav{display:flex;gap:6px;overflow-x:auto;padding:3px 3px 0}
-nav button{flex:none;min-height:48px;border:0;border-radius:12px 12px 0 0;background:#ffe88c;padding:6px 14px;font-weight:500}
-nav button[aria-current=true]{background:#fff;font-weight:700}
-nav small{font-size:13px;color:var(--soft);margin-left:4px}
-main{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:22px 32px;padding-block:22px 34px}
-#top{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center;justify-content:space-between}
-#top h2{font-size:20px;margin:0}
-.dots{display:flex;flex-wrap:wrap;gap:4px}
-.dots button{width:44px;height:44px;border:2px solid var(--line);border-radius:50%;background:#fff;font-weight:700}
-.dots .d{background:var(--okbg);border-color:var(--plus);color:var(--plus)}
-.dots [aria-current=true]{border-color:var(--ink);background:var(--sun);color:var(--ink)}
-#board{border:2px solid var(--ink);border-radius:14px;padding:18px 18px 20px;min-height:150px;background:#fff linear-gradient(#e8eff9 1px,transparent 1px) 0 0/22px 22px;background-image:linear-gradient(#e8eff9 1px,transparent 1px),linear-gradient(90deg,#e8eff9 1px,transparent 1px);font-size:clamp(20px,3.4vw,27px)}
-.ln{display:flex;flex-wrap:wrap;align-items:center;gap:2px 7px;min-height:58px}
-.ln small{font-size:14px;color:var(--soft);background:#fff;padding:0 6px;border-radius:6px}
-.fr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.15;font-size:.86em}
-.fr i{font-style:normal;padding:0 4px}.fr i+i{border-top:2px solid currentColor}
-.m{display:inline-flex;align-items:center;gap:3px;white-space:nowrap}
-.P{color:var(--plus)}.N{color:var(--minus)}
-.hot{background:var(--sun);border-radius:8px;padding:0 5px}
-#ask{margin-top:16px}
-#ask h3{font-size:20px;line-height:1.4;margin:0 0 10px;outline:0}
-.op{display:flex;flex-wrap:wrap;gap:10px}
-.op button,.go{min-height:52px;border:2px solid var(--ink);border-radius:12px;background:#fff;padding:8px 18px;font-weight:700}
-.op button:hover{background:#fff6cf}
-.op .s{min-width:76px;font-size:26px;line-height:1}
-.op [aria-pressed=true]{background:var(--sun)}
-.op .go,.go{background:var(--go);color:#fff}.op .go:hover{background:#31405f}
-form{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin:0}
-input{width:84px;height:48px;border:2px solid var(--ink);border-radius:10px;background:#fff;text-align:center;font-size:20px;font-weight:700}
-.fi{display:grid;gap:5px;justify-items:center}.fi hr{width:92px;border:0;border-top:3px solid var(--ink);margin:0}
-label{display:flex;align-items:center;gap:8px}
-#fb{margin-top:14px;border-radius:12px;padding:0 16px}
-#fb.ok{background:var(--okbg);padding-block:12px}#fb.no{background:var(--nobg);padding-block:12px}
-#fb b{display:block}#fb.no b.h{color:#a82508}#fb.ok b.h{color:var(--plus)}
-#side h3,footer h2{font-size:18px;margin:0 0 4px}#side p{margin:4px 0 0;color:var(--soft);font-size:15px}
-svg{display:block;width:100%;height:190px}
-footer{background:#eaf2ff;padding-block:28px 40px}
-.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 40px}
-.two p{margin:4px 0 8px}
-footer ul{margin:0;padding:0;list-style:none}footer li{padding:5px 0;border-top:1px solid #bfd0ec}
-.bar{display:grid;grid-template-columns:11em 1fr 3em;gap:10px;align-items:center}.bar span{display:block;height:14px;background:var(--minus);border-radius:4px}.bar b{text-align:right}
-.txt{border:0;background:none;text-decoration:underline;min-height:44px;padding:0}
-@media(max-width:760px){main,.two{grid-template-columns:minmax(0,1fr)}main{gap:14px}.op .w2{flex:1 1 100%}}
-main.wide{grid-template-columns:minmax(0,1fr)}main.wide #side{display:none!important}
-.wide #board{padding:12px 10px}
-.eq{text-align:center;font-size:clamp(24px,5vw,36px);font-weight:700;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:4px 10px;min-height:56px}
-.now{text-align:center;font-size:17px;margin:0;display:flex;justify-content:center;align-items:center;gap:8px;min-height:44px}.now b{font-size:22px}
-#walk{height:auto;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
-.ctl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 28px}.ctl h3{font-size:17px!important;margin:0 0 6px!important}
-.ctl .op button{flex:1 1 40%}.ctl small{font-size:14px;font-weight:500;color:var(--soft);white-space:nowrap}.ctl button small{display:block;line-height:1.2}.how{margin:14px 0;max-width:44em}.how b{font-size:22px;line-height:1.35}.how p{margin:4px 0 0;min-height:3.2em}.tip{margin:0;border-radius:12px;background:#fff6cf;padding:12px 16px}.ctl .all{grid-column:1/-1}.op button:disabled{opacity:.4;cursor:default}
-.cmp{display:grid;grid-template-columns:auto repeat(6,auto) minmax(0,auto);justify-content:center;align-items:center;gap:6px 3px;font-weight:700;font-size:clamp(24px,5vw,36px);line-height:1.2;text-align:center}.cmp small{font-size:15px;font-weight:500;text-align:right;padding-right:10px;white-space:nowrap}.cmp>.m:last-of-type{padding-left:8px}.cmp>span{min-height:1.3em;display:flex;align-items:center;justify-content:center}.cmp .slot{border:2px dashed var(--soft);border-radius:8px;font-size:.62em;min-height:1.9em;width:1.9em;background:#fff;color:var(--soft)}.cmp .bad{background:var(--nobg);outline:2px solid var(--minus);border-radius:6px;padding:0 4px}
-.mode{display:flex;gap:8px;flex-wrap:wrap}.mode button{min-height:44px;border:2px solid var(--ink);border-radius:22px;background:#fff;padding:4px 16px;font-weight:700}.mode [aria-pressed=true]{background:var(--ink);color:#fff}
-input[type=range]{width:100%;height:44px;border:0;accent-color:var(--plus);padding:0}
-.sl{display:block}.sl b{font-size:22px}
-.strip{display:grid;grid-template-columns:repeat(11,minmax(0,1fr));text-align:center;border:2px solid var(--ink);border-radius:10px;overflow:hidden;font-weight:700;font-size:15px}
-.strip div{border-left:1px solid var(--line)}.strip div:first-child{border:0}.strip span{display:block;padding:5px 0;min-height:34px}.strip span+span{border-top:1px solid var(--line)}.strip .on{background:var(--sun)}
-details summary{min-height:44px;padding:8px 0;font-weight:700;cursor:pointer}
-@media(max-width:560px){.dots{gap:2px}.dots button{width:41px}.ctl{gap:12px}.op button{padding:8px 10px}}
+header{background:var(--sun);padding-block:34px 30px}
+h1{font-size:clamp(36px,7vw,52px);line-height:1.1;margin:0 0 8px}header p{margin:0;font-size:18px}
+main{padding-block:28px 56px}
+h2{font-size:24px;margin:26px 0 12px}h2:first-child{margin-top:0}
+.g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.c{display:flex;flex-direction:column;border:2px solid var(--ink);border-radius:16px;overflow:hidden;color:inherit;text-decoration:none;background:#fff}
+a.c:hover{background:#fff6cf}a:focus-visible{outline:3px solid var(--plus);outline-offset:3px}
+.c svg{display:block;width:100%;height:auto;background:#e2edff}
+.t{padding:14px 18px 18px;display:flex;flex-direction:column;gap:4px;flex:1}
+.t b{font-size:22px;line-height:1.35}.t span{color:var(--soft)}
+.go{align-self:flex-start;margin-top:auto;color:#fff!important;background:var(--ink);border-radius:12px;font-weight:700;padding:10px 20px}
+.bar{height:10px;border-radius:5px;background:#dfe6f2;margin:6px 0 12px;overflow:hidden}.bar i{display:block;height:100%;background:var(--plus)}
+.off{border:2px dashed #a9b4c8}.off svg{background:#f1f3f7;filter:grayscale(1);opacity:.55}.off em{font-style:normal;font-weight:700;margin-top:auto;padding-top:8px}
+@media(max-width:640px){.g{grid-template-columns:minmax(0,1fr)}}
 </style></head><body>
-<header><div class="w"><h1>유리수 덧셈 뺄셈 풀이</h1><p>수직선을 직접 걸어 보고, 한 단계씩 풀어요. 틀리면 까닭을 바로 알려 줘요.</p><p><a href="video.html" style="display:inline-flex;align-items:center;min-height:44px;padding:4px 18px;border-radius:22px;background:var(--ink);color:#fff;font-weight:700;text-decoration:none">설명 영상 보기 (1분 21초)</a></p><nav id="nav" aria-label="단원"></nav></div></header>
-<main class="w"><div id="top"></div><section><div id="board"></div><div id="ask"></div><div id="fb" aria-live="polite"></div></section>
-<aside id="side"><h3>수직선으로 보기</h3><svg id="svg" role="img"></svg><p id="cap"></p></aside></main>
-<footer><div class="w two">
-<details style="grid-column:1/-1"><summary>규칙을 글로 정리해서 보기</summary><div class="two"><section><h3>① 붙은 부호 정리하기</h3><p>덧셈은 그대로 두고, <b>뺄셈만 덧셈으로</b> 바꾸며 괄호 안의 부호를 뒤집어요. 빼기는 “뒤로 돌아”예요. 부호 두 개가 붙어 있을 때만 써요.</p><ul><li>−(−3) = +(<b class="P">+3</b>) = <b class="P">+3</b></li><li>−(+3) = +(<b class="N">−3</b>) = <b class="N">−3</b></li></ul></section>
-<section><h3>② 절댓값으로 계산하기</h3><p>모두 덧셈으로 고친 <b>다음에</b> 써요. −2−5는 (−2)+(−5)와 같은 식이에요.</p><ul><li>부호가 같으면 절댓값을 더하고, 그 부호를 그대로 써요.<br>−2−5 = <b class="N">−7</b></li><li>부호가 다르면 절댓값의 차를 구하고, 절댓값이 큰 쪽 부호를 써요.<br>−2+5 = <b class="P">+3</b></li></ul></section>
-</div></details>
-<section style="grid-column:1/-1"><h2>내가 헷갈린 단계</h2><p id="mt"></p><div id="miss"></div><button class="txt" id="clr" type="button"></button></section>
-</div></footer>
+<header><div class="w"><h1>중등 수학</h1><p>직접 움직이고 풀면서 배워요. 챕터를 골라 시작하세요.</p></div></header>
+<main class="w" id="m"></main>
 <script>
-/*CORE*/
-const gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a),lcm=(a,b)=>a/gcd(a,b)*b;
-const T=(n,d=1,k)=>({n,d,k:k||(d===1?'i':'f')});
-const X=v=>{const s=String(v).split('.')[1]||'',D=10**s.length,n=Math.round(v*D),g=gcd(n,D);return{n:n/g,d:D/g,k:'x'}};
-const red=(n,d)=>{const g=gcd(n,d)||1;return[n/g,d/g]};
-const add=(a,b)=>red(a.n*b.d+b.n*a.d,a.d*b.d);
-const eq=(a,b)=>a[0]*b[1]===b[0]*a[1];
-const neg=t=>({...t,n:-t.n});
-const flat=p=>p.t.map((t,i)=>i&&p.o[i-1]==='-'?neg(t):t);
-const total=ts=>ts.reduce((s,t)=>add(T(s[0],s[1]),t),[0,1]);
-// 통분이 필요 없는 짝인가
-const easy=(a,b)=>(a.k!=='f'&&b.k!=='f')||(a.k==='f'&&b.k==='f'&&a.d===b.d);
-const join=(a,b)=>{const[n,d]=add(a,b);return T(n,d,(a.k==='f'||b.k==='f')?(d===1?'i':'f'):(d===1?'i':'x'))};
-const parse=s=>{s=String(s).trim().replace(/\s/g,'').replace(/[−–]/g,'-').replace(/^\+/,'');let m;
- if(m=s.match(/^(-?\d{1,6})\/(\d{1,6})$/))return +m[2]?[+m[1],+m[2]]:null;
- if(m=s.match(/^(-?)(\d{0,6})(?:\.(\d{1,5}))?$/)){if(!m[2]&&!m[3])return null;const f=m[3]||'',D=10**f.length;return[(m[1]?-1:1)*(+((m[2]||'0')+f)),D]}return null};
-// 답만 보고 어떤 실수인지 추측
-function diagnose(p,ans){
- const ts=flat(p),v=total(ts);
- if(eq(ans,v))return null;
- if(eq(ans,[-v[0],v[1]]))return{k:'sign',m:ts.every(t=>t.n<0)?'수의 크기는 맞고 부호만 반대예요. 덧셈으로 고치면 모두 −인 수예요. 빚에 빚을 더하면 빚이 커지니까 답도 −예요. “−와 −가 만나면 +”는 부호 두 개가 붙어 있을 때만 쓰는 규칙이에요.':'수의 크기는 맞고 부호만 반대예요. 마지막에 절댓값이 더 큰 쪽이 어느 수인지 다시 비교해 보세요.'};
- for(let i=1;i<ts.length;i++){const u=ts.map((t,j)=>j===i?neg(t):t);if(eq(ans,total(u)))return{k:'br',i,m:p.o[i-1]==='-'?`${i+1}번째 수에서 뺄셈을 덧셈으로 바꿀 때 괄호 안의 부호를 뒤집지 않은 것 같아요.`:`${i+1}번째 수는 원래 덧셈인데 부호를 뒤집은 것 같아요. 덧셈은 그대로 두고 뺄셈만 바꿔요.`}}
- const A=total(ts.map(t=>T(Math.abs(t.n),t.d)));
- if(eq(ans,A)||eq(ans,[-A[0],A[1]]))return{k:'rule',m:'절댓값을 모두 더한 것 같아요. 부호가 다른 두 수는 절댓값의 차를 구해야 해요.'};
- if(ts.some(t=>t.k==='f')){const n=ts.reduce((s,t)=>s+t.n,0),d=ts.reduce((s,t)=>s+t.d,0);if(eq(ans,[n,d])||eq(ans,[-n,d]))return{k:'cd',m:'분자는 분자끼리, 분모는 분모끼리 더한 것 같아요. 먼저 통분하고, 분모는 그대로 둔 채 분자만 계산해요.'}}
- if(eq([Math.abs(ans[0]),ans[1]],[Math.abs(v[0]),v[1]])===false&&ans[0]*v[0]<0)return{k:'sign',m:'부호부터 달라요. 답만으로는 어느 단계인지 정확히 알 수 없으니, 단계별로 풀면서 찾아봐요.'};
- return{k:'mag',m:'답의 부호는 맞았어요. 통분이나 분자 계산을 다시 확인해 보세요.'}}
-const R=(a,b)=>a+Math.floor(Math.random()*(b-a+1)),sg=()=>Math.random()<.5?-1:1,pk=a=>a[R(0,a.length-1)];
-function gen(kind){for(;;){let t;
- const f=d=>{let n;do n=R(1,d+2);while(gcd(n,d)>1);return T(sg()*n,d)},I=m=>T(sg()*R(1,m)),x=()=>{let n;do n=R(2,39);while(n%10===0);return X(sg()*n/10)};
- if(kind==='i2')t=[I(12),I(12)];
- if(kind==='i3')t=[I(9),I(9),I(9)];
- if(kind==='same'){const d=pk([5,7,9]);t=[f(d),f(d)]}
- if(kind==='diff'){const[a,b]=pk([[2,3],[3,4],[2,5],[4,6],[3,5],[4,7],[2,7],[6,8]]);t=[f(a),f(b)]}
- if(kind==='dec')t=[x(),x()];
- if(kind==='three'){const a=pk([3,5,7]),b=pk([2,4]);t=[f(a),f(b),f(a)].sort(()=>Math.random()-.5)}
- if(kind==='mix'){const d=pk([2,4,5]);t=[I(4),f(d),X(sg()*pk([.5,1.5,2.5,1.2,.8]))]}
- const p={t,o:t.slice(1).map(()=>pk(['+','-']))},s=flat(p);let ok=total(s)[0]!==0;
- for(let i=0;i<s.length;i++)for(let j=i+1;j<s.length;j++)if(add(s[i],s[j])[0]===0)ok=false;
- if(ok)return p}}
-const P=(o,...t)=>({t,o:[...o]});
-const SETS={
- 2:[P('+',T(-3),T(5)),P('-',T(-2),T(5)),P('-',T(4),T(-3)),P('-',T(-6),T(-2)),P('+-',T(-4),T(-5),T(-3))],
- 3:[P('+',T(-3,7),T(5,7)),P('+',X(-.3),X(.5)),P('-',T(-1,5),T(4,7)),P('+',T(2,7),T(-3,4)),P('-',X(-1.2),X(-.5)),P('-',T(-5,6),T(-1,4))],
- 4:[P('-+',T(2,5),T(4,7),T(-3,5)),{...P('+-',T(-2,7),T(-3,4),T(-4,7)),bare:1},P('+-',T(-5,6),T(2),T(-1,3)),P('+-',T(-2),T(-7,5),X(-3.5)),P('-+',X(1.5),T(4,5),T(-2)),P('+--',T(-4),T(-3,4),T(-5),T(5,2))]};
-const GEN={2:['i2','i3'],3:['same','diff','diff','dec'],4:['three','three','mix']};
-/*END*/
 {
-const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
-const num=t=>{const n=Math.abs(t.n);return t.k==='x'?String(+(n/t.d).toFixed(5)):t.d===1?String(n):`<span class="fr"><i>${n}</i><i>${t.d}</i></span>`};
-const tx=t=>{const n=Math.abs(t.n);return t.k==='x'?String(+(n/t.d).toFixed(5)):t.d===1?''+n:n+'/'+t.d};
-const c=t=>t.n<0?'N':'P',S=t=>t.n<0?'−':'+';
-// 숫자 뒤 조사: 분수는 분자를 마지막에 읽음
-const js=(v,a,b)=>v+('013678'.includes(String(v).replace(')','').split('/')[0].slice(-1))?a:b);
-const sv=t=>`<span class="m ${c(t)}">${S(t)}${num(t)}</span>`;
-const stx=t=>S(t)+tx(t);
-const orig=(p,h)=>p.t.map((t,i)=>i?`<span class="m ${h===i?'hot':''}">${p.o[i-1]==='-'?'−':'+'}(${sv(t)})</span>`:p.bare?sv(t):`<span class="m">(${sv(t)})</span>`).join(' ');
-const row=ts=>ts.length<2?sv(ts[0]):ts.map((t,i)=>`<span class="m">${i?'+':''}(${sv(t)})</span>`).join(' ');
-const ptx=ts=>ts.map((t,i)=>`${i?' + ':''}(${stx(t)})`).join('');
-const NAMES=['절댓값','①② 구별','정수','분수와 소수','혼합 계산','확인 테스트','수직선 걷기'],ORD=[6,0,1,2,3,4,5];
-// 고르기 문제: q, 보기, 정답, 오답 설명, 맞은 까닭, 수직선
-const Q=(q,o,a,w,y,l,k)=>({q,o,a,w,y,l,k:k||'abs'}),h=sv;
-const r12=['① 붙은 부호 정리하기','② 절댓값으로 계산하기'],pm=['+','−'];
-const r1=(e,plus,y)=>[Q(`지금 쓸 규칙은 무엇일까요?`,r12,0,['','수 앞에 부호 두 개가 붙어 있어요. 먼저 정리해야 하니 ①이에요.'],'부호 두 개가 붙어 있으니 ①이에요.',0,'rule'),Q('정리하면 수 앞의 부호는?',pm,plus?0:1,plus?['','붙은 두 부호가 서로 같아요. 같으면 +예요.']:['붙은 두 부호가 서로 달라요. 다르면 −예요.',''],y,0,'br')];
-const r2=(a,b,y)=>{const same=a.n*b.n>0,pl=add(a,b)[0]>0;return[Q('지금 쓸 규칙은 무엇일까요?',r12,1,['두 부호 사이에 수가 있어요. 부호가 붙어 있지 않으니 ①을 쓸 수 없어요.',''],'괄호도 없고 부호도 떨어져 있으니 ②예요.',[a,b,0],'rule'),Q('계산하지 말고 예측해요. 답의 부호는?',pm,pl?0:1,[same?'−에서 시작해 −쪽으로 더 가요. 0을 넘어 +로 갈 수 없어요. “−와 −가 만나면 +”는 부호가 붙어 있을 때만 써요.':`절댓값을 비교해요. ${pl?'':'− 쪽 수의 절댓값이 더 커요.'}`,pl?'절댓값을 비교해요. + 쪽 수의 절댓값이 더 커요.':''],y,[a,b,1],'sign')]};
-const it=(b,s,k)=>({b,s,k});
-const L1=t=>[t,null,1];
-const CH={0:[
- it(`|${h(T(-3))}|`,[Q('0에서 −3까지의 거리는?',['3','−3','0'],0,['','거리는 음수가 될 수 없어요. 0에서 왼쪽으로 3칸 떨어져 있어요.','0에서 0까지의 거리가 0이에요. −3은 0에서 떨어져 있어요.'],'왼쪽으로 3칸이니 거리는 3이에요. 이 거리가 절댓값이에요.',L1(T(-3)))]),
- it(`|${h(T(-3,4))}|`,[Q('절댓값은 얼마일까요?',['−3/4','4/3','3/4'],2,['방향(−)은 빼고 거리만 말해요.','분자와 분모를 뒤집는 것은 절댓값이 아니에요. 0까지의 거리만 생각해요.',''],'분수도 정수와 똑같아요. 0까지의 거리는 3/4이에요.',L1(T(-3,4)))]),
- it('절댓값이 0.5인 수',[Q('모두 고르면?',['+0.5만','−0.5만','+0.5와 −0.5'],2,['0에서 왼쪽으로 0.5만큼 간 곳도 있어요.','0에서 오른쪽으로 0.5만큼 간 곳도 있어요.',''],'0에서 거리가 같은 곳은 양쪽에 하나씩 있어요.',L1(X(-.5)))]),
- it(`${h(T(-7))}, ${h(T(5))}`,[Q('절댓값이 더 큰 수는?',['−7','+5'],0,['','+5가 더 큰 수이기는 해요. 지금은 수의 크기가 아니라 0에서 더 먼 쪽을 찾아요.'],'0까지의 거리가 7과 5이니 −7의 절댓값이 더 커요.',L1(T(-7))),Q('그럼 더 큰 수는?',['−7','+5'],1,['−7은 0보다 왼쪽에 있어요. 수직선에서 오른쪽에 있을수록 큰 수예요.',''],'“큰 수”와 “절댓값이 큰 수”는 다른 질문이에요.',L1(T(-7)))]),
- it(`${h(T(2,7))}, ${h(T(-4,7))}`,[Q('절댓값이 더 큰 수는?',['+2/7','−4/7'],1,['부호를 빼고 2/7과 4/7만 비교해요.',''],'분모가 같으니 분자 2와 4만 비교하면 돼요.',L1(T(-4,7)))]),
- it(`${h(T(2,7))}, ${h(T(-3,4))}`,[Q('절댓값이 더 큰 수는?',['+2/7','−3/4'],1,['통분하면 2/7 = 8/28, 3/4 = 21/28이에요. 다시 비교해 보세요.',''],'8/28과 21/28을 비교하면 3/4이 더 커요.',L1(T(-3,4)))])],
-1:[it('−(<span class="N">−3</span>)',r1(0,1,'−(−3) = +3. 빚 3을 없애 주면 3만큼 이득이에요.'),['-',T(-3)]),
- it('−2 −5',r2(T(-2),T(-5),'둘 다 −이니 절댓값을 더하고 −를 붙여요. 답은 −7이에요.')),
- it('−2 +5',r2(T(-2),T(5),'5가 2보다 크니 5의 부호인 +예요. 답은 +3이에요.')),
- it('+(<span class="N">−4</span>)',r1(0,0,'+(−4) = −4. 두 부호가 다르니 −예요.'),['+',T(-4)]),
- it('+2 −5',r2(T(2),T(-5),'5가 2보다 크니 5의 부호인 −예요. 답은 −3이에요.')),
- it(`−${num(T(1,5))} −${num(T(4,7))}`,r2(T(-1,5),T(-4,7),'분수여도 똑같아요. 둘 다 −이니 답도 −예요.')),
- it(`−(<span class="m N">−${num(T(4,7))}</span>)`,r1(0,1,'붙은 두 부호가 같으니 +4/7이에요.'),['-',T(-4,7)]),
- it(`−${num(T(3,4))} +${num(T(2,7))}`,r2(T(-3,4),T(2,7),'3/4의 절댓값이 더 크니 답은 −예요.'))]};
-const MK={abs:'절댓값의 뜻',br:'뺄셈을 덧셈으로 바꾸기',rule:'더할지 뺄지 구별',sign:'답의 부호',cd:'통분',mag:'분자와 수 계산'};
-// 수직선 걷기: 괄호 안 부호 = 바라보는 쪽, 빼기 = 뒤로 돌기, 걷기는 늘 보는 쪽으로. f=처음 보는 쪽, g=-1이면 뒤로 돎
-const WK=[[T(1),'+',T(3)],[T(1),'+',T(-3)],[T(1),'-',T(3)],[T(1),'-',T(-3)],[T(-2),'-',T(-5)],[T(-2),'+',T(-5),1],[T(-3,7),'-',T(-5,7)],[X(-.3),'-',X(-.5)]];
-const KEY='rational-g7-1';let D={done:{},miss:{}},G;
-try{const j=JSON.parse(localStorage.getItem(KEY));if(j&&j.done&&j.miss)D=j}catch(e){}
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(D))}catch(e){}};
-const miss=k=>{D.miss[k]=(D.miss[k]||0)+1;save()};
-const start=(p,x)=>({p,ph:'br',b:1,ts:null,lines:[],tr:0,ln:[p.t[0],null,1],...x});
-function open(s,i,g){ // 문제 열기
- G={s,i,fb:null,dr:{}};if(s!==5){D.at=[s,i];if(s===6)D.w=1;save()}
- if(s===6){walkTo(WK[i],{});if(!D.how)intro(0)}
- else if(s<2){G.q=0;G.tr=0;G.ln=null}
- else if(s<5)G.w=start(g?gen(pk(GEN[s])):SETS[s][i]),G.g=!!g;
- else{G.test={ps:['i3','same','diff','dec','three'].map(gen),r:[],n:0,tr:0};G.ln=null}
- draw()}
-const say=(ok,m,t)=>G.fb={ok,m,t:t||(ok?'맞았어요':'다시 볼 곳')};
-function bad(o,k,m,ans){o.tr++;miss(k);say(0,m+(o.tr>=3&&ans?`<br>이 단계의 답은 <b style="display:inline">${ans}</b>예요. 까닭을 읽고 직접 넣어 보세요.`:''))}
-function good(o,m){o.tr=0;G.dr={};say(1,m)}
-const pair=w=>[w.ts[0],w.ts[1]];
-function push(w,n){w.lines.push([row(w.ts),n])}
-function act(a,v){
- if(G.s<2){const I=CH[G.s][G.i],q=I.s[G.q];
-  if(+v===q.a){good(G,q.y);G.ln=q.l&&[q.l[0],q.l[1],1];G.q++;if(G.q>=I.s.length)fin()}
-  else{bad(G,q.k,q.w[+v],q.o[q.a]);G.ln=q.l&&[q.l[0],q.l[1],1]}return draw(1)}
- const w=G.w;if(!w)return;
- if(w.ph==='br'){const t=w.p.t[w.b],mi=w.p.o[w.b-1]==='-',r=mi?neg(t):t,pl=r.n>0,e=(mi?'−':'+')+`(${stx(t)})`,z=`+(${stx(r)})`;
-  if((v==='+')===pl){good(w,mi?`${e} = ${z}. 뺄셈을 덧셈으로 바꾸고, 괄호 안의 부호를 뒤집었어요.`:`${e}, 이미 덧셈이니 그대로 두어요.`);w.b++;if(w.b>=w.p.t.length){w.ts=flat(w.p);if(w.p.o.includes('-'))push(w,'덧셈으로 고치기');w.ph=w.ts.length>2?'pick':'rule';if(w.ph==='rule')w.ln=[...pair(w),0];else w.sel=[]}}
-  else bad(w,'br',mi?`뺄셈만 덧셈으로 바꾸고 괄호 안의 부호는 그대로 두었어요. 둘을 함께 바꿔야 해요.${t.n<0?' 빚을 없애 주면 이득이 되는 것과 같아요.':' 용돈을 빼앗기면 빚이 생기는 것과 같아요.'}`:'여기는 원래 덧셈이에요. 덧셈은 그대로 두고 뺄셈만 바꿔요.',z)}
- else if(w.ph==='pick'){v=+v;w.sel=w.sel.includes(v)?w.sel.filter(x=>x!==v):[...w.sel,v];
-  if(w.sel.length===2){const[i,j]=w.sel.sort(),A=w.ts[i],B=w.ts[j],rest=w.ts.filter((_,x)=>x!==i&&x!==j);
-   let best=null;for(let x=0;x<w.ts.length;x++)for(let y=x+1;y<w.ts.length;y++)if(easy(w.ts[x],w.ts[y]))best=best||[w.ts[x],w.ts[y]];
-   const moved=i||j!==1;w.ts=[A,B,...rest];if(moved)push(w,'순서 바꾸기');
-   good(w,easy(A,B)?'통분하지 않아도 되는 짝이라 계산이 편해요.':best?`이 순서도 맞아요. ${stx(best[0])}, ${stx(best[1])}부터 계산하면 통분이 줄어들어요.`:'좋아요. 어느 둘을 먼저 계산해도 답은 같아요.');G.fb.t='이 두 수부터 계산해요';w.ph='rule';w.ln=[A,B,0]}}
- else if(w.ph==='rule'){const[A,B]=pair(w),same=A.n*B.n>0;
-  if((v==='add')===same){good(w,same?'부호가 같으니 절댓값을 더해요.':'부호가 다르니 절댓값의 차를 구해요.');w.ph=easy(A,B)?'sign':'cd';w.ln=[A,B,0]}
-  else{w.ln=[A,B,1];bad(w,'rule',same?`${stx(A)}, ${js(stx(B),'은','는')} 부호가 같아요. 같은 쪽으로 두 번 움직이니 0에서 더 멀어져요. 그래서 절댓값을 더해요.`:`${stx(A)}, ${js(stx(B),'은','는')} 부호가 달라요. 갔다가 되돌아오니 절댓값의 차를 구해요.`,same?'절댓값을 더한다':'절댓값의 차를 구한다')}}
- else if(w.ph==='cd'){const[A,B]=pair(w),d=+G.dr.d,x=+G.dr.x,y=+G.dr.y,L=lcm(A.d,B.d),an=Math.abs(A.n),bn=Math.abs(B.n);
-  const ans=`공통분모 ${L}, 분자 ${an*L/A.d}, ${bn*L/B.d}`;
-  if(![G.dr.d,G.dr.x,G.dr.y].every(z=>/^\d{1,6}$/.test((z||'').trim()))||!d)return say(0,'세 칸에 부호 없이 자연수를 넣어 주세요.','빈칸을 확인해요'),draw(1);
-  if(d%A.d||d%B.d)bad(w,'cd',`공통분모는 ${A.d}, ${B.d} 둘 다로 나누어떨어지는 수여야 해요.`,ans);
-  else if(x*A.d!==an*d||y*B.d!==bn*d){const f=x*A.d!==an*d?A:B,z=f===A?x:y;bad(w,'cd',(z===Math.abs(f.n)&&f.d!==1?'분모만 바꾸고 분자는 그대로 두었어요. ':'')+`${tx(f)}${f.k==='x'?` = ${Math.abs(f.n)}/${f.d}`:f.d===1?' = '+tx(f)+'/1':''}에서 분모 ${f.d}에 ${js(d/f.d,'을','를')} 곱했으니, 분자 ${Math.abs(f.n)}에도 ${js(d/f.d,'을','를')} 곱해요.`,ans)}
-  else{w.ts=[{n:Math.sign(A.n)*x,d,k:'f'},{n:Math.sign(B.n)*y,d,k:'f'},...w.ts.slice(2)];push(w,'통분');good(w,'분모가 같아졌으니 이제 분자만 비교하면 돼요.');w.ph='sign'}}
- else if(w.ph==='sign'){const[A,B]=pair(w),pl=add(A,B)[0]>0,same=A.n*B.n>0,big=Math.abs(A.n)*B.d>Math.abs(B.n)*A.d?A:B,sm=big===A?B:A;
-  if((v==='+')===pl){good(w,same?`둘 다 ${pl?'+':'−'}이니 답도 ${pl?'+':'−'}예요.`:`절댓값이 더 큰 수가 ${js(stx(big),'이니','니')} 답은 ${pl?'+':'−'}예요.`);w.ph='mag'}
-  else{w.ln=[A,B,1];bad(w,'sign',same?(pl?'둘 다 +예요. 오른쪽으로만 움직였으니 답도 +예요.':'둘 다 −예요. 빚에 빚을 더하면 빚이 커져요. “−와 −가 만나면 +”는 −(−3)처럼 부호 두 개가 붙어 있을 때만 쓰는 ①번 규칙이에요.'):`두 절댓값을 비교하면 ${tx(big)} > ${js(tx(sm),'이에요','예요')}. 더 큰 쪽인 ${stx(big)}의 부호를 따라가요.`,pl?'+':'−')}}
- else if(w.ph==='mag'){const[A,B]=pair(w),J=join(A,B),u=rd();
-  if(!u||u[0]<0)return say(0,u?'부호는 이미 정했으니 절댓값만 넣어요.':'빈칸에 수를 넣어 주세요.','빈칸을 확인해요'),draw(1);
-  const V=[Math.abs(J.n),J.d],a=Math.abs(A.n),b=Math.abs(B.n),same=A.n*B.n>0,opp=same?red(Math.abs(a*B.d-b*A.d),A.d*B.d):red(a*B.d+b*A.d,A.d*B.d);
-  if(eq(u,V)){const un=J.k==='f'&&gcd(u[0],u[1])>1;w.ln=[A,B,1];w.ts=[J,...w.ts.slice(2)];push(w,w.ts.length>1?'두 수 계산':'답');
-   good(w,`${ptx([A,B])} = ${stx(J)}${un?` (${js(u[0]+'/'+u[1],'을','를')} 약분했어요.)`:''}`);
-   if(w.ts.length>2){w.ph='pick';w.sel=[]}else if(w.ts.length>1)w.ph='rule';else{w.ph='end';fin()}}
-  else{w.ln=[A,B,1];const fr=A.k==='f'&&B.k==='f';let m=eq(u,opp)?(same?'차를 구했어요. 부호가 같은 두 수는 절댓값을 더해요.':'절댓값을 더했어요. 부호가 다른 두 수는 큰 절댓값에서 작은 절댓값을 빼요.'):fr&&u[1]===A.d+B.d?'분모까지 더했어요. 분모는 한 칸의 크기라서 그대로 두고 분자만 계산해요.':`부호는 맞았어요. ${fr?`분모 ${js(A.d,'은','는')} 그대로 두고 분자 ${Math.max(a,b)}, ${Math.min(a,b)}`:`큰 절댓값부터 ${[A,B].sort((p,q)=>Math.abs(q.n/q.d)-Math.abs(p.n/p.d)).map(tx).join(', ')}`}${same?'의 합을':'의 차를'} 다시 계산해 보세요.`;bad(w,'mag',m,tx(J))}}
- draw(1)}
-function rd(){const f=G.dr;if('t'in f||'b'in f){const t=parse(f.t||''),b=(f.b||'').trim();if(!t)return null;if(!b)return t;return t[1]===1&&/^\d{1,6}$/.test(b)&&+b?[t[0],+b]:null}return parse(f.v||'')}
-function fin(){if(G.back)return;if(!G.g)D.done[G.s+'-'+G.i]=1;save()}
-function tst(){const t=G.test,p=t.ps[t.n],u=rd(),f=G.dr;
- if(!f.s)return say(0,'답의 부호 +, − 중 하나를 골라 주세요.','부호를 골라요'),draw(1);
- if(!u||u[0]<0)return say(0,'절댓값을 빈칸에 넣어 주세요. 부호는 단추로 골라요.','빈칸을 확인해요'),draw(1);
- const a=[f.s==='-'?-u[0]:u[0],u[1]],g=diagnose(p,a);
- if(!g){if(t.r[t.n]===undefined)t.r[t.n]=1;t.ok=1;const v=total(flat(p));say(1,'정답은 '+(v[0]<0?'−':'+')+js(p.t.some(x=>x.k==='x')?tx({n:v[0],d:v[1],k:'x'}):tx(T(...v)),'이에요.','예요.'))}
- else{t.r[t.n]=0;miss(g.k);say(0,g.m,'이 부분을 확인해요')}
- draw(1)}
-const btn=(a,v,l,k='')=>`<button type="button" data-a="${a}" data-v="${v}" class="${k}">${l}</button>`;
-const inp=(k,l,m='numeric')=>`<input id="in-${k}" data-k="${k}" aria-label="${l}" inputmode="${m}" autocomplete="off" maxlength="9" value="${esc(G.dr[k]||'')}">`;
-const fin2=`<span class="fi">`,box=fr=>fr?`${fin2}${inp('t','분자')}<hr>${inp('b','분모')}</span>`:inp('v','절댓값','decimal');
-const chk='<button class="go" type="submit">확인하기</button>';
-const len=s=>s===6?WK.length:s<2?CH[s].length:s<5?SETS[s].length:0;
-function draw(f){
- $('nav').innerHTML=ORD.map(i=>{const n=NAMES[i],L=len(i),d=[...Array(L).keys()].filter(j=>D.done[i+'-'+j]).length;return`<button type="button" data-a="tab" data-v="${i}" aria-current="${G.s===i}">${n}<small>${L?d+'/'+L:D.best!=null?'최고 '+D.best+'/5':''}</small></button>`}).join('');
- {const n=$('nav'),b=n.children[ORD.indexOf(G.s)];n.scrollLeft=b.offsetLeft-n.offsetLeft-60}
- const t=G.test,w=G.w;let bd='',ak='',ln=null;
- $('top').innerHTML=`<h2>${t&&!w?(t.n>4?'테스트 결과':`확인 테스트 ${t.n+1}번`):G.back?'틀린 문제 단계별로 풀기':G.s===6&&G.W.intro!=null?'걷는 법':G.keep?'걸어서 확인하기':G.g?'새 문제':`${NAMES[G.s]} ${G.i+1}번`}</h2>`+(len(G.s)&&!G.keep&&!(G.s===6&&G.W.intro!=null)?`<div class="dots">${[...Array(len(G.s)).keys()].map(j=>`<button type="button" data-a="go" data-v="${j}" class="${D.done[G.s+'-'+j]?'d':''}" aria-current="${!G.g&&j===G.i}" aria-label="${j+1}번${D.done[G.s+'-'+j]?' 완료':''}">${j+1}</button>`).join('')}</div>`:'');
- document.querySelector('main').classList.toggle('wide',G.s===6);
- if(G.s===6){[bd,ak]=wdraw()}
- else if(G.s<2){const I=CH[G.s][G.i],q=I.s[G.q];bd=`<div class="ln" style="font-size:1.35em;min-height:110px;justify-content:center">${I.b}</div>`;
-  ak=q?`<h3 tabindex="-1">${q.q}</h3><div class="op">${q.o.map((o,j)=>btn('an',j,o,o.length===1&&'+−'.includes(o)?'s':'')).join('')}</div>`:nxt();
-  ln=G.ln||(q&&q.l&&G.s===1?[q.l[0],q.l[1],0]:null)}
- else if(w){bd=`<div class="ln">${orig(w.p,w.ph==='br'?w.b:-1)}</div>`+w.lines.map(l=>`<div class="ln">= ${l[0]} <small>${l[1]}</small></div>`).join('');ln=w.ln;
-  if(w.ph==='br'){const u=w.p.t[w.b],m={...u,n:Math.abs(u.n)},b2=q=>`<span class="m">+(${sv(q)})</span>`;ak=`<h3 tabindex="-1">노란 부분을 덧셈으로 나타내면?</h3><div class="op">${btn('an','+',b2(m))}${btn('an','-',b2(neg(m)))}</div>`}
-  if(w.ph==='pick')ak='<h3 tabindex="-1">먼저 계산할 두 수를 고르세요</h3><div class="op">'+w.ts.map((x,i)=>`<button type="button" data-a="an" data-v="${i}" aria-pressed="${w.sel.includes(i)}">${sv(x)}</button>`).join('')+'</div>';
-  if(w.ts&&w.ph!=='pick'&&w.ph!=='end'){const[A,B]=pair(w),ab=row([A,B]);
-   if(w.ph==='rule')ak=`<h3 tabindex="-1">${ab} 계산은 어떻게 할까요?</h3><div class="op">${btn('an','add','절댓값을 더한다','w2')}${btn('an','sub','절댓값의 차를 구한다','w2')}</div>`;
-   if(w.ph==='cd')ak=`<h3 tabindex="-1">크기를 비교할 수 있게 통분해요. 부호는 빼고 넣어요.</h3><form data-f="an"><label>공통분모 ${inp('d','공통분모')}</label><label>${num(A)} 의 새 분자 ${inp('x','첫 번째 수의 새 분자')}</label><label>${num(B)} 의 새 분자 ${inp('y','두 번째 수의 새 분자')}</label>${chk}</form>`;
-   if(w.ph==='sign')ak=`<h3 tabindex="-1">${ab} 계산하기 전에, 답의 부호는?</h3><div class="op">${btn('an','+','+','s P')}${btn('an','-','−','s N')}</div>`;
-   if(w.ph==='mag'){const J=add(A,B),s=J[0]<0;ak=`<h3 tabindex="-1">${A.n*B.n>0?'절댓값의 합':'절댓값의 차'}은 얼마일까요?</h3><form data-f="an"><b class="${s?'N':'P'}" style="font-size:30px">${s?'−':'+'}</b>${box(A.k==='f'||B.k==='f')}${chk}</form>`}}
-  if(w.ph==='end')ak=G.back?`<div class="op">${btn('ret','','테스트로 돌아가기','go')}</div>`:nxt()}
- else if(t.n<5){const p=t.ps[t.n];bd=`<div class="ln" style="min-height:110px">${orig(p)}</div>`;
-  ak=t.ok?`<div class="op">${btn('tn','',t.n<4?'다음 문제':'결과 보기','go')}</div>`:`<h3 tabindex="-1">공책에 풀고 답을 넣으세요</h3><form data-f="ts"><span class="op">${['+','-'].map(s=>`<button type="button" data-a="sg" data-v="${s}" class="s ${s==='-'?'N':'P'}" aria-label="${s==='-'?'마이너스':'플러스'}" aria-pressed="${G.dr.s===s}">${s==='-'?'−':'+'}</button>`).join('')}</span>${box(p.t.some(x=>x.k==='f'))}${chk}</form>${t.r[t.n]===0?`<div class="op" style="margin-top:12px">${btn('st','','단계별로 풀어 보기')}</div>`:''}`}
- else{const n=t.r.filter(Boolean).length;bd=`<b>한 번에 맞힌 문제 ${n} / 5</b>`+t.ps.map((p,i)=>`<div class="ln" style="font-size:.8em">${orig(p)} <small>${t.r[i]?'한 번에 맞음':'다시 풀어서 맞음'}</small></div>`).join('');
-  ak=`<h3 tabindex="-1">${n>=4?'부호 규칙이 잘 잡혔어요. 다음 진도로 넘어갈 준비가 됐어요.':'아래 “내가 헷갈린 단계”에서 가장 긴 막대부터 다시 연습해요.'}</h3><div class="op">${btn('tab',5,'새 테스트 보기','go')}${btn('tab',4,'혼합 계산 연습하기')}</div>`}
- if(ak&&G.s!==6){const z=G.s===1&&CH[1][G.i].k?CH[1][G.i].k:w&&w.ph==='br'?[w.p.o[w.b-1],w.p.t[w.b]]:null;if(z)ak+=`<div class="op" style="margin-top:12px">${btn('walk','','수직선에서 걸어 보기')}</div>`}
- const af=document.activeElement&&document.activeElement.dataset||{},fa=af.a,fv=af.v;
- $('board').innerHTML=bd;$('ask').innerHTML=ak;if(G.s===6){scene();if(fa){const e=document.querySelector(`main [data-a="${fa}"][data-v="${fv}"]`);e&&!e.disabled&&e.focus({preventScroll:true})}}
- const b=$('fb');b.className=G.fb?(G.fb.ok?'ok':'no'):'';b.innerHTML=G.fb?`<b class="h">${G.fb.t}</b>${G.fb.m}`:'';
- $('side').style.visibility=ln?'visible':'hidden';$('side').style.display=ln||innerWidth>760?'':'none';G.L=ln;line();
- const e=Object.entries(D.miss).sort((a,b)=>b[1]-a[1]),mx=e[0]?e[0][1]:1;
- $('mt').textContent=e.length?'틀린 횟수예요. 긴 막대가 먼저 복습할 곳이에요. 이 기록은 지금 쓰는 기기에만 남아요.':'아직 틀린 기록이 없어요. 문제를 풀면 단계별로 쌓여요.';
- $('miss').innerHTML=e.map(([k,n])=>`<div class="bar">${MK[k]||''}<span style="width:${n/mx*100}%"></span><b>${+n}회</b></div>`).join('');$('clr').textContent=e.length?'틀린 기록 지우기':'';$('clr').hidden=!e.length;
- if(f&&G.s!==6){const x=$('ask').querySelector('input')||$('ask').querySelector('h3,.go');x&&x.focus({preventScroll:true});const r=b.getBoundingClientRect();if(r.bottom>innerHeight)b.scrollIntoView({block:'end'})}}
-// ---------- 수직선 걷기 ----------
-let AN=0,FV=null,BUSY=-1e9;const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
-function walkTo([a,o,b,bare],x){const L=lcm(a.d,b.d);G.W={a,o,b,bare,L,a0:a.n*L/a.d,n:Math.abs(b.n)*L/b.d,f:0,g:0,k:0,ok:0,cmp:0,free:0,...x}}
-// 걷는 법: [노란 표시할 부분, 제목, 설명, 상태]
-const HOW=[['','오른쪽은 +, 왼쪽은 −','0에서 오른쪽(파란 쪽)으로 가면 수가 커지고, 왼쪽(빨간 쪽)으로 가면 작아져요.',{a0:0,f:0,g:0,k:0}],
- ['a','맨 앞의 수는 출발하는 곳','(+1)이니까 +1에 서서 시작해요.',{f:0,g:0,k:0}],
- ['f','괄호 안의 부호는 처음에 보는 쪽','+이면 오른쪽, −이면 왼쪽을 봐요. (−3)은 −이니까 왼쪽을 봐요.',{f:-1,g:0,k:0}],
- ['g','괄호 앞의 빼기는 “뒤로 돌아!”','더하기는 그대로, 빼기는 반대로 하라는 뜻이에요. 왼쪽을 보던 친구가 뒤로 도니 오른쪽을 보게 돼요.',{f:-1,g:-1,k:0}],
- ['n','숫자는 걸어갈 칸 수','보는 쪽으로 3칸 걸어요. +4에 도착했어요. 왼쪽을 보다가 뒤로 돌았으니, −(−3)은 +(+3)과 같아요.',{f:-1,g:-1,k:3}]];
-function intro(i){const o=G.W.orig||[G.W.a,G.W.o,G.W.b,G.W.bare],p=HOW[i][3];walkTo(WK[3],{...p,intro:i,orig:o});AN++;FV=null;G.fb=null;draw();if(i===3)turn(-1,1);if(i===4)glide(1,4,1500)}
-const wp=W=>W.a0+W.f*W.g*W.k,un=(W,v)=>{const x=W.a.k==='x'||W.b.k==='x';return x?{n:v,d:W.L,k:'x'}:T(...red(v,W.L))};
-const ex=(g,t)=>`<span class="m">${g>0?'+':'−'}(${sv(t)})</span>`,exs=(g,t)=>`${g>0?'+':'−'}(${stx(t)})`;
-const res=v=>v.n===0?'0':sv(v),half=(l,r)=>`<div class="op">${l}${r}</div>`;
-const tog=(a,v,l,on,k='')=>`<button type="button" data-a="${a}" data-v="${v}" aria-pressed="${on}" class="${k}">${l}</button>`;
-function wdraw(){const W=G.W,m=`<div class="mode">${tog('wm',2,'걷는 법 보기',W.intro!=null)}${tog('wm',0,'미션 걷기',!W.free&&W.intro==null)}${tog('wm',1,'빼는 수 끌어 보기',!!W.free)}</div>`;
- const svg='<svg id="walk" role="img"></svg>';
- if(W.intro!=null){const i=W.intro,H=HOW[i],q=(k,x)=>`<span class="${H[0]===k?'hot':''}">${x}</span>`;
-  return[`<div class="eq">${i?`<span class="m">${q('a','(<span class="P">+1</span>)')} ${q('g','−')}(<span class="m N">${q('f','−')}${q('n','3')}</span>)</span>${i===4?' = <span class="P">+4</span>':''}`:'<span class="N">−</span> 0 <span class="P">+</span>'}</div>${svg}`,`${m}<div class="how"><b>${H[1]}</b><p>${H[2]}</p></div><div class="op">${i?btn('wi',i-1,'이전'):''}${i>2?btn('wi',i,'다시 보기'):''}${i<4?btn('wi',i+1,'다음','go'):btn('wm',0,'이제 직접 걸어 보기','go')}</div>`]}
- if(W.free){return[`<div class="eq" id="feq"></div>${svg}`,`${m}<div class="ctl" style="margin-top:14px"><div class="all"><label class="sl" for="in-fb"><span id="fbl"></span><input type="range" id="in-fb" min="-5" max="5" step="1" value="${-W.fb}" data-r="fb"></label><div class="strip" id="strip"></div></div><div><h3>더할까, 뺄까?</h3>${half(tog('fo','-','− 빼기',W.fo==='-'),tog('fo','+','+ 더하기',W.fo==='+'))}</div><label class="sl" for="in-fa"><span id="fal"></span><input type="range" id="in-fa" min="-5" max="5" step="1" value="${W.fa}" data-r="fa"></label></div>${G.keep?`<div class="op" style="margin-top:12px">${btn('wback','','풀던 문제로 돌아가기','go')}</div>`:''}`]}
- const t=W.bare?`${sv(W.a)} ${sv(W.b)}`:W.a.n===0?ex(W.o==='+'?1:-1,W.b):`<span class="m">(${sv(W.a)})</span> ${ex(W.o==='+'?1:-1,W.b)}`;
- // 문제와 내 움직임을 같은 칸에 맞춰 보여 줌
- const O=W.o==='+'?1:-1,B=Math.sign(W.b.n),st=W.a.n?`<span class="m">(${sv(W.a)})</span>`:'<span></span>',sg=n=>n>0?'+':'−',cl=n=>n>0?'P':'N';
- const same=W.bare?W.f*W.g===B&&W.k===W.n:W.f===B&&W.g===O&&W.k===W.n;
- const slot=(on,n,h,ok)=>on?`<span class="${W.chk&&!ok&&!W.bare?'bad':same?'hot':''}">${h}</span>`:`<span class="slot" aria-label="${n}번에서 정할 칸">${n}</span>`;
- const pr=W.bare?`<span class="m">${sv(W.a)}</span><span></span><span></span><span class="N">−</span><span class="N">5</span><span></span>`:`${st}<span>${sg(O)}</span><span>(</span><span class="${cl(B)}">${sg(B)}</span><span class="${cl(B)}">${num(W.b)}</span><span>)</span>`;
- const me=`${st}${slot(W.g,2,sg(W.g),W.g===O)}<span>(</span>${slot(W.f,1,`<span class="${cl(W.f)}">${sg(W.f)}</span>`,W.f===B)}${slot(W.k,3,`<span class="${W.f?cl(W.f):''}">${W.k?num(un(W,W.k)):''}</span>`,W.k===W.n)}<span>)</span>`;
- const tip=W.ok?(W.bare?'−2 −5와 같은 길을 걸었어요.':'문제의 식과 내 움직임이 똑같아요.'):same?(W.bare?'문제와 같은 길이에요. “도착!”을 눌러요.':'문제와 똑같아졌어요! “도착!”을 눌러요.'):W.chk?(W.bare?'문제와 다른 길이에요.':'빨간 칸이 문제와 달라요. 위아래를 비교해 보세요.'):W.bare?'움직임으로 −2 −5와 같은 길을 만들어요.':'움직이면 빈칸이 채워져요. 위의 식과 똑같이 만들어요.';
- const top=!W.cmp?`<div class="cmp eq2"><small>문제</small>${pr}<span class="m">${W.ok?'= '+res(un(W,wp(W))):''}</span><small>내 움직임</small>${me}<span></span></div><p class="now">${tip}</p>`:`<div class="eq">${t}${W.ok?` = ${res(un(W,wp(W)))}`:''}</div><p class="now">위 ${ex(-1,W.b)} 아래 ${ex(1,neg(W.b))}</p>`;
- const c=W.ok?`<div class="op" style="margin-top:14px">${W.o==='-'?btn('wc','',`${exs(-1,W.b)}, ${exs(1,neg(W.b))} 같이 걷기`):''}${btn('wr','','다시 걷기')}${G.keep?btn('wback','','풀던 문제로 돌아가기','go'):''}</div>${G.keep?'':`<div style="margin-top:10px">${nxt()}</div>`}`
- :`<div class="ctl" style="margin-top:14px"><div><h3>1. 어느 쪽을 볼까? <small>${W.bare?'':'괄호 안의 부호'}</small></h3>${half(tog('wf',-1,'왼쪽 <small>−</small>',W.f<0,'N'),tog('wf',1,'오른쪽 <small>+</small>',W.f>0,'P'))}</div><div><h3>2. 뒤로 돌까? <small>${W.bare?'':'괄호 앞의 +, −'}</small></h3>${half(tog('wg',1,'그대로 <small>더하기</small>',W.g>0),tog('wg',-1,'뒤로 돌기 <small>빼기</small>',W.g<0))}</div><div class="all"><h3>3. 보는 쪽으로 몇 칸 걸을까?</h3>${W.f&&W.g?`<div class="op">${btn('ws',1,'한 걸음')}${W.k?btn('ws',-1,'한 걸음 취소')+btn('wd','',`${W.k}칸 걷고 도착!`,'go'):''}</div>`:`<p class="tip">${W.f?'2번에서 그대로, 뒤로 돌기 중 하나를':W.g?'1번에서 왼쪽, 오른쪽 중 하나를':'1번과 2번을 먼저'} 고르면 걸을 수 있어요.</p>`}</div></div>${G.keep?`<div class="op" style="margin-top:12px">${btn('wback','','풀던 문제로 돌아가기')}</div>`:''}`;
- return[top+svg,m+c]}
-// 캐릭터: 발끝이 (0,0), 오른쪽을 보는 모습. f=0이면 정면
-function kid(x,y,f,ph,k){const a=Math.sin(ph)*24,leg=(r,c)=>`<path d="M0 -26V-3h7" transform="rotate(${r} 0 -26)" stroke="${c}" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`;
- if(!f)return`<g transform="translate(${x} ${y})"><path d="M-6 -26V-3M6 -26V-3" stroke="#17213a" stroke-width="8" stroke-linecap="round"/><rect x="-14" y="-58" width="28" height="36" rx="10" fill="#ff8a1f"/><circle cy="-72" r="17" fill="#ffd9b8"/><path d="M-18 -74a18 18 0 0 1 36 0z" fill="#17213a"/><circle cx="-6" cy="-67" r="2.4"/><circle cx="6" cy="-67" r="2.4"/></g>`;
- return`<g transform="translate(${x} ${y}) scale(${f} 1)"><path d="M14 -70L74 -92V-46z" fill="#ffd43b" opacity=".75"/>${leg(-a,'#43506e')}<rect x="-23" y="-56" width="14" height="26" rx="6" fill="#1450d2"/><rect x="-13" y="-58" width="26" height="36" rx="10" fill="#ff8a1f"/>${leg(a,'#17213a')}<circle cy="-72" r="17" fill="#ffd9b8"/><circle cx="17" cy="-69" r="4" fill="#ffd9b8"/><path d="M-18 -74a18 18 0 0 1 36 0h12v5H-18z" fill="#17213a"/><circle cx="9" cy="-65" r="2.4"/><path d="M-2 -50L${8+a*.4} -34" stroke="#ffd9b8" stroke-width="7" stroke-linecap="round"/></g>`}
-function lane(o,w,y,M){const{a0,p,f,ph,lab}=o,x=v=>w/2+v/M*(w/2-20),u=x(1)-x(0);let g=`<rect x="0" y="${y}" width="${w/2}" height="170" fill="#ffe9e1"/><rect x="${w/2}" y="${y}" width="${w/2}" height="170" fill="#e2edff"/>`;
- const b=y+126,every=Math.ceil((o.wide||30)/u);
- for(let i=-M;i<=M;i++)g+=`<path d="M${x(i)} ${b-(i?5:9)}V${b+(i?5:9)}" stroke="#17213a" stroke-width="${i?1.5:3}"/>`+(i%every?'':`<text x="${x(i)}" y="${b+26}" text-anchor="middle" font-size="14" ${i?'':'font-weight="700"'}>${o.t(i)}</text>`);
- g+=`<path d="M0 ${b}H${w}" stroke="#17213a" stroke-width="3"/><circle cx="${x(a0)}" cy="${b}" r="6" fill="#fff" stroke="#17213a" stroke-width="3"/><text x="${x(a0)}" y="${b+41}" text-anchor="middle" font-size="13" font-weight="700">출발</text>`;
- const d=Math.sign(p-a0),c=d<0?'#d5330f':'#1450d2';
- // 지나온 걸음
- for(let i=0;i<Math.abs(p-a0)-1e-6;i++){const q=Math.min(1,Math.abs(p-a0)-i),s=x(a0+d*i),e=x(a0+d*(i+q));g+=`<path d="M${s} ${b}Q${(s+e)/2} ${b-Math.min(34,u*.8)*q} ${e} ${b}" fill="none" stroke="${c}" stroke-width="4"/>`}
- if(lab)g+=`<text x="12" y="${y+24}" font-size="19" font-weight="700">${lab}</text>`;
- return g+kid(x(p),b-3,f,ph)}
-function scene(p,ph=0){const s=$('walk'),W=G.W;if(!s)return;const w=s.clientWidth||340,fr=W.L>1&&!(W.a.k==='x'||W.b.k==='x');let L,M,t;
- if(W.free){const b=W.fb,o=W.fo==='-'?-1:1;M=10;t=i=>i<0?'−'+-i:i?'+'+i:'0';L=[{a0:W.fa,p:p??W.fa+o*b,f:Math.sign(b)*o,t}]}
- else{M=Math.abs(W.a0)+W.n+1;t=i=>i?stx(un(W,i)):'0';const q=p??(W.cmp?W.a0+(W.b.n<0?1:-1)*W.n:wp(W)),z=Math.sign(W.b.n);
-  L=W.cmp?[{a0:W.a0,p:q,f:FV??-z,t,lab:exs(-1,W.b)},{a0:W.a0,p:q,f:-z,t,lab:exs(1,neg(W.b))}]:[{a0:W.a0,p:q,f:FV??W.f*(W.g||1),t}]}
- const H=L.length*176-6;s.setAttribute('viewBox',`0 0 ${w} ${H}`);s.style.aspectRatio=w+'/'+H;
- s.innerHTML=L.map((l,i)=>lane({...l,ph,wide:fr?38:32},w,i*176,M)).join('');s.setAttribute('aria-label',W.free?'식에 맞춰 캐릭터가 걷는 수직선':`캐릭터가 ${un(W,wp(W)).n?stx(un(W,wp(W))):0}에 서 있는 수직선`)}
-function glide(from,to,ms){const id=++AN;if(calm||from===to)return scene();const t0=performance.now(),n=Math.abs(to-from);
- const st=t=>{if(id!==AN||!$('walk'))return;BUSY=performance.now();const q=Math.min(1,Math.max(0,(t-t0)/ms));if(q<1){scene(from+(to-from)*q,q*n*Math.PI);requestAnimationFrame(st)}else scene()};BUSY=performance.now();scene(from);requestAnimationFrame(st)}
-// 제자리에서 뒤로 도는 움직임
-function turn(from,to,p,then){const id=++AN,end=()=>{FV=null;scene(p);then&&then()};if(calm||from===to)return end();const t0=performance.now();
- const st=t=>{if(id!==AN||!$('walk')){FV=null;return}BUSY=performance.now();const q=Math.min(1,Math.max(0,(t-t0-250)/450));if(q>=1)return end();const c=Math.cos(q*Math.PI);FV=from*(Math.abs(c)<.08?.08*(c<0?-1:1):c);scene(p);requestAnimationFrame(st)};FV=from;BUSY=performance.now();scene(p);requestAnimationFrame(st)}
-function wmove(k){const W=G.W,M=Math.abs(W.a0)+W.n+1,o=wp(W);k=Math.max(0,k);while(k&&Math.abs(W.a0+W.f*W.g*k)>M)k--;if(k===W.k)return;W.k=k;W.chk=0;G.fb=null;draw();glide(o,wp(W),300)}
-function wdone(){const W=G.W,B=Math.sign(W.b.n),O=W.o==='+'?1:-1,net=W.f*W.g,L=n=>n>0?'오른쪽':'왼쪽',mine=exs(W.g,un(W,W.f*W.k)),want=exs(O,W.b);
- if(W.bare){if(net<0&&W.k===W.n){W.ok=1;say(1,'−5는 왼쪽으로 5칸 가라는 뜻이에요. 두 −가 붙어 있지 않으니 방향이 뒤집히지 않아요. 0에서 더 멀어져 −7이에요.')}
-  else{miss('rule');say(0,net>0?'오른쪽으로 갔어요. −2 −5에는 붙어 있는 두 부호가 없어요. −5는 왼쪽으로 5칸이에요.':`방향은 맞았어요. ${W.k}칸 걸었는데 5칸이어야 해요.`)}}
- else if(W.f===B&&W.g===O&&W.k===W.n){W.ok=1;say(1,`${O>0?`${L(B)}을 보고 그대로 걸었어요.`:`${L(B)}을 보다가 뒤로 도니 ${L(net)}을 보게 돼요. 그래서 ${L(net)}으로 갔어요.`}`+(O<0?` ${want} = ${js(exs(1,neg(W.b)),'이에요','예요')}. 아래에서 둘을 같이 걸어 보세요.`:''))}
- else if(net===B*O&&W.k===W.n){say(0,`방금 내 움직임은 ${js(mine,'이에요','예요')}. 이번에는 문제의 ${want}대로 ${L(B)}을 본 다음 ${O>0?'그대로':'뒤로 돌아서'} 걸어 보세요. 두 길이 왜 같은 곳에서 만날까요?`,'도착한 곳은 같아요!')}
- else{const e=[];if(W.f!==B)e.push(`괄호 안이 ${B>0?'+':'−'}이니 ${L(B)}을 봐야 해요.`);if(W.g!==O)e.push(O>0?'더하기는 돌지 않고 그대로 걸어요.':'빼기는 반대로 가라는 뜻이니 뒤로 돌아요.');if(W.k!==W.n)e.push(W.L>1?`한 칸이 ${js(stx(un(W,1)).slice(1),'이에요','예요')}. ${W.n}칸 걸어요.`:`${W.n}칸 걸어요.`);
-  miss(W.f!==B||W.g!==O?'br':'mag');say(0,`방금 내 움직임은 ${mine}, 문제는 ${js(want,'이에요','예요')}. ${e.join(' ')}`)}
- W.chk=W.ok?0:1;
- if(W.ok&&!G.keep){D.done['6-'+G.i]=1;save()}
- draw();if(!W.ok){const r=$('fb').getBoundingClientRect();if(r.bottom>innerHeight)$('fb').scrollIntoView({block:'end'})}}
-function free(){const W=G.W,o=W.fo==='-'?-1:1,I=v=>T(v),v=W.fa+o*W.fb,z=n=>n?sv(I(n)):'0';W.seen[W.fb]=1;
- $('feq').innerHTML=`<span class="m">(${z(W.fa)})</span> <span class="m">${o<0?'−':'+'}(${z(W.fb)})</span> = ${z(v)}`;
- $('fbl').innerHTML=`<b>${o<0?'빼는':'더하는'} 수 ${z(W.fb)}</b> 오른쪽으로 끌면 1씩 작아져요. 도착하는 곳은 어디로 움직이나요?`;$('fal').innerHTML=`<b>출발 ${z(W.fa)}</b>`;
- $('strip').innerHTML=[5,4,3,2,1,0,-1,-2,-3,-4,-5].map(b=>`<div class="${b===W.fb?'on':''}"><span class="${b<0?'N':'P'}">${b<0?'−'+-b:b?'+'+b:0}</span><span>${W.seen[b]?(x=>x<0?'−'+-x:x?'+'+x:0)(W.fa+o*b):'?'}</span></div>`).join('');scene()}
-function walkAct(a,v){let W=G.W;
- if(a==='walk'){const I=G.s===1?CH[1][G.i].k:[G.w.p.o[G.w.b-1],G.w.p.t[G.w.b]],[o,b]=I,big=Math.abs(b.n)>9,k=G;k.fb=null;G={s:6,i:-1,dr:{},keep:k,fb:null};
-  walkTo([T(0),o,big?T(Math.sign(b.n)*3):b],{});if(big)say(1,'부호의 뜻만 볼 거라서 수를 3으로 바꿨어요.','쉬운 수로 걸어요');if(!D.how)intro(0);else draw();$('top').scrollIntoView({block:'start'});return}
- if(a==='wback'){G=G.keep;AN++;return draw()}
- if(a==='wi')return intro(+v);
- if(a==='wm'&&+v===2)return intro(0);
- if(a==='wm'&&W.intro!=null){D.how=1;save();walkTo(W.orig,{});W=G.W}
- if(a==='wm'){AN++;FV=null;G.fb=null;if(+v){W.free=1;W.fa=W.fa??2;W.fb=W.fb??3;W.fo=W.fo||'-';W.seen=W.seen||{}}else W.free=0;return draw(),W.free&&free()}
- if(a==='fo'){W.fo=v;W.seen={};draw();return free()}
- if(a==='wf'||a==='wg'){const n=+v,was=W.g||1;AN++;FV=null;W[a==='wf'?'f':'g']=n;W.k=0;W.chk=0;G.fb=null;draw();if(a==='wg'&&W.f&&was!==n)turn(W.f*was,W.f*n);return}
- if(a==='ws')return wmove(W.k+ +v);
- if(a==='wd'){AN++;return wdone()}
- if(a==='wr'){AN++;Object.assign(W,{f:0,g:0,k:0,ok:0,cmp:0,chk:0});G.fb=null;return draw()}
- if(a==='wc'){W.cmp=1;G.fb=null;say(1,`위는 ${W.b.n<0?'왼쪽':'오른쪽'}을 보다가 뒤로 돌았고, 아래는 처음부터 ${W.b.n<0?'오른쪽':'왼쪽'}을 봤어요. 그래서 빼기를 더하기로 바꿀 때 괄호 안의 부호를 뒤집어요.`,`${exs(-1,W.b)} = ${exs(1,neg(W.b))}`);draw();$('board').scrollIntoView({block:'nearest'});const z=Math.sign(W.b.n);turn(z,-z,W.a0,()=>glide(W.a0,W.a0-z*W.n,W.n*450))}}
-document.addEventListener('pointerdown',e=>{const s=e.target.closest('#walk');if(!s||!G.W||G.W.free||G.W.ok||G.W.intro!=null)return;const W=G.W;
- if(!W.f||!W.g){say(0,'먼저 어느 쪽을 볼지, 뒤로 돌지 고르세요.','아직 움직일 수 없어요');return draw()}
- const mv=v=>{const R=$('walk').getBoundingClientRect(),M=Math.abs(W.a0)+W.n+1,u=(v.clientX-R.left-R.width/2)/(R.width/2-20)*M,k=Math.max(0,Math.min(W.n+1,Math.round((u-W.a0)*W.f*W.g)));wmove(k)};
- const up=()=>{removeEventListener('pointermove',mv);removeEventListener('pointerup',up);removeEventListener('pointercancel',up)};
- mv(e);addEventListener('pointermove',mv);addEventListener('pointerup',up);addEventListener('pointercancel',up)});
-const nxt=()=>{const l=G.i+1<len(G.s)&&!G.g;return`<div class="op">${l?btn('go',G.i+1,'다음 문제','go'):btn('tab',ORD[ORD.indexOf(G.s)+1],NAMES[ORD[ORD.indexOf(G.s)+1]]+' 풀러 가기','go')}${G.s>1&&G.s<5?btn('new','','비슷한 새 문제'):''}</div>`};
-function line(){const s=$('svg'),l=G.L;if(!l){s.innerHTML='';$('cap').textContent='';return}
- const[a,b,full]=l,W=s.clientWidth||320,av=a.n/a.d,bv=b?b.n/b.d:0,M=(Math.abs(av)+Math.abs(bv))*1.12,L=b?lcm(a.d,b.d):a.d,x=v=>W/2+v/M*(W/2-14);
- let st=Math.max(1,Math.ceil(M*2*L/34)),g='';const mid=95;
- for(let i=-Math.floor(M*L/st);i<=M*L/st;i++){const p=x(i*st/L);g+=`<path d="M${p} ${mid-(i?5:11)}V${mid+(i?5:11)}" stroke="#17213a" stroke-width="${i?1:3}"/>`}
- g+=`<path d="M4 ${mid}H${W-4}" stroke="#17213a" stroke-width="2"/><text x="${W/2}" y="${mid+30}" text-anchor="middle" font-weight="700">0</text>`;
- const ar=(p,q,y,col,t)=>{const A=x(p),B=x(q),d=Math.sign(B-A),h=Math.min(12,Math.abs(B-A));return`<path d="M${A} ${y}H${B-d*h*.7}" stroke="${col}" stroke-width="6"/><path d="M${B} ${y}l${-d*h} -9v18z" fill="${col}"/><text x="${Math.max(28,Math.min(W-28,(A+B)/2))}" y="${y<mid?y-14:y+26}" text-anchor="middle" font-weight="700" fill="${col}">${t}</text>`},C=t=>t.n<0?'#d5330f':'#1450d2';
- g+=ar(0,av,62,C(a),stx(a));
- if(b&&full){const r=add(a,b);g+=ar(av,av+bv,142,C(b),stx(b))+`<circle cx="${x(av+bv)}" cy="${mid}" r="7" fill="#ffd43b" stroke="#17213a" stroke-width="3"/>`}
- {const e=b&&full?av+bv:av,z=(b&&full?b:a).n<0?-1:1;g+=`<g transform="translate(${x(e)} ${mid-4}) scale(.62)">${kid(0,0,z,0)}</g>`}
- s.innerHTML=`<g font-size="16" fill="#17213a">${g}</g>`;const[un,ud]=red(st,L),u=ud===1?un:(L===1||[a,b].every(t=>!t||t.k!=='f'))?un/ud:un+'/'+ud;
- $('cap').textContent=`한 칸은 ${u}. `+(!b?'화살표의 길이가 절댓값이에요.':full?'노란 점이 도착한 곳이에요.':`여기서 ${stx(b)}만큼 움직이면 0의 어느 쪽에 도착할까요?`);s.setAttribute('aria-label',$('cap').textContent)}
-document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const{a,v}=b.dataset;
- if(a==='tab')open(+v,0);if(a==='go')open(G.s,+v);if(a==='new')open(G.s,G.i,1);if(a==='an')act(a,v);if(/^w|^fo$/.test(a))walkAct(a,v);
- if(a==='sg'){G.dr.s=v;draw()}
- if(a==='tn'){const t=G.test;t.n++;t.ok=0;G.dr={};G.fb=null;if(t.n>4){const n=t.r.filter(Boolean).length;D.best=Math.max(D.best||0,n);save()}draw()}
- if(a==='st'){G.w=start(G.test.ps[G.test.n]);G.back=1;G.fb=null;G.dr={};draw()}
- if(a==='ret'){G.w=null;G.back=0;G.fb=null;G.dr={};draw()}
- if(a==='tab'||a==='go'||a==='new'||a==='tn')$('top').scrollIntoView({block:'nearest'})});
-document.addEventListener('submit',e=>{e.preventDefault();e.target.dataset.f==='ts'?tst():act()});
-document.addEventListener('input',e=>{const q=e.target.dataset.r;if(q){const v=+e.target.value;if(q==='fb')G.W.fb=v?-v:0;else{G.W.fa=v;G.W.seen={}}return free()}if(e.target.dataset.k)G.dr[e.target.dataset.k]=e.target.value});
-$('clr').onclick=()=>{D.miss={};save();draw()};
-const ro=new ResizeObserver(()=>{if(!G)return;line();if(G.s===6&&$('walk')&&performance.now()-BUSY>200)scene()});ro.observe($('svg'));ro.observe($('board'));
-const hot=window.claude&&window.claude.hot,boot=d=>{if(d&&d.G&&d.G.s!=null){G=d.G;try{draw();if(G.W&&G.W.free)free();return}catch(e){}}const u=/[?&]unit=([0-6])(?:&|$)/.exec(location.search);if(u){const i=+u[1],j=i!==5&&D.at&&D.at[0]===i?D.at[1]:0;open(i,j<len(i)?j:0);return}const[a,b]=D.w&&D.at||[6,0];open(a!==5&&NAMES[a]?a:6,b<len(a)?b:0)};
-if(hot&&hot.snapshot)hot.snapshot(()=>({G}));
-hot&&hot.ready?hot.ready(boot):boot(hot&&hot.data);
+// 새 챕터 더하기: 폴더를 만들고, 아래에서 그 챕터의 dir을 채우면 열린다.
+// key와 total은 진행률용(그 챕터의 저장 키와 전체 문제 수)
+const CH=[
+ {area:'수와 연산',list:[
+  {name:'유리수의 덧셈과 뺄셈',grade:'중1',text:'수직선을 걸으며 −(−)를 이해하고, 한 단계씩 풀어요.',pic:'walk',dir:'rational-add/',key:'rational-g7-1',total:39},
+  {name:'유리수의 곱셈과 나눗셈',grade:'중1',text:'정수에서 먼저 익히고 분수와 소수로 넓혀요.',pic:'mul'}]},
+ {area:'함수',list:[{name:'함수',grade:'',text:'좌표평면에서 두 수의 관계를 그래프로 봐요.',pic:'fn'}]}];
+const I='stroke="#17213a" stroke-width="3" fill="none"',tk=n=>Array.from({length:n},(_,i)=>`<path d="M${30+i*340/(n-1)} 112v16" ${I}/>`).join('');
+const PIC={
+ walk:`<rect width="200" height="170" fill="#ffe9e1"/><path d="M0 120H400" ${I}/>${tk(11)}<path d="M132 120q17-34 34 0q17-34 34 0q17-34 34 0q17-34 34 0q17-34 34 0" stroke="#1450d2" stroke-width="6" fill="none" stroke-linejoin="round"/><circle cx="132" cy="120" r="8" fill="#fff" ${I.replace('fill="none"','')}/><circle cx="302" cy="120" r="10" fill="#ffd43b" ${I.replace('fill="none"','')}/><text x="200" y="58" text-anchor="middle" font-size="34" font-weight="700" fill="#17213a">(−2) − (−5)</text>`,
+ mul:[[0,'+','+','+'],[1,'−','−','+'],[2,'+','−','−']].map(([i,a,b,r])=>`<text x="200" y="${50+i*44}" text-anchor="middle" font-size="34" font-weight="700" fill="#17213a">(${a}) × (${b}) = (${r})</text>`).join(''),
+ fn:`<path d="M60 128H340M120 155V18" ${I}/><path d="M80 150L300 30" stroke="#1450d2" stroke-width="6"/><circle cx="230" cy="68" r="9" fill="#ffd43b" stroke="#17213a" stroke-width="3"/><path d="M230 77V128M221 68H120" stroke="#17213a" stroke-width="2" stroke-dasharray="6 6"/>`};
+const done=c=>{try{return Object.keys(JSON.parse(localStorage.getItem(c.key)).done||{}).length}catch(e){return 0}};
+const card=c=>{const pic=`<svg viewBox="0 0 400 170" aria-hidden="true" font-family="inherit">${PIC[c.pic]}</svg>`,g=c.grade?`<span>${c.grade}</span>`:'';
+ if(!c.dir)return`<div class="c off">${pic}<div class="t">${g}<b>${c.name}</b><span>${c.text}</span><em>준비 중이에요</em></div></div>`;
+ const n=Math.min(c.total,done(c));
+ return`<a class="c" href="${c.dir}">${pic}<div class="t">${g}<b>${c.name}</b><span>${c.text}</span><span>${n?`${c.total}문제 중 ${n}문제 완료`:`${c.total}문제와 확인 테스트`}</span><div class="bar"><i style="width:${n/c.total*100}%"></i></div><span class="go">${n?'이어서 풀기':'시작하기'}</span></div></a>`};
+const draw=()=>document.getElementById('m').innerHTML=CH.map(a=>`<h2>${a.area}</h2><div class="g">${a.list.map(card).join('')}</div>`).join('');
+draw();addEventListener('pageshow',draw);
 }
 </script></body></html>
