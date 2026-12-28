@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8"><script>
 // 예전에 보낸 단원 링크(/rational-math/?unit=번호)를 유리수 챕터로 이어 줌
-if(/[?&]unit=[0-6](&|$)/.test(location.search))location.replace('rational-add/'+location.search)</script><title>중등 수학</title><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="직접 움직이고 풀면서 배우는 중등 수학. 챕터를 골라 시작하세요.">
+if(/[?&]unit=[0-6](&|$)/.test(location.search))location.replace('rational-add/'+location.search)</script><title>수학</title><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="초등, 중등, 고등 수학을 직접 움직이고 풀면서 배우는 화면.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap">
 <style>
 :root{color-scheme:light;--ink:#17213a;--soft:#4c5872;--sun:#ffd43b;--plus:#1450d2;--minus:#d5330f}
@@ -10,9 +10,10 @@ if(/[?&]unit=[0-6](&|$)/.test(location.search))location.replace('rational-add/'+
 body{margin:0;background:#fff;color:var(--ink);font:17px/1.6 "IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all}
 .w{max-width:1120px;margin:auto;padding-inline:max(16px,4vw)}
 header{background:var(--sun);padding-block:34px 30px}
-h1{font-size:clamp(36px,7vw,52px);line-height:1.1;margin:0 0 8px}header p{margin:0;font-size:18px}
-main{padding-block:28px 56px}
-h2{font-size:24px;margin:26px 0 12px}h2:first-child{margin-top:0}
+h1{font-size:clamp(36px,7vw,52px);line-height:1.1;margin:0 0 8px}header p{margin:0;font-size:18px;min-height:1.6em}h1{min-height:1.1em}
+nav{display:flex;gap:10px;margin-top:20px}nav a{display:flex;align-items:center;justify-content:center;min-width:92px;min-height:48px;border:2px solid var(--ink);border-radius:12px;background:#fff;color:inherit;font-weight:700;font-size:19px;text-decoration:none}nav a:hover{background:#fff6cf}
+main{padding-block:0 64px}
+section{padding-top:30px;scroll-margin-top:0}section+section{margin-top:44px;border-top:2px solid var(--ink)}h2{font-size:32px;line-height:1.2;margin:0}h3{font-size:20px;margin:18px 0 10px}.no{margin:10px 0 0;color:var(--soft)}
 .g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
 .c{display:flex;flex-direction:column;border:2px solid var(--ink);border-radius:16px;overflow:hidden;color:inherit;text-decoration:none;background:#fff}
 a.c:hover{background:#fff6cf}a:focus-visible{outline:3px solid var(--plus);outline-offset:3px}
@@ -24,28 +25,36 @@ a.c:hover{background:#fff6cf}a:focus-visible{outline:3px solid var(--plus);outli
 .off{border:2px dashed #a9b4c8}.off svg{background:#f1f3f7;filter:grayscale(1);opacity:.55}.off em{font-style:normal;font-weight:700;margin-top:auto;padding-top:8px}
 @media(max-width:640px){.g{grid-template-columns:minmax(0,1fr)}}
 </style></head><body>
-<header><div class="w"><h1>중등 수학</h1><p>직접 움직이고 풀면서 배워요. 챕터를 골라 시작하세요.</p></div></header>
+<header><div class="w"><h1 id="n"></h1><p id="s"></p><nav aria-label="학교급"><a href="#elementary">초등</a><a href="#middle">중등</a><a href="#high">고등</a></nav></div></header>
 <main class="w" id="m"></main>
 <script>
-{
-// 새 챕터 더하기: 폴더를 만들고, 아래에서 그 챕터의 dir을 채우면 열린다.
-// key와 total은 진행률용(그 챕터의 저장 키와 전체 문제 수)
-const CH=[
- {area:'수와 연산',list:[
-  {name:'유리수의 덧셈과 뺄셈',grade:'중1',text:'수직선을 걸으며 −(−)를 이해하고, 한 단계씩 풀어요.',pic:'walk',dir:'rational-add/',key:'rational-g7-1',total:39},
-  {name:'유리수의 곱셈과 나눗셈',grade:'중1',text:'정수에서 먼저 익히고 분수와 소수로 넓혀요.',pic:'mul'}]},
- {area:'함수',list:[{name:'함수',grade:'',text:'좌표평면에서 두 수의 관계를 그래프로 봐요.',pic:'fn'}]}];
+(async()=>{
+// 이름, 단원, 설명, 링크는 모두 admin/concepts.json에서 온다(관리자 페이지에서 고침).
+// 카드는 그 개념의 첫 번째 링크를 연다. 아래 PIC(그림)과 PROG(진행률)은 개념 id로 찾고, 없으면 기본 그림을 쓴다.
+const LV=[['elementary','초등','초'],['middle','중등','중'],['high','고등','고']];
+const PROG={'rational-add':['rational-g7-1',39,'문제',()=>true],'time-g3':['timelab-3-1',6,'실험',k=>k!=='mix']};
 const I='stroke="#17213a" stroke-width="3" fill="none"',tk=n=>Array.from({length:n},(_,i)=>`<path d="M${30+i*340/(n-1)} 112v16" ${I}/>`).join('');
 const PIC={
- walk:`<rect width="200" height="170" fill="#ffe9e1"/><path d="M0 120H400" ${I}/>${tk(11)}<path d="M132 120q17-34 34 0q17-34 34 0q17-34 34 0q17-34 34 0q17-34 34 0" stroke="#1450d2" stroke-width="6" fill="none" stroke-linejoin="round"/><circle cx="132" cy="120" r="8" fill="#fff" ${I.replace('fill="none"','')}/><circle cx="302" cy="120" r="10" fill="#ffd43b" ${I.replace('fill="none"','')}/><text x="200" y="58" text-anchor="middle" font-size="34" font-weight="700" fill="#17213a">(−2) − (−5)</text>`,
- mul:[[0,'+','+','+'],[1,'−','−','+'],[2,'+','−','−']].map(([i,a,b,r])=>`<text x="200" y="${50+i*44}" text-anchor="middle" font-size="34" font-weight="700" fill="#17213a">(${a}) × (${b}) = (${r})</text>`).join(''),
- fn:`<path d="M60 128H340M120 155V18" ${I}/><path d="M80 150L300 30" stroke="#1450d2" stroke-width="6"/><circle cx="230" cy="68" r="9" fill="#ffd43b" stroke="#17213a" stroke-width="3"/><path d="M230 77V128M221 68H120" stroke="#17213a" stroke-width="2" stroke-dasharray="6 6"/>`};
-const done=c=>{try{return Object.keys(JSON.parse(localStorage.getItem(c.key)).done||{}).length}catch(e){return 0}};
-const card=c=>{const pic=`<svg viewBox="0 0 400 170" aria-hidden="true" font-family="inherit">${PIC[c.pic]}</svg>`,g=c.grade?`<span>${c.grade}</span>`:'';
- if(!c.dir)return`<div class="c off">${pic}<div class="t">${g}<b>${c.name}</b><span>${c.text}</span><em>준비 중이에요</em></div></div>`;
- const n=Math.min(c.total,done(c));
- return`<a class="c" href="${c.dir}">${pic}<div class="t">${g}<b>${c.name}</b><span>${c.text}</span><span>${n?`${c.total}문제 중 ${n}문제 완료`:`${c.total}문제와 확인 테스트`}</span><div class="bar"><i style="width:${n/c.total*100}%"></i></div><span class="go">${n?'이어서 풀기':'시작하기'}</span></div></a>`};
-const draw=()=>document.getElementById('m').innerHTML=CH.map(a=>`<h2>${a.area}</h2><div class="g">${a.list.map(card).join('')}</div>`).join('');
-draw();addEventListener('pageshow',draw);
-}
+ 'time-g3':`<rect width="400" height="170" fill="#dff1fc"/><circle cx="110" cy="85" r="62" fill="#fff" stroke="#17213a" stroke-width="4"/>${Array.from({length:12},(_,i)=>`<path d="M110 31v${i%3?6:11}" stroke="#17213a" stroke-width="3" transform="rotate(${i*30} 110 85)"/>`).join('')}<path d="M110 85L133 72" stroke="#17213a" stroke-width="7" stroke-linecap="round"/><path d="M110 85V44" stroke="#1450d2" stroke-width="5" stroke-linecap="round"/><circle cx="110" cy="85" r="5" fill="#d5330f"/><path d="M205 104H375" ${I}/>${[0,1,2,3,4].map(i=>`<path d="M${210+i*40} 97v14" ${I}/>`).join('')}<rect x="250" y="72" width="80" height="25" fill="#ffd43b" stroke="#17213a" stroke-width="3"/><text x="290" y="58" text-anchor="middle" font-size="22" font-weight="700" fill="#17213a">몇 분 동안?</text>`,
+ 'rational-add':`<rect width="200" height="170" fill="#ffe9e1"/><path d="M0 120H400" ${I}/>${tk(11)}<path d="M132 120q17-34 34 0q17-34 34 0q17-34 34 0q17-34 34 0q17-34 34 0" stroke="#1450d2" stroke-width="6" fill="none" stroke-linejoin="round"/><circle cx="132" cy="120" r="8" fill="#fff" ${I.replace('fill="none"','')}/><circle cx="302" cy="120" r="10" fill="#ffd43b" ${I.replace('fill="none"','')}/><text x="200" y="58" text-anchor="middle" font-size="34" font-weight="700" fill="#17213a">(−2) − (−5)</text>`,
+ 'int-mul':[[0,'+','+','+'],[1,'−','−','+'],[2,'+','−','−']].map(([i,a,b,r])=>`<text x="200" y="${50+i*44}" text-anchor="middle" font-size="34" font-weight="700" fill="#17213a">(${a}) × (${b}) = (${r})</text>`).join(''),
+ function:`<path d="M60 128H340M120 155V18" ${I}/><path d="M80 150L300 30" stroke="#1450d2" stroke-width="6"/><circle cx="230" cy="68" r="9" fill="#ffd43b" stroke="#17213a" stroke-width="3"/><path d="M230 77V128M221 68H120" stroke="#17213a" stroke-width="2" stroke-dasharray="6 6"/>`,
+ 'rational-mul':`<text x="200" y="102" text-anchor="middle" font-size="40" font-weight="700" fill="#17213a">(−½) × (−0.6)</text>`,
+ etc:['+','−','×','÷'].map((t,i)=>`<text x="${80+i*80}" y="104" text-anchor="middle" font-size="58" font-weight="700" fill="${i%2?'#d5330f':'#1450d2'}">${t}</text>`).join('')};
+const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const link=u=>{try{const x=new URL(u,location.href);return/^https?:$/.test(x.protocol)?x.href:''}catch(e){return''}};
+const done=([k,t,,f])=>{try{return Math.min(t,Object.keys(JSON.parse(localStorage.getItem(k)).done||{}).filter(f).length)}catch(e){return 0}};
+const card=c=>{const u=c.status==='open'&&c.links&&c.links[0]&&link(c.links[0].url),P=Object.hasOwn(PROG,c.id)&&PROG[c.id],n=P?done(P):0;
+ const head=`<svg viewBox="0 0 400 170" aria-hidden="true" font-family="inherit">${Object.hasOwn(PIC,c.id)?PIC[c.id]:PIC.etc}</svg><div class="t">${/\d/.test(c.grade)?`<span>${esc(c.grade)}</span>`:''}<b>${esc(c.title)}</b><span>${esc(c.text)}</span>`;
+ if(!u)return`<div class="c off">${head}<em>준비 중이에요</em></div></div>`;
+ return`<a class="c" href="${esc(u)}">${head}${P?`<span>${n?`${P[2]} ${P[1]}개 중 ${n}개 완료`:`${P[2]} ${P[1]}개`}</span><div class="bar"><i style="width:${n/P[1]*100}%"></i></div>`:''}<span class="go">${n?'이어서 하기':'시작하기'}</span></div></a>`};
+let d;
+const draw=()=>{$('m').innerHTML=LV.map(([id,name,g])=>{const L=d.concepts.filter(c=>String(c.grade)[0]===g),A=[...new Set(L.map(c=>c.area||''))];
+ return`<section id="${id}"><h2>${name}</h2>${L.length?A.map(a=>`${a?`<h3>${esc(a)}</h3>`:''}<div class="g">${L.filter(c=>(c.area||'')===a).map(card).join('')}</div>`).join(''):'<p class="no">준비 중이에요.</p>'}</section>`}).join('')};
+try{const r=await fetch('admin/concepts.json',{cache:'no-cache'});if(!r.ok)throw 0;d=await r.json();
+ $('n').textContent=document.title=d.site.name;$('s').textContent=d.site.text;draw()}
+catch(e){$('n').textContent='수학';$('m').innerHTML='<section><p>단원 목록을 불러오지 못했어요. 새로고침하거나 아래에서 바로 시작하세요.</p><p><a href="time-lab/">초등 시간</a></p><p><a href="rational-add/">중등 정수와 유리수</a></p></section>';return}
+if(location.hash){const e=$(location.hash.slice(1));e&&e.scrollIntoView()}
+addEventListener('pageshow',draw);
+})();
 </script></body></html>

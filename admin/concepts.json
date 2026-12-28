@@ -1,75 +1,20 @@
 {
+  "site": {
+    "name": "수학 실험실",
+    "text": "직접 움직이고 풀면서 몸으로 익혀요."
+  },
   "concepts": [
-    {
-      "id": "rational-add",
-      "title": "유리수의 덧셈과 뺄셈",
-      "grade": "중1",
-      "status": "open",
-      "trouble": "붙어 있는 부호를 정리하는 규칙(−와 −가 만나면 +)과 절댓값을 비교해 답의 부호를 정하는 규칙을 섞어 써요.",
-      "links": [
-        {
-          "name": "전체 화면",
-          "url": "rational-add/"
-        },
-        {
-          "name": "수직선 걷기",
-          "url": "rational-add/?unit=6"
-        },
-        {
-          "name": "절댓값",
-          "url": "rational-add/?unit=0"
-        },
-        {
-          "name": "①② 구별",
-          "url": "rational-add/?unit=1"
-        },
-        {
-          "name": "정수",
-          "url": "rational-add/?unit=2"
-        },
-        {
-          "name": "분수와 소수",
-          "url": "rational-add/?unit=3"
-        },
-        {
-          "name": "혼합 계산",
-          "url": "rational-add/?unit=4"
-        },
-        {
-          "name": "확인 테스트",
-          "url": "rational-add/?unit=5"
-        },
-        {
-          "name": "설명 영상: 빼기는 뒤로 돌아",
-          "url": "rational-add/video.html"
-        }
-      ]
-    },
-    {
-      "id": "int-mul",
-      "title": "정수의 곱셈과 나눗셈",
-      "grade": "중1",
-      "status": "soon",
-      "trouble": "",
-      "links": []
-    },
-    {
-      "id": "rational-mul",
-      "title": "유리수의 곱셈과 나눗셈",
-      "grade": "중1",
-      "status": "soon",
-      "trouble": "",
-      "links": []
-    },
     {
       "id": "time-g3",
       "title": "길이와 시간",
       "grade": "초3",
+      "area": "시간",
       "status": "open",
+      "text": "시계와 시간 띠를 직접 움직이고, 풀이를 까닭까지 써요.",
       "trouble": "활동이 끝난 시각, 낮과 밤의 길이, 걸음 수로 길이 구하기, 늦어지는 시계를 어려워해요.",
       "links": [
         {
-          "name": "전체 화면: 홍정하의 수학 실험실",
+          "name": "전체 화면",
           "url": "time-lab/"
         },
         {
@@ -123,10 +68,79 @@
       ]
     },
     {
+      "id": "rational-add",
+      "title": "유리수의 덧셈과 뺄셈",
+      "grade": "중1",
+      "area": "정수와 유리수",
+      "status": "open",
+      "text": "수직선을 걸으며 −(−)를 이해하고, 한 단계씩 풀어요.",
+      "trouble": "붙어 있는 부호를 정리하는 규칙(−와 −가 만나면 +)과 절댓값을 비교해 답의 부호를 정하는 규칙을 섞어 써요.",
+      "links": [
+        {
+          "name": "전체 화면",
+          "url": "rational-add/"
+        },
+        {
+          "name": "수직선 걷기",
+          "url": "rational-add/?unit=6"
+        },
+        {
+          "name": "절댓값",
+          "url": "rational-add/?unit=0"
+        },
+        {
+          "name": "①② 구별",
+          "url": "rational-add/?unit=1"
+        },
+        {
+          "name": "정수",
+          "url": "rational-add/?unit=2"
+        },
+        {
+          "name": "분수와 소수",
+          "url": "rational-add/?unit=3"
+        },
+        {
+          "name": "혼합 계산",
+          "url": "rational-add/?unit=4"
+        },
+        {
+          "name": "확인 테스트",
+          "url": "rational-add/?unit=5"
+        },
+        {
+          "name": "설명 영상: 빼기는 뒤로 돌아",
+          "url": "rational-add/video.html"
+        }
+      ]
+    },
+    {
+      "id": "int-mul",
+      "title": "정수의 곱셈과 나눗셈",
+      "grade": "중1",
+      "area": "정수와 유리수",
+      "status": "soon",
+      "text": "부호가 만나면 어떻게 되는지 정수로 먼저 익혀요.",
+      "trouble": "",
+      "links": []
+    },
+    {
+      "id": "rational-mul",
+      "title": "유리수의 곱셈과 나눗셈",
+      "grade": "중1",
+      "area": "정수와 유리수",
+      "status": "soon",
+      "text": "정수에서 익힌 것을 분수와 소수로 넓혀요.",
+      "trouble": "",
+      "links": []
+    },
+    {
       "id": "function",
       "title": "함수",
       "grade": "중등",
+      "area": "함수",
       "status": "soon",
+      "text": "좌표평면에서 두 수의 관계를 그래프로 봐요.",
       "trouble": "",
       "links": []
     }
