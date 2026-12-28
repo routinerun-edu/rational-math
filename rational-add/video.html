@@ -1,4 +1,36 @@
 <!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8"><title>빼기는 뒤로 돌아! 설명 영상</title><meta name="viewport" content="width=device-width,initial-scale=1">
-<style>:root{color-scheme:light}body{margin:0;background:#ffd43b;color:#17213a;font:17px/1.6 "Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all}main{max-width:1040px;margin:auto;padding:22px 16px 40px}h1{font-size:clamp(26px,5vw,38px);line-height:1.2;margin:0 0 14px}video{display:block;width:100%;border-radius:14px;background:#fff}a{display:inline-flex;align-items:center;min-height:52px;margin-top:18px;padding:6px 22px;border-radius:12px;background:#17213a;color:#fff;font-weight:700;text-decoration:none}</style></head>
-<body><main><h1>−(−5)는 왜 +5일까?</h1><video src="video.mp4" controls playsinline preload="metadata"></video><a href="index.html">수직선에서 직접 걸어 보기</a></main></body></html>
+<style>:root{color-scheme:light}*{box-sizing:border-box}body{margin:0;background:#ffd43b;color:#17213a;font:17px/1.6 "Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all}main{max-width:1040px;margin:auto;padding:22px 16px 40px}h1{font-size:clamp(26px,5vw,38px);line-height:1.2;margin:0 0 14px}
+#box{border-radius:14px;overflow:hidden;background:#17213a}#box:fullscreen{border-radius:0;display:flex;flex-direction:column}#box:fullscreen video{flex:1;min-height:0}
+video{display:block;width:100%;background:#fff;cursor:pointer}
+#bar{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;padding:10px 12px;color:#fff}
+button{font:inherit;font-weight:700;min-height:44px;padding:4px 16px;border:2px solid #fff;border-radius:10px;background:none;color:#fff;cursor:pointer}#play{background:#ffd43b;border-color:#ffd43b;color:#17213a;min-width:92px}
+input{flex:1 1 160px;min-width:0;height:44px;margin:0;accent-color:#ffd43b}:focus-visible{outline:3px solid #1450d2;outline-offset:2px}
+#note{margin:12px 0 0}a{display:inline-flex;align-items:center;min-height:52px;margin-top:18px;padding:6px 22px;border-radius:12px;background:#17213a;color:#fff;font-weight:700;text-decoration:none}</style></head>
+<body><main><h1>−(−5)는 왜 +5일까?</h1>
+<div id="box"><video id="v" src="video.mp4" playsinline preload="metadata"></video>
+<div id="bar"><button id="play" type="button">재생</button><input id="pos" type="range" min="0" max="81" step="0.1" value="0" aria-label="영상 위치"><span id="time">0:00 / 1:21</span><button id="voice" type="button">목소리 끄기</button><button id="full" type="button">크게 보기</button></div></div>
+<p id="note" role="status"></p><a href="index.html">수직선에서 직접 걸어 보기</a></main>
+<script>
+{
+// [시작 초, 읽을 말]. 기기에 들어 있는 한국어 목소리로 읽는다.
+const CUE=[[0,'빼기 마이너스 5는, 왜 플러스 5일까요?'],[5,'수직선에서 오른쪽은 플러스, 왼쪽은 마이너스예요.'],[11,'맨 앞의 수는 출발하는 곳이에요. 마이너스 2에 서요.'],[17,'괄호 안의 부호는 처음에 보는 쪽이에요. 마이너스니까 왼쪽을 봐요.'],[24,'괄호 앞의 빼기는, 뒤로 돌아! 이제 오른쪽을 봐요.'],[32,'숫자는 걷는 칸 수예요. 보는 쪽으로 다섯 칸 걸어요.'],[41,'플러스 3에 도착했어요. 뒤로 돌았더니 오른쪽으로 갔네요.'],[47,'둘을 같이 걸어 볼까요? 위는 뒤로 돌고, 아래는 처음부터 오른쪽을 봐요.'],[55.4,'같은 길이에요! 빼기를 더하기로 바꾸면 괄호 안의 부호가 뒤집혀요.'],[60,'그럼 마이너스 2, 마이너스 5는요? 붙은 부호가 없으니 그대로 왼쪽으로 가요.'],[68.4,'왼쪽으로 다섯 칸 더 가서 마이너스 7이에요.'],[73,'기억하세요. 빼기는, 뒤로 돌아!']];
+const $=i=>document.getElementById(i),v=$('v'),S=window.speechSynthesis;let on=true,cue=-1,say=null,hold=0,timer=0,ko=null;
+const pick=()=>{ko=S?S.getVoices().find(x=>/^ko/i.test(x.lang))||null:null;note()};
+const note=()=>{$('note').textContent=!S||(S.getVoices().length&&!ko)?'이 기기에는 한국어 목소리가 없어서 자막으로만 나와요.':'';$('voice').hidden=!S;$('voice').textContent=on?'목소리 끄기':'목소리 켜기'};
+const quiet=()=>{say=null;clearTimeout(timer);if(S)S.cancel()};
+const fin=u=>{if(say!==u)return;say=null;clearTimeout(timer);if(hold){hold=0;v.play().catch(()=>{});}};
+const speak=t=>{if(!S||!on||(S.getVoices().length&&!ko))return;const u=new SpeechSynthesisUtterance(t);u.lang='ko-KR';if(ko)u.voice=ko;u.rate=1.05;u.onend=u.onerror=()=>fin(u);say=u;clearTimeout(timer);timer=setTimeout(()=>fin(u),14000);S.speak(u)};
+const at=()=>{let i=CUE.length-1;while(i>0&&v.currentTime<CUE[i][0]-.02)i--;return i};
+const mm=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0');
+const show=()=>{$('pos').value=v.currentTime;$('time').textContent=mm(v.currentTime)+' / 1:21';$('play').textContent=v.paused&&!hold?(v.ended?'다시 보기':'재생'):'잠깐 멈춤'};
+// 말이 끝나지 않았는데 다음 장면이 되면 영상이 기다린다
+const tick=()=>{if(!v.paused&&!v.seeking){const i=at();if(i!==cue){if(say&&i===cue+1){hold=1;v.pause()}else{cue=i;speak(CUE[i][1])}}}show()};
+const go=()=>{if(v.paused&&!hold){if(!say){cue=-1}v.play().catch(()=>{})}else{hold=0;cue=-1;quiet();v.pause()}show()};
+v.volume=.45;v.ontimeupdate=tick;v.onplay=tick;v.onpause=v.onended=show;v.onclick=$('play').onclick=go;
+$('pos').oninput=e=>{hold=0;quiet();cue=-1;v.currentTime=+e.target.value;show()};
+$('voice').onclick=()=>{on=!on;if(!on){const h=hold;hold=0;quiet();if(h)v.play().catch(()=>{})}else cue=-1;note()};
+$('full').onclick=()=>{const b=$('box');if(document.fullscreenElement)document.exitFullscreen();else if(b.requestFullscreen)b.requestFullscreen().catch(()=>{});else if(v.webkitEnterFullscreen)v.webkitEnterFullscreen()};
+addEventListener('pagehide',quiet);if(S)S.addEventListener&&S.addEventListener('voiceschanged',pick);pick();show();
+}
+</script></body></html>
