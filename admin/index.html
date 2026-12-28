@@ -50,7 +50,7 @@ form{display:grid;gap:18px}form>label,.two label{display:grid;gap:5px;font-weigh
 <script>
 (()=>{
 const EDIT='https://github.com/routinerun-edu/rational-math/edit/main/admin/concepts.json';
-const KEY='math-admin-draft-1',GR=['초1','초2','초3','초4','초5','초6','중1','중2','중3','고1','고2','고3'];
+const KEY='math-admin-draft-1',GR=['초1','초2','초3','초4','초5','초6','중1','중2','중3','중등','고1','고2','고3'];
 const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const ROOT=new URL('../',location.href),copyOf=o=>JSON.parse(JSON.stringify(o));
 const link=u=>{try{const x=new URL(u,ROOT);return/^https?:$/.test(x.protocol)?x.href:''}catch(e){return''}};

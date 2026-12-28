@@ -9,39 +9,39 @@
       "links": [
         {
           "name": "전체 화면",
-          "url": "./"
+          "url": "rational-add/"
         },
         {
           "name": "수직선 걷기",
-          "url": "./?unit=6"
+          "url": "rational-add/?unit=6"
         },
         {
           "name": "절댓값",
-          "url": "./?unit=0"
+          "url": "rational-add/?unit=0"
         },
         {
           "name": "①② 구별",
-          "url": "./?unit=1"
+          "url": "rational-add/?unit=1"
         },
         {
           "name": "정수",
-          "url": "./?unit=2"
+          "url": "rational-add/?unit=2"
         },
         {
           "name": "분수와 소수",
-          "url": "./?unit=3"
+          "url": "rational-add/?unit=3"
         },
         {
           "name": "혼합 계산",
-          "url": "./?unit=4"
+          "url": "rational-add/?unit=4"
         },
         {
           "name": "확인 테스트",
-          "url": "./?unit=5"
+          "url": "rational-add/?unit=5"
         },
         {
           "name": "설명 영상: 빼기는 뒤로 돌아",
-          "url": "video.html"
+          "url": "rational-add/video.html"
         }
       ]
     },
@@ -121,6 +121,14 @@
           "url": "time-lab/?go=24"
         }
       ]
+    },
+    {
+      "id": "function",
+      "title": "함수",
+      "grade": "중등",
+      "status": "soon",
+      "trouble": "",
+      "links": []
     }
   ]
 }
