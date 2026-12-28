@@ -6,16 +6,19 @@ video{display:block;width:100%;background:#fff;cursor:pointer}
 #bar{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;padding:10px 12px;color:#fff}
 button{font:inherit;font-weight:700;min-height:44px;padding:4px 16px;border:2px solid #fff;border-radius:10px;background:none;color:#fff;cursor:pointer}#play{background:#ffd43b;border-color:#ffd43b;color:#17213a;min-width:92px}
 input{flex:1 1 160px;min-width:0;height:44px;margin:0;accent-color:#ffd43b}:focus-visible{outline:3px solid #1450d2;outline-offset:2px}
-a{display:inline-flex;align-items:center;min-height:52px;margin-top:18px;padding:6px 22px;border-radius:12px;background:#17213a;color:#fff;font-weight:700;text-decoration:none}</style></head>
-<body><main><h1>−(−5)는 왜 +5일까?</h1>
-<div id="box"><video id="v" src="video.mp4" playsinline preload="metadata"></video>
+a{display:inline-flex;align-items:center;min-height:52px;margin-top:18px;padding:6px 22px;border-radius:12px;background:#17213a;color:#fff;font-weight:700;text-decoration:none}#nav{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:6px}#nav a{margin:0;min-height:44px;padding:4px 14px;border-radius:22px;background:#fff;color:#17213a;border:2px solid #17213a}#nav [aria-current]{background:#17213a;color:#fff}#lk{display:flex;gap:10px;flex-wrap:wrap}#nx{background:#1450d2}[hidden]{display:none!important}</style></head>
+<body><main><nav id="nav" aria-label="영상 고르기"></nav><h1 id="h">−(−5)는 왜 +5일까?</h1>
+<div id="box"><video id="v" playsinline preload="metadata"></video>
 <div id="bar"><button id="play" type="button">재생</button><input id="pos" type="range" min="0" max="81" step="0.1" value="0" aria-label="영상 위치"><span id="time">0:00 / 1:21</span><button id="voice" type="button">목소리 끄기</button><button id="full" type="button">크게 보기</button></div></div>
-<a href="index.html">수직선에서 직접 걸어 보기</a></main>
+<div id="lk"><a id="bk" href="index.html">수직선에서 직접 걸어 보기</a><a id="nx" hidden></a></div></main>
+<script src="walk/cues.js"></script>
 <script>
 {
 // [시작 초, 읽을 말]. 달빛 숲속 도서관처럼 무료 구글 한국어 목소리로 읽고, 없으면 기기의 한국어 목소리로 읽는다.
 // 한국어 목소리가 아예 없으면 목소리를 미리 넣은 video-voice.mp4로 바꾼다(rec).
-const CUE=[[0,'빼기 마이너스 5는, 왜 플러스 5일까요?'],[5,'수직선에서 오른쪽은 플러스, 왼쪽은 마이너스예요.'],[11,'맨 앞의 수는 출발하는 곳이에요. 마이너스 2에 서요.'],[17,'괄호 안의 부호는 처음에 보는 쪽이에요. 마이너스니까 왼쪽을 봐요.'],[24,'괄호 앞의 빼기는, 뒤로 돌아! 이제 오른쪽을 봐요.'],[32,'숫자는 걷는 칸 수예요. 보는 쪽으로 다섯 칸 걸어요.'],[41,'플러스 3에 도착했어요. 뒤로 돌았더니 오른쪽으로 갔네요.'],[47,'둘을 같이 걸어 볼까요? 위는 뒤로 돌고, 아래는 처음부터 오른쪽을 봐요.'],[55.4,'같은 길이에요! 빼기를 더하기로 바꾸면 괄호 안의 부호가 뒤집혀요.'],[60,'그럼 마이너스 2, 마이너스 5는요? 붙은 부호가 없으니 그대로 왼쪽으로 가요.'],[68.4,'왼쪽으로 다섯 칸 더 가서 마이너스 7이에요.'],[73,'기억하세요. 빼기는, 뒤로 돌아!']];
+let CUE=[[0,'빼기 마이너스 5는, 왜 플러스 5일까요?'],[5,'수직선에서 오른쪽은 플러스, 왼쪽은 마이너스예요.'],[11,'맨 앞의 수는 출발하는 곳이에요. 마이너스 2에 서요.'],[17,'괄호 안의 부호는 처음에 보는 쪽이에요. 마이너스니까 왼쪽을 봐요.'],[24,'괄호 앞의 빼기는, 뒤로 돌아! 이제 오른쪽을 봐요.'],[32,'숫자는 걷는 칸 수예요. 보는 쪽으로 다섯 칸 걸어요.'],[41,'플러스 3에 도착했어요. 뒤로 돌았더니 오른쪽으로 갔네요.'],[47,'둘을 같이 걸어 볼까요? 위는 뒤로 돌고, 아래는 처음부터 오른쪽을 봐요.'],[55.4,'같은 길이에요! 빼기를 더하기로 바꾸면 괄호 안의 부호가 뒤집혀요.'],[60,'그럼 마이너스 2, 마이너스 5는요? 붙은 부호가 없으니 그대로 왼쪽으로 가요.'],[68.4,'왼쪽으로 다섯 칸 더 가서 마이너스 7이에요.'],[73,'기억하세요. 빼기는, 뒤로 돌아!']];
+// ?q=1~8이면 수직선 걷기 그 문제의 영상(walk/), 없으면 전체 설명 영상
+const Q=window.WALK?+(/[?&]q=([1-8])(?:&|$)/.exec(location.search)||[])[1]||0:0,EN=Q?WALK[Q-1].d:81;let SRC=['video.mp4','video-voice.mp4'];
 const $=i=>document.getElementById(i),v=$('v'),S=window.speechSynthesis;let on=true,cue=-1,say=null,hold=0,timer=0,ko=null,rec=false;
 const pick=()=>{const V=S?S.getVoices().filter(x=>/^ko/i.test(x.lang)):[];ko=V.find(x=>/google/i.test(x.name))||V[0]||null;note()};
 const note=()=>{$('voice').hidden=rec;$('voice').textContent=on?'목소리 끄기':'목소리 켜기'};
@@ -24,12 +27,14 @@ const fin=u=>{if(say!==u)return;say=null;clearTimeout(timer);if(hold){hold=0;v.p
 const speak=t=>{if(!S||!on||rec||!ko)return;const u=new SpeechSynthesisUtterance(t);u.lang='ko-KR';u.voice=ko;u.rate=.95;u.onend=u.onerror=()=>fin(u);say=u;clearTimeout(timer);timer=setTimeout(()=>fin(u),14000);S.speak(u)};
 const at=()=>{let i=CUE.length-1;while(i>0&&v.currentTime<CUE[i][0]-.02)i--;return i};
 const mm=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0');
-const show=()=>{$('pos').value=v.currentTime;$('time').textContent=mm(v.currentTime)+' / 1:21';$('play').textContent=v.paused&&!hold?(v.ended?'다시 보기':'재생'):'잠깐 멈춤'};
+const show=()=>{$('pos').value=v.currentTime;$('time').textContent=mm(v.currentTime)+' / '+mm(EN);$('play').textContent=v.paused&&!hold?(v.ended?'다시 보기':'재생'):'잠깐 멈춤'};
 // 말이 끝나지 않았는데 다음 장면이 되면 영상이 기다린다
 const tick=()=>{if(!v.paused&&!v.seeking){const i=at();if(i!==cue){if(say&&i===cue+1){hold=1;v.pause()}else{cue=i;speak(CUE[i][1])}}}show()};
-const useRec=()=>{pick();if(ko||rec)return;rec=true;const t=v.currentTime;v.src='video-voice.mp4';v.volume=1;v.currentTime=t;note()};
+const useRec=()=>{pick();if(ko||rec)return;rec=true;const t=v.currentTime;v.src=SRC[1];v.volume=1;v.currentTime=t;note()};
 const go=()=>{if(v.paused&&!hold){useRec();if(!say){cue=-1}v.play().catch(()=>{})}else{hold=0;cue=-1;quiet();v.pause()}show()};
-v.volume=.45;v.ontimeupdate=tick;v.onplay=tick;v.onpause=v.onended=show;v.onclick=$('play').onclick=go;
+if(Q){CUE=WALK[Q-1].c;SRC=[`walk/${Q}.mp4`,`walk/${Q}v.mp4`];$('h').textContent=`수직선 걷기 ${Q}번`;document.title=`수직선 걷기 ${Q}번 영상`;$('bk').href='index.html?unit=6&n='+Q;$('bk').textContent=`${Q}번 직접 걸어 보기`;if(Q<8){$('nx').hidden=false;$('nx').href='video.html?q='+(Q+1);$('nx').textContent=`${Q+1}번 영상 보기`}}
+if(window.WALK)$('nav').innerHTML=['설명',1,2,3,4,5,6,7,8].map((n,i)=>`<a href="video.html${i?'?q='+i:''}"${i===Q?' aria-current="page"':''}>${n}${i?'번':''}</a>`).join('');
+v.src=SRC[0];$('pos').max=EN;v.volume=.45;v.ontimeupdate=tick;v.onplay=tick;v.onpause=v.onended=show;v.onclick=$('play').onclick=go;
 $('pos').oninput=e=>{hold=0;quiet();cue=-1;v.currentTime=+e.target.value;show()};
 $('voice').onclick=()=>{on=!on;if(!on){const h=hold;hold=0;quiet();if(h)v.play().catch(()=>{})}else cue=-1;note()};
 $('full').onclick=()=>{const b=$('box');if(document.fullscreenElement)document.exitFullscreen();else if(b.requestFullscreen)b.requestFullscreen().catch(()=>{});else if(v.webkitEnterFullscreen)v.webkitEnterFullscreen()};
