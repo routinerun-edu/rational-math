@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>홍정하의 수학 실험실</title>
+<meta name="claude:search" content="초등학생이 어려운 수학 개념을 손으로 움직이며 익히는 가상 수학 실험실. 조선의 수학자 홍정하 선생님과 함께 서술형 풀이의 까닭 찾기, 차례 맞추기, 빈칸 채우기, 틀린 곳 고치기, 혼자 쓰기를 연습해요. 3학년 1학기 시간 단원의 움직이는 그림 실험 6가지와 서술형 문제 6개가 있어요. 맑은 하늘색 배경에 흰 노트가 있는 밝은 화면이에요.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@700&family=Gowun+Dodum&family=Jua&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--board:#FFFDF6;--sky:#A9DDF8;--green:#1F6FB5;--mint:#D5ECFB;--paper:#fff;--card:#fff;--line:#C5DCEA;--ink:#1F3247;--mut:#4F6478;--gold:#FFD54A;--red:#D8402F;--navy:#CF4218}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--board);color:var(--ink);font:17px/1.6 "Gowun Dodum","Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all;overflow-x:clip}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;touch-action:manipulation}
+button:focus-visible,svg:focus-visible,input:focus-visible{outline:3px solid #E8A33D;outline-offset:2px}
+h1,h2{font-family:"Jua","Gowun Dodum",sans-serif;font-weight:400;line-height:1.1;margin:0}
+[hidden]{display:none!important}
+svg text{font-family:"Gowun Dodum","Apple SD Gothic Neo","Malgun Gothic",sans-serif;font-weight:700;user-select:none;-webkit-user-select:none}
+.hero{position:relative;background:linear-gradient(#8FD2F7,#D9F1FD);overflow:hidden}.hero #scene{position:absolute;inset:0;width:100%;height:100%;right:auto;top:0}
+.hero .in{position:relative;max-width:1080px;height:clamp(280px,38vw,380px);margin:auto;padding:26px 20px 56px;display:flex;flex-direction:column;justify-content:space-between}
+.hero #heroS{position:absolute;right:-30px;top:-20px;height:118%;width:auto}
+.hero h1{position:relative;font-size:clamp(34px,6vw,54px);color:#12395E}
+.hero h1 span{display:block}
+.hero p{position:relative;margin:8px 0 0;color:#12395E;font-weight:700}
+.now{font:400 clamp(20px,3vw,28px)/1.25 "Jua",sans-serif!important}
+.now small{display:block;font:700 15px "Gowun Dodum",sans-serif;color:#2B5578}
+.wrap{max-width:1080px;margin:auto;padding:0 20px 40px}
+.say{display:flex;gap:12px;align-items:center;background:#FFF6D6;border-radius:16px;padding:12px 16px}
+.say svg{flex:none;width:58px;height:66px}
+.home .say{margin-top:-34px;position:relative;box-shadow:0 6px 20px #1f6fb52e}
+.bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;color:var(--ink);margin:20px 0 12px}
+.bar .n{font:400 24px "Jua",sans-serif;color:var(--navy)}
+.dots{display:flex;gap:6px}.dots i{width:18px;height:18px;border-radius:50%;border:2px solid #9CC3DC}.dots i.on{background:var(--red);border-color:#ff9d8f}
+.bar .sp{flex:1}
+.units{display:flex;flex-wrap:wrap;gap:8px}.units button{min-height:44px;padding:0 18px;border-radius:22px;border:2px solid #9CC3DC;background:#fff;color:var(--ink);font-weight:700}.units button.on{background:var(--gold);border-color:var(--gold);color:var(--ink)}
+.uh{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin:18px 0 12px;color:var(--mut)}.uh h2{font-size:30px;color:var(--green)}
+.mini{min-height:44px;padding:0 16px;border-radius:22px;border:2px solid #9CC3DC;background:#fff;color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.ex{position:relative;text-align:left;background:var(--card);border:2px solid var(--line);border-radius:18px;padding:0 0 14px;overflow:hidden;display:flex;flex-direction:column}
+.ex svg{width:100%;aspect-ratio:16/9;display:block;background:#DDF2FD}
+.ex b{font:400 20px/1.2 "Jua",sans-serif;padding:12px 14px 2px}
+.ex span{font-size:15px;color:var(--mut);padding:0 14px;line-height:1.4}
+.ex:hover:not(:disabled){box-shadow:0 0 0 4px var(--gold)}
+.ex.sp{grid-column:1/-1;background:var(--gold);padding:8px 4px 14px}.ex:disabled{cursor:default;background:#FFF3C9}
+.st{position:absolute;right:8px;top:8px;width:46px;height:46px;border-radius:50%;border:3px solid var(--red);background:#FFFBF2ee;color:var(--red);font:700 15px/38px "Gowun Batang",serif;text-align:center;transform:rotate(-14deg)}
+.foot{color:var(--mut);font-size:14px;margin-top:22px}
+body:has(#lab:not([hidden])){background:#CDEBFB}
+.lab{max-width:1120px;margin:auto;padding:14px 16px 28px}
+.sheet{background:var(--paper);border-radius:22px;padding:18px 20px;box-shadow:0 8px 30px #1f6fb52b}
+#B{display:flex;flex-direction:column;gap:14px;margin-top:14px}
+.top{display:flex;align-items:center;gap:12px}.top h2{flex:1;font-size:clamp(22px,3.4vw,30px)}
+.x{width:44px;height:44px;border-radius:50%;border:2px solid #9CC3DC;background:none}
+.steps{display:flex;gap:6px}.steps span{flex:1;text-align:center;padding:6px 2px;border-radius:999px;background:#EEF4F8;color:#4F6478;font-weight:700;font-size:15px;white-space:nowrap}
+.steps .on{background:var(--green);color:#fff}.steps .ok{background:var(--mint);color:var(--green)}
+.play{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:16px;align-items:start}
+.cv{width:100%;aspect-ratio:440/330;border-radius:16px;display:block;background:#E4F5FE;touch-action:pan-y;cursor:grab}
+.cv:active{cursor:grabbing}
+.live{background:#FFEFAE;color:var(--ink);border-radius:12px;padding:10px 14px;font-weight:700;min-height:48px;margin-top:8px}
+.side{display:flex;flex-direction:column;gap:12px}
+.row{display:flex;gap:8px;flex-wrap:wrap}.row button{flex:1 1 84px;min-height:48px;padding:4px 8px;border-radius:12px;border:2px solid var(--line);background:var(--card);font-weight:700;font-size:16px;line-height:1.25}
+.row button.on{background:var(--green);color:#fff;border-color:var(--green)}
+.ctl{display:flex;flex-direction:column;gap:8px}
+.find{list-style:none;margin:0;padding:0;display:grid;gap:6px}.find li{padding:8px 12px;border-radius:12px;background:#EEF4F8;color:#3E5468;font-weight:700;font-size:15px;line-height:1.35}
+.find li.ok{background:var(--green);color:#fff}
+.lbl{font-weight:700;font-size:15px;color:var(--mut)}
+.nav{display:flex;gap:10px}.nav button{min-height:52px;border-radius:14px;font-weight:700;padding:4px 12px}
+.go{flex:2;background:var(--navy);color:#fff;border:0;font-size:18px}.go:disabled{opacity:.4;cursor:default}
+.gh{flex:1;background:none;border:2px solid #9CC3DC;color:var(--ink)}
+.q{font-size:20px;font-weight:700;line-height:1.5}
+.opt{display:block;width:100%;text-align:left;min-height:56px;margin:0 0 10px;padding:8px 16px;border-radius:14px;border:2px solid var(--line);background:var(--card);font-weight:700}
+.lab{min-height:100vh}
+.opt.sel{border-color:var(--green);background:#E1F1FC;box-shadow:inset 0 0 0 1px var(--green)}
+.res{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}
+.res div{background:#EFF8FE;border-radius:14px;padding:12px 14px;line-height:1.5}.res div>b:first-child{display:block;font:400 19px/1.3 "Jua",sans-serif;color:var(--green)}
+.bl{display:inline-block;min-width:80px;padding:0 10px;margin:0 2px;border-bottom:3px solid var(--green);text-align:center;color:var(--green);font-weight:700}
+.sen{font-size:20px;line-height:2}
+.note{background:var(--card);border:2px dashed var(--line);border-radius:14px;padding:12px 16px}
+.stamp{margin:4px auto;width:150px;height:150px;border-radius:50%;border:6px double var(--red);color:var(--red);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font:700 23px/1.3 "Gowun Batang",serif;transform:rotate(-12deg);animation:st .5s cubic-bezier(.2,1.6,.4,1)}
+.stamp span{font-size:13px;max-width:104px}
+.stamp.gold{border-color:#A87A1C;color:#8a620f;background:radial-gradient(#FFF4CC,transparent 70%)}
+@keyframes st{from{transform:scale(2.4) rotate(-30deg);opacity:0}}
+.c{text-align:center}
+.ans{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;font-size:20px;font-weight:700}
+.ans input{width:84px;height:56px;text-align:center;font-size:24px;font-weight:700;border-radius:12px;border:2px solid var(--line);background:var(--card);margin-right:6px}
+.ans input.bad{border-color:var(--red);background:#FBE7E2}
+.pq{background:#EFF8FE;border-radius:16px;padding:16px 18px;font-size:20px;line-height:1.65}
+.sol{margin:0;padding-left:1.3em}
+h3{margin:0;font:400 19px/1.3 "Jua","Gowun Dodum",sans-serif;color:var(--green)}
+.how{list-style:none;display:flex;flex-wrap:wrap;gap:8px 26px;margin:0 0 18px;padding:0;font-weight:700}.how li{position:relative}.how li+li::before{content:"";position:absolute;left:-17px;top:.62em;width:7px;height:7px;border:solid var(--navy);border-width:2px 2px 0 0;transform:rotate(45deg)}
+.wg{margin-bottom:24px}.wg h3{font-size:22px;color:var(--ink)}.wg p{margin:2px 0 10px;color:var(--mut)}.pc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.pc button{display:flex;flex-direction:column;gap:6px;text-align:left;background:#FFF6D6;border:2px solid #F3DD92;border-radius:18px;padding:14px 16px}.pc button:hover{border-color:var(--navy)}.pc b{font:400 24px/1.1 "Jua",sans-serif;color:var(--navy)}.pc span{font-size:16px;line-height:1.5;flex:1}.pc .dots i{width:14px;height:14px;background:#fff}.pc .dots i.on{background:var(--red)}
+.bar h2{font-size:30px;color:var(--green)}.w2{border-top:2px solid var(--line);padding-top:26px;margin-top:34px!important}
+.wr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:22px;align-items:start}.wr aside,.nt,#wf{display:flex;flex-direction:column;gap:12px}.wp{width:100%;display:block;background:#E4F5FE;border-radius:14px}
+.ms{display:grid;gap:6px}.ms button{display:flex;flex-wrap:wrap;gap:0 10px;align-items:baseline;text-align:left;min-height:44px;padding:8px 14px;border-radius:12px;border:2px solid var(--line);background:#fff}.ms span{font-size:15px;color:var(--mut)}.ms .on{background:var(--green);border-color:var(--green);color:#fff}.ms .on span{color:#E3F2FC}
+.lk{min-height:48px;border-radius:14px;font-weight:700;flex:none}
+.fr{display:grid;grid-template-columns:92px minmax(0,1fr);gap:12px;padding:12px 0;border-bottom:2px solid #E3EEF6}.fr p{margin:0}.fr>div{display:flex;flex-direction:column;gap:10px}
+.ln{display:block;width:100%;text-align:left;background:none;border:0;padding:0}.why{display:block;color:var(--mut)}.eq{display:block;font-weight:700;font-size:18px;color:var(--ink)}.cur{background:#FFF9E3;border-radius:14px;padding:12px}button.ln{border:2px solid var(--line);border-radius:12px;padding:10px 12px}button.ln:hover{border-color:var(--navy)}.err{background:#FDE9E4;border:2px solid var(--red);border-radius:12px;padding:10px 12px}.fixed{background:#E9F7E3;border-radius:12px;padding:10px 12px}
+.hole{display:block;color:var(--navy);font-weight:700}.ch{display:grid;gap:8px;margin:10px 0}.ch button{text-align:left;min-height:48px;padding:8px 14px;border-radius:12px;border:2px solid #9CC3DC;background:#fff;line-height:1.5}.ch button:hover{border-color:var(--navy)}
+.nt input,.nt select{height:44px;font-size:18px;font-weight:700;text-align:center;border:2px solid #9CC3DC;border-radius:10px;background:#fff;color:var(--ink);margin:2px 3px}.nt input{width:58px}.nt select{padding:0 6px}.nt .bad{border-color:var(--red);background:#FBE7E2}.nt :disabled{opacity:1;background:#E9F7E3;border-color:#A9D49A}
+textarea{width:100%;font:17px/1.6 "Gowun Dodum",sans-serif;color:var(--ink);border:2px solid var(--line);border-radius:12px;padding:8px 12px;background:#fff;resize:vertical;field-sizing:content}textarea:focus-visible{outline:3px solid #E8A33D}.keys button{flex:0 1 auto;min-width:48px;padding:4px 12px}
+.ck{display:flex;flex-wrap:wrap;gap:8px}.ck span{padding:6px 14px;border-radius:12px;background:#FDE9E4;font-weight:700}.ck .ok{background:#E9F7E3}.em0{margin:0;color:var(--mut)}.mine{white-space:pre-wrap;overflow-wrap:anywhere}.mh{font-size:24px;margin-top:14px;color:var(--navy)}
+@media(max-width:760px){.pc,.wr{grid-template-columns:minmax(0,1fr)}.fr{grid-template-columns:minmax(0,1fr);gap:4px}.ms{grid-template-columns:repeat(2,minmax(0,1fr))}.ms span{display:none}.wr .lk{order:0}}
+@media(max-width:760px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.play{grid-template-columns:minmax(0,1fr)}.lab{padding:0}.sheet{border-radius:0;padding:12px 12px 24px;min-height:100vh;box-shadow:none}.steps{gap:4px}.steps span{font-size:13px}.wrap{padding:0 12px 32px}.ex b{font-size:18px;padding:10px 10px 2px}.ex span{font-size:14px;padding:0 10px}.q,.sen,.pq{font-size:18px}.hero #heroS{right:-120px}.hero .now{background:#ffffffd9;width:fit-content;border-radius:12px;padding:2px 10px;margin-left:-10px}.hero h1,.hero h1+p{text-shadow:0 0 10px #C4E8FB,0 0 10px #C4E8FB,0 0 4px #C4E8FB}}
+@media(max-width:520px){.wide{display:none}}
+.mi{display:flex;align-items:center;gap:8px 18px;background:#FFEFAE;border-radius:18px;padding:12px 20px;min-height:84px}.mi strong{display:block;font:400 clamp(23px,3.6vw,32px)/1.2 "Jua","Gowun Dodum",sans-serif;color:var(--ink)}.mi div{flex:1}.mi p{margin:0 0 2px;color:#2C6B2A;font-weight:700}.mi .go{flex:none;min-height:56px;padding:0 26px;border-radius:14px;font-size:20px;font-weight:700}.mi .dots i{background:#fff}.mi .dots i.on{background:var(--red)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.sheet .play{grid-template-columns:minmax(0,2.3fr) minmax(0,1fr)}.sheet .ctl{align-self:center}.sheet .ctl .row button{min-height:68px;font-size:18px}.cv:focus:not(:focus-visible){outline:none}
+.ping{animation:pg 1.2s ease-out infinite}@keyframes pg{from{transform:scale(.7);opacity:1}to{transform:scale(1.6);opacity:0}}
+.qz{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.qz button{background:#EFF8FE;border:3px solid var(--line);border-radius:18px;padding:12px}.qz button:hover:not(:disabled){border-color:var(--navy)}.qz svg{display:block;width:100%}.qz b{display:block;font:400 22px/1.4 "Jua",sans-serif}.qz .no{opacity:.35;border-color:var(--red);cursor:default}
+.done{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px 40px;background:#FFEFAE;border-radius:18px;padding:18px}.rl{flex:1 1 300px;text-align:center}.rl .qz{display:block;max-width:240px;margin:auto}.rl p{margin:6px 0 0;font-size:22px;line-height:1.45}
+.pp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:center}.pp .pq:only-child{grid-column:1/-1}.wg+.wg{margin-top:0}
+@media(max-width:760px){.sheet .play,.pp{grid-template-columns:minmax(0,1fr)}.mi{flex-wrap:wrap;padding:10px 14px}.mi .dots{flex-basis:100%}.mi .go{flex:1 1 100%}.qz{gap:8px}.qz button{padding:6px}.qz b{font-size:15px}}
+@media(prefers-reduced-motion:reduce){.ping{animation:none}.stamp{animation:none}}
+</style>
+</head>
+<body>
+<main id="home" class="home">
+  <header class="hero"><svg id="scene" viewBox="0 0 1200 380" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><g class="wide"><g transform="translate(560 84) scale(0.9)" fill="#fff"><circle cx="0" cy="0" r="26"/><circle cx="34" cy="-14" r="34"/><circle cx="74" cy="0" r="27"/><rect x="-24" y="0" width="122" height="27" rx="13"/></g><g transform="translate(400 176) scale(0.5)" fill="#fff"><circle cx="0" cy="0" r="26"/><circle cx="34" cy="-14" r="34"/><circle cx="74" cy="0" r="27"/><rect x="-24" y="0" width="122" height="27" rx="13"/></g></g><g transform="translate(1090 70) scale(0.8)" fill="#fff"><circle cx="0" cy="0" r="26"/><circle cx="34" cy="-14" r="34"/><circle cx="74" cy="0" r="27"/><rect x="-24" y="0" width="122" height="27" rx="13"/></g><path d="M0 300Q200 236 430 288T820 270T1200 262V380H0z" fill="#B9E3A0"/><path d="M0 340Q260 288 560 326T1200 304V380H0z" fill="#8FCB78"/>
+<g class="wide" transform="translate(440 212)"><rect x="22" y="44" width="136" height="58" fill="#FFF8E6"/><path d="M22 44h8v58h-8zM86 44h8v58h-8zM150 44h8v58h-8z" fill="#B8793F"/><path d="M42 58h32v44H42zM106 58h32v24h-32z" fill="#FFE08A"/><path d="M58 58v44M42 80h32M122 58v24M106 70h32" stroke="#B8793F" stroke-width="2.500"/><path d="M-14 46Q24 36 40 6H140Q156 36 194 46Q90 56-14 46z" fill="#4F6F9A"/><path d="M36 2H144v9H36z" fill="#3A557D"/><rect x="10" y="100" width="160" height="10" rx="2" fill="#D9CDB8"/></g></svg><div class="in"><svg id="heroS" viewBox="0 0 480 440" aria-hidden="true"></svg>
+    <div><h1><span>홍정하의</span> 수학 실험실</h1><p>움직여 보고, 까닭을 쓰는 수학</p></div><p class="now" id="now"></p></div></header>
+  <div class="wrap">
+    <div class="say" id="teacher"><svg viewBox="0 0 58 66" aria-hidden="true"><path d="M7 66c0-20 9-27 22-27s22 7 22 27z" fill="#4C78A8"/><path d="M29 39l-9 9 9 8 9-8z" fill="#FFFBF2"/><path d="M29 55l-3 11M30 55l5 10" stroke="#2C3140" stroke-width="2.4" stroke-linecap="round"/><circle cx="29" cy="28" r="14" fill="#F6D7B8"/><path d="M18 17L20 3q9-3 18 0l2 14z" fill="#2B2A33"/><ellipse cx="29" cy="18" rx="27" ry="4.6" fill="#2B2A33"/><path d="M16 21q-1 12 5 19M42 21q1 12-5 19" stroke="#2B2A33" stroke-width="1.4" fill="none"/><circle cx="23.5" cy="28" r="1.9" fill="#2B2A33"/><circle cx="34.5" cy="28" r="1.9" fill="#2B2A33"/><path d="M23 35q6-4 12 0M29 38v6" stroke="#2B2A33" stroke-width="2.2" fill="none" stroke-linecap="round"/><circle cx="20" cy="32.500" r="2.300" fill="#EFA08E"/><circle cx="38" cy="32.500" r="2.300" fill="#EFA08E"/></svg>
+    <div><b>홍정하 선생님</b><br>글은 나중에! 그림부터 <b>움직여</b> 보거라.</div></div>
+    <div class="bar"><h2>움직여 보기</h2><span class="n" id="cnt"></span><span class="sp"></span><button class="mini" id="snd"></button></div>
+    <nav class="units" id="units" aria-label="단원 고르기"></nav>
+    <div id="list"></div>
+    <div class="uh w2"><h2>풀이 쓰기</h2><span>움직여 본 것을 식과 까닭으로 써요</span></div>
+    <ol class="how"><li>구하는 것</li><li>아는 것</li><li>식과 까닭</li><li>확인</li><li>답</li></ol>
+    <div id="wlist"></div>
+    <p class="foot">풀이가 막히면 “움직여 보기”로 돌아가요. 연습 표시와 쓰던 풀이, 도장은 이 기기의 브라우저에만 저장돼요.</p>
+  </div>
+</main>
+<main id="lab" class="lab" hidden><div class="sheet"><div class="top"><h2 id="T"></h2><button class="x" data-home aria-label="실험 목록으로">✕</button></div><div id="B"></div></div></main>
+<script>
+{
+/* ===== 저장, 소리 ===== */
+const $=s=>document.querySelector(s), KEY='timelab-3-1';
+let ST={done:{},snd:1,lv:1}; try{Object.assign(ST,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(ST))}catch(e){}};
+let AC=null; const tone=(f,t=.1,v=.07,ty='sine',w=0)=>{if(!ST.snd)return;try{AC=AC||new (window.AudioContext||webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain(),n=AC.currentTime+w;o.type=ty;o.frequency.value=f;g.gain.setValueAtTime(v,n);g.gain.exponentialRampToValueAtTime(.0001,n+t);o.connect(g).connect(AC.destination);o.start(n);o.stop(n+t)}catch(e){}};
+const SFX={pop:()=>tone(620,.08),tick:()=>tone(1400,.03,.03,'square'),find:()=>{tone(660,.12);tone(990,.2,.07,'sine',.1)},no:()=>tone(200,.16,.07,'triangle'),stamp:()=>{tone(120,.2,.2,'triangle');[523,659,784].forEach((f,i)=>tone(f,.3,.06,'sine',.15+i*.1))}};
+
+/* ===== 시간 계산 도우미 (모두 초 단위) ===== */
+const HR=3600, t3=(h,m=0,s=0)=>h*HR+m*60+s, sp=t=>[Math.floor(t/HR),Math.floor(t/60)%60,t%60];
+const dur=t=>{const[h,m,s]=sp(t);return [h&&h+'시간',m&&m+'분',s&&s+'초'].filter(Boolean).join(' ')||'0초'};
+const at=(t,o={})=>{const[h,m,s]=sp(t),k=h%24;return (o.ap?(k<12?'오전 ':'오후 '):'')+(o.h24?k:(k%12||12))+'시'+(m||s||o.m?` ${m}분`:'')+(s||o.s?` ${s}초`:'')};
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)), rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1)), any=a=>a[rnd(0,a.length-1)];
+
+/* ===== 그림 도우미 ===== */
+const PI=Math.PI, WHT='#23405C', GOLD='#FFD54A', GT='#B23F0C', DK='#1F2A38';
+const tx=(t,x,y,z=17,c=WHT,a='middle')=>`<text x="${x}" y="${y}" font-size="${z}" fill="${c}" text-anchor="${a}">${t}</text>`;
+const rc=(x,y,w,h,f,r=0,e='')=>`<rect x="${x}" y="${y}" width="${Math.max(0,w)}" height="${h}" rx="${r}" fill="${f}" ${e}/>`;
+const ln=(a,b,c,d,s=WHT,w=2,e='')=>`<line x1="${a}" y1="${b}" x2="${c}" y2="${d}" stroke="${s}" stroke-width="${w}" ${e}/>`;
+const knob=(x,y,c)=>`<circle cx="${x}" cy="${y+2}" r="14" fill="#0005"/><circle cx="${x}" cy="${y}" r="14" fill="${c}" stroke="#fff" stroke-width="3"/><path d="M${x-3} ${y-5}l-4 5 4 5M${x+3} ${y-5}l4 5-4 5" stroke="#fff" stroke-width="2" fill="none"/>`;
+function clock(cx,cy,r,t,o={}){const[h,m,s]=sp(t),P=(a,k)=>{const q=a*PI/180;return [(cx+Math.sin(q)*r*k).toFixed(1),(cy-Math.cos(q)*r*k).toFixed(1)]};
+  let g=`<circle cx="${cx}" cy="${cy}" r="${r}" fill="${o.rim||'#C58C50'}"/><circle cx="${cx}" cy="${cy}" r="${r*.92}" fill="#FFFBF2"/>`;
+  for(let i=0;i<60;i++){const b=i%5===0;g+=ln(...P(i*6,.89),...P(i*6,b?.81:.85),b?DK:'#A99C84',b?2:1)}
+  for(let i=1;i<=12;i++){const p=P(i*30,.68);g+=tx(i,p[0],+p[1]+r*.075,(r*.2).toFixed(1),DK)}
+  const hd=(a,k,w,c)=>ln(...P(a+180,.1),...P(a,k),c,w,'stroke-linecap="round"');
+  g+=hd((h%12)*30+m/2,.48,r*.075,DK)+hd(m*6+s/10,.72,r*.05,'#2F5A4E');
+  if(o.sec)g+=hd(s*6,.8,Math.max(2,r*.028),'#D8433B');
+  return g+`<circle cx="${cx}" cy="${cy}" r="${r*.055}" fill="#D8433B"/>`}
+
+/* ===== 비슷한 문제 만들기: 단계 1(쉬움), 2(교재만큼) ===== */
+const GEN={
+point(l){const h=rnd(1,10),a=l<2?rnd(1,5)*5:rnd(7,10)*5,d=l<2?rnd(2,(55-a)/5)*5:rnd(5,10)*5,s=t3(h,a),e=s+d*60;
+  return {pic:['span',s,e],q:`${at(s)}에 책을 펴서 ${at(e)}에 덮었어요. 책을 읽은 <b>시간</b>은 몇 분일까요?`,u:['분'],a:[d],h:l<2?'시작한 시각에서 끝난 시각까지 몇 분을 건너가나요?':`먼저 ${at(t3(h+1))}까지 몇 분인지 세고, 그다음을 더해요.`,
+  s:l<2?[`${a+d}분 − ${a}분 = ${d}분`]:[`${at(s)}에서 ${at(t3(h+1))}까지 ${60-a}분`,`${at(t3(h+1))}에서 ${at(e)}까지 ${sp(e)[1]}분`,`${60-a}분 + ${sp(e)[1]}분 = ${d}분`]}},
+sixty(l){if(l<2||Math.random()<.5){const n=l<2?rnd(65,115):rnd(125,290),m=Math.floor(n/60);return {q:`${n}초는 몇 분 몇 초일까요?`,u:['분','초'],a:[m,n%60],h:`${n}초 안에 60초가 몇 번 들어 있나요?`,s:[`60초 × ${m} = ${m*60}초이므로 ${m}분`,`${n}초 − ${m*60}초 = ${n%60}초`]}}
+  const m=rnd(2,4),s=rnd(5,55);return {q:`${m}분 ${s}초는 모두 몇 초일까요?`,u:['초'],a:[m*60+s],h:`1분은 60초예요. ${m}분은 몇 초인가요?`,s:[`${m}분 = 60초 × ${m} = ${m*60}초`,`${m*60}초 + ${s}초 = ${m*60+s}초`]}},
+songs(l){const h=rnd(1,10),m=l<2?rnd(1,8)*5:rnd(56,58),x=l<2?rnd(5,25):rnd(30,55),y=l<2?rnd(5,30):rnd(30,55),p=t3(0,rnd(2,3),x),r=t3(0,rnd(1,2),y),S=t3(h,m),n=any([['바람 노래','달팽이 노래'],['종이접기 영상','줄넘기 영상'],['구름 노래','고래 노래']]);
+  return {pic:['songs',S,p,r,n],q:`${at(S)}부터 ${n[0]}(${dur(p)})와 ${n[1]}(${dur(r)})을 끊김 없이 이어서 틀었어요. 다 끝난 시각은 몇 시 몇 분 몇 초일까요?`.replace(/\)와 /,n[0].endsWith('영상')?')과 ':')와 ').replace(/\)을 끊/,n[1].endsWith('영상')?')을 끊':')를 끊'),u:['시','분','초'],a:sp(S+p+r),h:'두 시간을 먼저 더하고, 그 시간을 시작한 시각에 더해요. 60초는 1분, 60분은 1시간으로 바꿔요.',
+  s:[`걸린 시간: ${dur(p)} + ${dur(r)} = ${dur(p+r)}`,`끝난 시각: ${at(S)} + ${dur(p+r)} = ${at(S+p+r,{s:1})}`]}},
+sun(l){let R,S;if(l<2){const a=rnd(1,5)*5;R=t3(rnd(5,7),a);S=t3(rnd(17,19),a+rnd(1,5)*5)}else{R=t3(rnd(5,6),rnd(35,55),rnd(30,50));S=t3(rnd(18,19),rnd(5,30),rnd(5,25))}const D=S-R,N=86400-D;
+  return {pic:['sun',R,S,l<2?'낮':'밤'],q:`해가 ${at(R,{ap:1})}에 뜨고 ${at(S,{ap:1})}에 졌어요. 이날 <b>${l<2?'낮':'밤'}의 길이</b>는 얼마일까요?`,u:l<2?['시간','분']:['시간','분','초'],a:l<2?sp(D).slice(0,2):sp(N),h:`오후 시각은 12를 더해 ${at(S,{h24:1}).replace(/분$/,'분으')}로 바꿔요.${l<2?'':' 낮의 길이를 구한 다음 24시간에서 빼요.'}`,
+  s:[`낮의 길이: ${at(S,{h24:1})} − ${at(R)} = ${dur(D)}`,...(l<2?[]:[`24시간 = 23시간 59분 60초`,`밤의 길이: 23시간 59분 60초 − ${dur(D)} = ${dur(N)}`])]}},
+borrow(l){if(l<2){const a=t3(0,rnd(5,9),rnd(5,25)),b=t3(0,rnd(1,3),rnd(30,55)),[,m,s]=sp(a);return {q:`${dur(a)} − ${dur(b)}는 얼마일까요?`,u:['분','초'],a:sp(a-b).slice(1),h:`${s}초에서 바로 뺄 수 없어요. 1분을 60초로 바꿔요.`,s:[`${dur(a)} = ${m-1}분 ${s+60}초`,`${m-1}분 ${s+60}초 − ${dur(b)} = ${dur(a-b)}`]}}
+  const a=t3(rnd(15,20),rnd(5,25),rnd(5,25)),b=t3(rnd(4,8),rnd(30,50),rnd(30,55)),[h,m,s]=sp(a);return {q:`${dur(a)} − ${dur(b)}는 얼마일까요?`,u:['시간','분','초'],a:sp(a-b),h:'초부터 빼요. 1분은 60초로, 1시간은 60분으로 바꿔요.',s:[`1분을 60초로: ${h}시간 ${m-1}분 ${s+60}초`,`1시간을 60분으로: ${h-1}시간 ${m+59}분 ${s+60}초`,`자리마다 빼면 ${dur(a-b)}`]}},
+slow(l){const e=l<2?any([5,10]):any([12,15,18,20]),H=l<2?rnd(3,5):rnd(6,7),b=l<2?rnd(1,4)+12:rnd(8,11),S=t3(b),E=t3(b+H),L=e*H;
+  return {pic:['slow',b,H,e],q:`1시간에 ${e}초씩 늦어지는 시계를 ${at(S,{ap:1})}에 정확히 맞췄어요. 이날 ${at(E,{ap:1})}에 이 시계가 가리키는 시각은 오후 몇 시 몇 분 몇 초일까요?`,u:['시','분','초'],a:(([h,m,s])=>[h%12||12,m,s])(sp(E-L)),h:`${at(S,{ap:1})}부터 ${at(E,{ap:1})}까지 몇 시간인지 먼저 세어 봐요.`,
+  s:[`지난 시간: ${H}시간`,`늦어진 시간: ${e}초 × ${H} = ${L}초${L>=60?` = ${dur(L)}`:''}`,`${at(E,{ap:1})} − ${dur(L)} = ${at(E-L,{ap:1,s:1})}`]}}
+};
+
+/* ===== 실험 6가지 =====  i:처음 상태 draw:그림 live:설명 ctl:단추 act:단추 동작 down/move:끌기 key:방향키 */
+const row=(...b)=>`<div class="row">${b.join('')}</div>`, bt=(v,t,on)=>`<button data-c="${v}" class="${on?'on':''}"${on===undefined?'':` aria-pressed="${!!on}"`}>${t}</button>`;
+const SONG=[['별 노래',100,'#E58A6B'],['비 노래',150,'#7DB2D8'],['꽃 노래',125,'#D8B24A']];
+const BP=[[[18,20,10],[6,45,30]],[[24,0,0],[11,34,40]]], U3=['시간','분','초'];
+const qs=g=>`<svg viewBox="0 0 200 130" aria-hidden="true">${g}</svg>`, qp=g=>[qs(g)], qc=v=>[qs(clock(100,64,60,v,{sec:v%60?1:0})),at(v,{s:v%60||v===t3(7)?1:0,m:1})], flag=(x,c)=>ln(x,24,x,100,c,5)+`<path d="M${x} 24l30 11-30 11z" fill="${c}"/>`,
+ one=(x,y=44)=>rc(x,y,58,36,GOLD,8)+tx('1분',x+29,y+25,17,DK), cells=(x,n)=>Array.from({length:60},(_,i)=>rc(x+(i%10)*10.8,32+Math.floor(i/10)*10.8,9,9,i<n?'#E8644A':'#C3DEED',2)).join(''),
+ card=(a,u)=>rc(40,20,120,90,GOLD,16)+tx(a+u,100,75,32,'#B8331B'), qb=n=>[qs(rc(10,40,97.5,46,'#FFC93C')+rc(107.5,40,n*7.5,46,'#3C5594')+rc(10,40,180,46,'none',0,`stroke="${WHT}" stroke-width="2" stroke-dasharray="5 4"`)+tx('낮 13',58,69,17,DK)+tx('밤',107.5+n*3.75,69,17,'#fff')+tx('하루 24시간',100,112,15)),`밤 ${n}시간`];
+const X=[
+{k:'point',n:'시각과 시간은 달라요',d:'깃발을 끌어 언제와 얼마 동안을 나눠요',
+ i:()=>({a:10,b:35,s:0,m:{}}),
+ near(s,x){s.s=Math.abs(x-40-s.a*6)<=Math.abs(x-40-s.b*6)?0:1},down(s,x){this.near(s,x)},
+ move(s,x,y,got){this.set(s,Math.round((x-40)/30)*5,got)},
+ set(s,v,got){s.s?s.b=clamp(v,s.a+5,60):s.a=clamp(v,0,s.b-5);if(s.a!==10&&!s.s)got('mv');if(s.b-s.a===30){s.m[s.a]=1;got('t30');if(Object.keys(s.m).length>1)got('two')}},
+ key(s,d,got){this.set(s,(s.s?s.b:s.a)+d*5,got)},
+ ctl:s=>row(bt('0','시작 깃발',!s.s),bt('1','끝 깃발',!!s.s))+row(bt('-','5분 이르게'),bt('+','5분 늦게')),
+ act(s,v,got){v==='-'||v==='+'?this.key(s,v==='+'?1:-1,got):s.s=+v},
+ live:s=>`${at(t3(3,s.a))}(시각)부터 ${at(t3(3,s.b))}(시각)까지, 사이의 시간은 ${s.b-s.a===60?'60분, 곧 1시간':s.b-s.a+'분'}이에요`,
+ draw(s){const A=40+s.a*6,B=40+s.b*6;let g=clock(110,82,64,t3(3,s.a))+clock(330,82,64,t3(3,s.b))+tx('시작한 시각 '+at(t3(3,s.a)),110,172,16,'#B8331B')+tx('끝난 시각 '+at(t3(3,s.b)),330,172,16,'#1B659C');
+  g+=rc(A,238,B-A,24,GOLD)+tx(`시간 ${s.b-s.a}분`,clamp((A+B)/2,60,380),206,21,GT)+`<path d="M${A} 230v-10H${B}v10" fill="none" stroke="${GT}" stroke-width="2"/>`+ln(30,262,410,262,WHT,3);
+  for(let i=0;i<=12;i++)g+=ln(40+i*30,262,40+i*30,i%2?268:273,WHT,2)+(i%2?'':tx(i===0?'3시':i===12?'4시':i*5+'분',40+i*30,320,15));
+  return g+ln(A,226,A,288,'#E8644A',3)+ln(B,226,B,288,'#4C93C6',3)+knob(A,288,'#E8644A')+knob(B,288,'#4C93C6')},
+ find:[["mv", "빨간 깃발을 끌어 봐요", "깃발이 선 곳이 “시각”이에요"], ["t30", "두 깃발 사이를 30분으로!", "깃발 사이의 길이가 “시간”이에요"], ["two", "다른 자리에서도 30분!", "자리가 달라도 길이는 똑같이 30분"]],
+ hint:s=>[40+s.a*6,288],qz:{t:'“25분 동안”은 어느 그림일까요?',o:[qp(ln(20,86,180,86,WHT,4)+rc(50,62,90,24,GOLD)+flag(50,'#E8644A')+flag(140,'#4C93C6')),qp(ln(20,86,180,86,WHT,4)+flag(95,'#E8644A')),qp(clock(100,62,52,t3(3,25)))]},rule:'시각은 콕 찍은 <b>한 점</b>, 시간은 두 점 사이의 <b>길이</b>',
+ th:()=>`<path d="M60 150H380" stroke="${WHT}" stroke-width="6"/>`+rc(120,118,190,32,GOLD)+ln(120,60,120,180,'#E8644A',8)+`<path d="M120 60l52 18-52 18z" fill="#E8644A"/>`+ln(310,60,310,180,'#7DB2D8',8)+`<path d="M310 60l52 18-52 18z" fill="#7DB2D8"/>`},
+
+{k:'sixty',n:'60이 모이면 1이 돼요',d:'초바늘을 돌려 60초를 1분으로 바꿔요',touch:'none',
+ i:()=>({t:40}),
+ down(s,x,y,got){this.move(s,x,y,got)},move(s,x,y,got){if(Math.hypot(x-108,y-118)<12)return;let a=Math.round(Math.atan2(x-108,118-y)*30/PI),d=((a-s.t%60)%60+90)%60-30;this.go(s,d,got)},
+ go(s,d,got){const o=s.t;s.t=clamp(s.t+d,0,239);if(o!==s.t)SFX.tick();if(o<60&&s.t>=60)got('one');if(s.t===90)got('n90');if(s.t===145)got('n145')},
+ key(s,d,got){this.go(s,d,got)},ctl:()=>row(bt('10','+10초'),bt('5','+5초'),bt('1','+1초'))+row(bt('-10','−10초'),bt('-1','−1초'),bt('0','처음으로')),
+ act(s,v,got){+v?this.go(s,+v,got):s.t=0},
+ live:s=>s.t<60?`${s.t}초예요. 60칸이 꽉 차려면 ${60-s.t}초 더 필요해요`:`${s.t}초 = ${Math.floor(s.t/60)}분 ${s.t%60}초. 60초 묶음이 ${Math.floor(s.t/60)}개예요`,
+ draw(s){const m=Math.floor(s.t/60),r=s.t%60;let g=clock(108,118,96,s.t,{sec:1})+tx('초 칸 (60칸)',325,28,16);
+  for(let i=0;i<60;i++)g+=rc(228+(i%10)*19.5,38+Math.floor(i/10)*19.5,17,17,i<r?'#E8644A':'#C3DEED',3);
+  g+=tx('꽉 차면 1분으로!',325,176,15,GT);
+  for(let i=0;i<3;i++)g+=i<m?rc(228+i*66,188,60,44,GOLD,8)+tx('1분',258+i*66,217,19,DK):rc(229+i*66,189,58,42,'none',8,'stroke="#7FA9C2" stroke-width="2" stroke-dasharray="5 5"');
+  return g+rc(30,254,380,58,'#fff',14)+tx(`${s.t}초 = ${m}분 ${r}초`,220,292,28,GT)},
+ find:[["one", "60칸을 꽉 채워요", "60초가 모이면 1분!"], ["n90", "딱 90초를 만들어요", "60초 + 30초 = 1분 30초"], ["n145", "딱 145초를 만들어요", "60초 묶음 2개와 25초 = 2분 25초"]],
+ hint:s=>[108+Math.sin(s.t*PI/30)*70,118-Math.cos(s.t*PI/30)*70],qz:{t:'90초는 어느 그림일까요?',o:[qp(one(12)+cells(84,30)),qp([0,1,2,3,4,5,6,7,8].map(i=>one(8+(i%3)*64,8+Math.floor(i/3)*40)).join('')),qp(one(12)+cells(84,60))]},rule:'<b>60</b>초가 모이면 <b>1</b>분. 90초 = 1분 30초',
+ th:()=>clock(140,124,100,45,{sec:1})+[0,1,2,3,4,5,6,7,8].map(i=>rc(268+(i%3)*28,48+Math.floor(i/3)*28,24,24,'#E8644A',4)).join('')+rc(268,150,80,52,GOLD,10)+tx('1분',308,185,26,DK)},
+
+{k:'songs',n:'노래를 이어 들으면 몇 시?',d:'노래 띠를 붙이고 재생 막대를 끌어요',
+ i:()=>({b:t3(10,57),l:[0],p:0,o:{}}),
+ sum:s=>s.l.reduce((a,i)=>a+SONG[i][1],0),
+ down(s,x,y,got){this.move(s,x,y,got)},move(s,x,y,got){this.go(s,Math.round((x-30)/47.5*12)*5,got)},
+ go(s,v,got){const T=this.sum(s);s.p=clamp(v,0,T);if(T-s.p<5&&v>=T-8)s.p=T;const H=Math.ceil((s.b+1)/HR)*HR;if(s.b+s.p>=H)got('hour');if(s.p===T&&s.l.length>1){got('two');const k=s.b+[...s.l].sort().join(),v2=s.l.join();if(s.o[k]&&s.o[k]!==v2)got('swap');s.o[k]=s.o[k]||v2}},
+ key(s,d,got){this.go(s,s.p+d*5,got)},
+ ctl:(s,n)=>(n<3?'':row(bt('b1','10시 57분부터',s.b===t3(10,57)),bt('b2','3시 20분부터',s.b===t3(3,20))))+row(...SONG.map((o,i)=>bt('s'+i,`${o[0]}<br>${dur(o[1])}`,s.l.includes(i))))+row(bt('e','끝까지 재생'),s.l.length>1?bt('w','순서 바꾸기'):''),
+ act(s,v,got){if(v[0]==='b'){s.b=v==='b1'?t3(10,57):t3(3,20);s.p=0}else if(v[0]==='s'){const i=+v[1];s.l=s.l.includes(i)?s.l.filter(j=>j!==i):[...s.l,i];s.p=0}else{this.go(s,1e4,got);if(v==='w'){s.l.reverse();this.go(s,1e4,got)}}},
+ live(s){const T=this.sum(s);return !s.l.length?'노래를 하나 골라 붙여 보세요':s.p<T?`${at(s.b)}에서 ${dur(s.p)} 지난 시각은 ${at(s.b+s.p,{s:1})}. 막대를 끝까지 끌어요`:`노래 ${s.l.length}곡은 모두 ${dur(T)}. 다 끝난 시각은 ${at(s.b+T,{s:1})}!`},
+ draw(s){const k=47.5/60,T=this.sum(s),P=30+s.p*k;let x=30,g=clock(100,88,78,s.b+s.p,{sec:1})+tx('지금 시각',305,38,16)+tx(at(s.b+s.p,{s:1}),305,72,25,GT)+tx('지난 시간',305,112,16)+tx(dur(s.p),305,142,22);
+  g+=rc(30,206,380,44,'#C3DEED');for(const i of s.l){const w=SONG[i][1]*k;g+=rc(x,206,w-1.5,44,SONG[i][2],4)+tx(SONG[i][0],x+w/2,234,17,DK);x+=w}
+  for(let i=0;i<=8;i++){const[h,m]=sp(s.b+i*60),H=m===0;g+=ln(30+i*47.5,250,30+i*47.5,H?272:260,H?GT:WHT,H?4:2)+tx(H||i===0&&m!==57?(H?h+'시':m+'분'):m+'분',30+i*47.5,H?292:278,H?20:15,H?GT:WHT)}
+  return g+ln(P,192,P,252,'#E8443A',3)+knob(P,188,'#E8443A')+tx('시작 '+at(s.b),30,322,16,WHT,'start')},
+ find:[["two", "노래를 하나 더 붙이고 끝까지 끌어요", "걸린 시간을 더한 만큼 시계가 가요"], ["hour", "11시를 넘겨 봐요", "59분 다음은 11시 0분!"], ["swap", "노래 순서를 바꿔 봐요", "순서가 달라도 끝나는 시각은 같아요"]],
+ hint:s=>[30+s.p*47.5/60,188],qz:{t:'10시 57분에서 5분이 지나면?',o:[qc(t3(11,2)),qc(t3(10,52)),qc(t3(12,2))]},rule:'걸린 시간을 <b>더해요</b>. 62분은 <b>1시간 2분</b>',
+ th:()=>rc(50,86,130,64,'#E58A6B',8)+rc(184,86,196,64,'#7DB2D8',8)+[0,1,2,3,4,5,6,7].map(i=>ln(50+i*47,160,50+i*47,176,WHT,4)).join('')+tx('♪',115,132,40,DK)+tx('♫',282,132,40,DK)+ln(300,54,300,194,'#E8443A',6)+`<circle cx="300" cy="54" r="15" fill="#E8443A"/>`},
+
+{k:'sun',n:'낮과 밤을 더하면',d:'해 뜨는 때와 지는 때를 끌어 봐요',
+ i:()=>({r:380,e:1140,s:0}),
+ down(s,x){const f=v=>Math.abs(x-20-v/3.6);s.s=f(s.r)<=f(s.e)?0:1},move(s,x,y,got){this.set(s,Math.round((x-20)*.36)*10,got)},
+ set(s,v,got){s.s?s.e=clamp(v,960,1260):s.r=clamp(v,240,510);const D=s.e-s.r;if(D===720)got('eq');if(D>840)got('sum');if(D<600)got('win')},key(s,d,got){this.set(s,(s.s?s.e:s.r)+d*10,got)},
+ ctl:()=>`<div class="lbl">해 뜨는 시각</div>`+row(bt('r-','10분 일찍'),bt('r+','10분 늦게'))+`<div class="lbl">해 지는 시각</div>`+row(bt('e-','10분 일찍'),bt('e+','10분 늦게')),
+ act(s,v,got){s.s=v[0]==='e'?1:0;this.key(s,v[1]==='+'?1:-1,got)},
+ live:s=>`낮 ${dur((s.e-s.r)*60)} + 밤 ${dur((1440-s.e+s.r)*60)} = 24시간`,
+ draw(s){const f=v=>20+v/3.6,R=f(s.r),E=f(s.e),D=s.e-s.r,M=(R+E)/2,w=D/3.6;
+  let g=rc(0,0,440,176,'#2F4B8C')+rc(R,0,E-R,176,'#8CCBEA')+[[22,30],[60,84],[36,126],[88,24],[392,34],[418,96],[372,128],[404,150]].map(p=>p[0]<R-4||p[0]>E+4?`<circle cx="${p[0]}" cy="${p[1]}" r="2.4" fill="#FFF3C4"/>`:'').join('');
+  g+=`<path d="M${R} 150Q${M} -50 ${E} 150" fill="none" stroke="#fff" stroke-width="2.5" stroke-dasharray="6 7"/><circle cx="${M}" cy="50" r="23" fill="#FFC93C"/><path d="M0 156Q110 132 220 154T440 148V176H0z" fill="#3E7A56"/>`+tx('낮',M,112,24,'#17324A')+tx('밤',R/2,66,20,'#fff')+tx('밤',(440+E)/2,66,20,'#fff');
+  for(let h=0;h<=24;h+=3)g+=ln(f(h*60),176,f(h*60),h%6?182:187,WHT,2)+(h%6?'':tx(h===12?'낮 12시':h+'시',f(h*60),203,14,WHT,h?h===24?'end':'middle':'start'));
+  g+=knob(R,176,'#E8843A')+knob(E,176,'#4C7FC6')+tx(at(s.r*60,{ap:1}),110,232,17,'#A9500B')+tx(`${at(s.e*60,{ap:1})} (${at(s.e*60,{h24:1})})`,318,232,16,'#255A9E');
+  return g+rc(20,250,w,40,'#FFC93C')+rc(20+w,250,400-w,40,'#3C5594')+tx('낮 '+dur(D*60),20+w/2,276,16,DK)+tx('밤 '+dur((1440-D)*60),20+w+(400-w)/2,276,16,'#fff')+`<path d="M20 296v8H420v-8" fill="none" stroke="${WHT}" stroke-width="2"/>`+tx('하루 24시간',220,323,16)},
+ find:[["eq", "낮 12시간, 밤 12시간으로!", "12시간 + 12시간 = 24시간"], ["sum", "여름처럼! 낮을 14시간보다 길게", "낮이 길어지면 밤이 짧아져요"], ["win", "겨울처럼! 낮을 10시간보다 짧게", "낮이 짧아지면 밤이 길어져요"]],
+ hint:s=>[20+s.r/3.6,176],qz:{t:'낮이 13시간이면 밤은?',o:[qb(11),qb(13),qb(9)]},rule:'하루는 <b>24시간</b>. 밤 = 24시간 − 낮',
+ th:()=>rc(0,0,440,248,'#2F4B8C')+rc(120,0,200,248,'#8CCBEA')+`<circle cx="220" cy="88" r="42" fill="#FFC93C"/><path d="M0 200Q110 165 220 195T440 185V248H0z" fill="#3E7A56"/><path d="M66 60a26 26 0 1 0 22 40 22 22 0 0 1-22-40z" fill="#FFF3C4"/><circle cx="380" cy="60" r="4" fill="#FFF3C4"/><circle cx="350" cy="120" r="4" fill="#FFF3C4"/>`},
+
+{k:'borrow',n:'모자라면 60을 빌려요',d:'1시간을 60분으로 바꿔 빼 봐요',
+ i:()=>({p:0,t:[...BP[0][0]],b:[0,0],r:[null,null,null],m:'10초에서 30초를 뺄 수 있을까요?'}),
+ ctl:(s,n)=>(n<3?'':row(bt('q0','18시간에서 빼기',s.p===0),bt('q1','24시간에서 빼기',s.p===1)))+row(bt('r2','초 빼기'),bt('r1','분 빼기'),bt('r0','시간 빼기'))+row(bt('b0','1시간 빌리기'),bt('b1','1분 빌리기'),bt('z','다시')),
+ act(s,v,got){const B=BP[s.p][1],n=+v[1],no=m=>{s.m=m;SFX.no()};
+  if(v[0]==='q'||v==='z'){const p=v==='z'?s.p:n;Object.assign(s,this.i(),{p,t:[...BP[p][0]],m:p?'0초에서 40초를 뺄 수 있을까요?':'10초에서 30초를 뺄 수 있을까요?'});return}
+  if(v[0]==='r'){if(s.r[n]!==null)return no(`${U3[n]} 자리는 벌써 뺐어요`);if(n<2&&s.r[n+1]===null)return no(`${U3[n+1]} 자리부터 빼요. 작은 자리부터!`);
+   if(s.t[n]<B[n])return no(`${s.t[n]}에서 ${B[n]}${'2459'.includes(B[n]%10)?'를':'을'} 뺄 수 없어요. ${n===2?'1분을 60초로':'1시간을 60분으로'} 바꿔요`);
+   s.r[n]=s.t[n]-B[n];s.m=`${s.t[n]} − ${B[n]} = ${s.r[n]}. ${U3[n]} 자리를 뺐어요`;if(n===0){s.m=`다 뺐어요! 답은 ${s.r[0]}시간 ${s.r[1]}분 ${s.r[2]}초`;got('d'+s.p)}return}
+  if(n===1){if(s.b[1]||s.t[2]>=B[2])return no('초 자리는 이제 뺄 수 있어요. 더 빌리지 않아도 돼요');if(!s.t[1])return no('분 자리가 0이라 빌려줄 수 없어요. 1시간을 먼저 60분으로 바꿔요');s.b[1]=1;s.t[1]--;s.t[2]+=60;s.m=`1분이 60초로 바뀌어 초 자리는 ${s.t[2]}초가 됐어요`;got('m')}
+  else{if(s.b[0])return no('1시간은 벌써 빌렸어요');s.b[0]=1;s.t[0]--;s.t[1]+=60;s.m=`1시간이 60분으로 바뀌어 분 자리는 ${s.t[1]}분이 됐어요`;got('h')}},
+ live:s=>s.m,
+ draw(s){const[A,B]=BP[s.p],x=[90,225,360];let g=rc(18,14,404,302,'#fff',16);
+  U3.forEach((u,i)=>{const ch=s.t[i]!==A[i];g+=tx(u,x[i],44,18,'#665B49')+rc(x[i]-56,54,112,104,ch?'#FFE7A8':'#E6F1F8',12);
+   g+=ch?tx(A[i],x[i]-30,80,19,'#8d8068')+ln(x[i]-45,74,x[i]-15,74,'#C0392B',3)+tx(s.t[i],x[i],132,40,'#C0392B'):tx(A[i],x[i],122,40,DK);
+   g+=tx(B[i],x[i],202,36,DK)+(s.r[i]===null?rc(x[i]-46,232,92,62,'none',10,'stroke="#C9B793" stroke-width="2" stroke-dasharray="6 5"')+tx('?',x[i],275,30,'#8d8068'):rc(x[i]-46,232,92,62,'#CFE8D8',10)+tx(s.r[i],x[i],276,36,'#2F5A4E'))});
+  if(s.b[0])g+=tx('+60',x[1]+28,80,19,'#C0392B')+`<path d="M${x[0]+58} 100h17l-6-6m6 6l-6 6" stroke="#C0392B" stroke-width="3" fill="none"/>`;
+  if(s.b[1])g+=tx('+60',x[2]+28,80,19,'#C0392B')+`<path d="M${x[1]+58} 100h17l-6-6m6 6l-6 6" stroke="#C0392B" stroke-width="3" fill="none"/>`;
+  return g+tx('−',34,200,30,DK)+ln(28,218,412,218,DK,3)},
+ find:[["m", "초를 못 빼요. 1분을 빌려요", "1분이 60초가 됐어요"], ["h", "분도 모자라요. 1시간을 빌려요", "1시간이 60분이 됐어요"], ["d0", "초, 분, 시간 차례로 빼요", "11시간 34분 40초!"], ["d1", "이제 24시간에서 빼 봐요", "24시간 = 23시간 59분 60초"]],
+ note:1,qz:{t:'1시간을 빌리면 분이 얼마나 커질까요?',o:[qp(card('+60','분')),qp(card('+10','분')),qp(card('+100','분'))]},rule:'시간은 10이 아니라 <b>60</b>을 빌려요',
+ th:()=>rc(50,54,150,140,'#fff',16)+tx('1시간',125,138,36,DK)+`<path d="M212 124h36l-13-13m13 13l-13 13" stroke="${GT}" stroke-width="7" fill="none"/>`+rc(262,54,140,140,GOLD,16)+tx('60분',332,138,38,'#C0392B')},
+
+{k:'slow',n:'게으른 시계',d:'시간이 갈수록 얼마나 늦어질까요',
+ i:()=>({e:10,h:0,a:0}),
+ down(s,x,y,got){this.move(s,x,y,got)},move(s,x,y,got){this.set(s,Math.round((x-40)/60))},
+ set(s,v){v=clamp(v,0,6);if(v!==s.h)SFX.tick();s.h=v},key(s,d){this.set(s,s.h+d)},
+ arrive(s,got){const L=s.h*s.e;if(s.h>0)got('one');if(s.h===5&&s.e===10)got('five');if(L>=60)got('min')},   /* 바늘이 다 돌아간 다음에 불러요 */
+ ctl:(s,n)=>row(bt('-','1시간 전'),bt('+','1시간 보내기'))+(n<3?'':row(...[10,15,20].map(v=>bt('e'+v,v+'초씩',s.e===v)))),
+ act(s,v){if(v[0]==='e')s.e=+v.slice(1);else this.key(s,v==='+'?1:-1)},
+ live:s=>`${s.h}시간 뒤, ${dur(s.e*s.h)} 늦음`,
+ draw(s){const L=Math.round(s.e*s.a),T=t3(14)+Math.floor(s.a*60+.001)*60,x=40+s.a*60,l=L%60,q=l*PI/30,n=Math.floor(s.a+.001);let g=clock(112,82,74,T,{sec:1})+clock(328,82,74,T-L,{sec:1,rim:'#7C8FC2'});
+  if(l)g+=`<path d="M328 82V22A60 60 0 ${l>30?1:0} 0 ${(328-Math.sin(q)*60).toFixed(1)} ${(82-Math.cos(q)*60).toFixed(1)}z" fill="#D8433B" opacity=".32"/>`;
+  else if(L)g+=`<circle cx="328" cy="82" r="60" fill="#D8433B" opacity=".32"/>`;
+  g+=tx('진짜',112,177,17)+tx(at(T,{s:1,m:1}),112,202,21,GT)+tx('게으름',328,177,17)+tx(at(T-L,{s:1,m:1}),328,202,21,'#4457A8');
+  g+=ln(30,262,410,262,WHT,3);for(let i=0;i<=6;i++)g+=`<circle cx="${40+i*60}" cy="262" r="4" fill="${WHT}"/>`+tx((2+i)+'시',40+i*60,297,16);
+  for(let i=0;i<n;i++){const a=40+i*60;g+=`<path d="M${a} 256Q${a+30} 222 ${a+60} 256" fill="none" stroke="#D8433B" stroke-width="4"/>`+tx(s.e+'초',a+30,232,17,'#B8331B')}
+  return g+knob(x,264,'#D29A1E')+tx(n?`${s.e} × ${n} = ${s.e*n}초 늦음${s.e*n>=60?` (${dur(s.e*n)})`:''}`:'똑같이 출발!',220,324,21,GT)},
+ find:[["one", "노란 단추를 3시로 끌어요", "한 시간에 10초 늦었어요"], ["five", "7시까지 보내 봐요", "10초씩 5번, 모두 50초 늦었어요"], ["min", "8시까지 보내 봐요", "60초가 모여 1분 늦었어요"]],
+ hint:s=>[40+s.a*60,264],qz:{t:'진짜 7시일 때, 게으른 시계는?',o:[qc(t3(6,59,10)),qc(t3(7,0,50)),qc(t3(7))]},rule:'늦어진 만큼 <b>빼요</b>. 7시 − 50초 = 6시 59분 10초',
+ th:()=>clock(130,124,88,t3(7),{sec:1})+clock(312,124,88,t3(7)-50,{sec:1,rim:'#7C8FC2'})+tx('z',402,60,34,GT)+tx('z',422,34,24,GT)}
+];
+
+/* ===== 단원 목록 =====
+   새 단원 더하기: ① X에 실험을 넣고 ② GEN에 같은 k로 문제 만들기를 넣고 ③ 아래에 한 줄을 더해요.
+   k: 섞은 문제의 이름표(다른 것과 겹치지 않게), n: 단원 이름, g: 학년과 교과 단원, x: 실험 k 목록, m: [특별 실험 이름, 황금 도장 글자] */
+const UNITS=[
+ {k:'mix',n:'시간',g:'3학년 1학기, 길이와 시간',x:['point','sixty','songs','sun','borrow','slow'],m:['시간 탐정','시간 박사']}
+];
+const by=k=>X.find(e=>e.k===k), unit=k=>UNITS.find(u=>u.k===k), unitOf=k=>unit(k)||UNITS.find(u=>u.x.includes(k)), cnt=u=>(u?u.x:UNITS.flatMap(v=>v.x)).filter(k=>ST.done[k]).length, need=u=>Math.min(4,u.x.length);
+
+/* ===== 서술형 풀이 =====
+   문제 하나 = 풀이 한 편. f: 구하는 것, w: 아는 것, s: [까닭, 식] 여러 줄, c: 확인 [까닭, 식], a: 답(문장), n: 답의 숫자
+   [[50]]은 숫자 빈칸, [[빼야|더해야,빼야]]는 고르는 빈칸이에요.
+   bad: 틀린 풀이. i: 처음 틀린 줄, s: 틀린 줄부터의 풀이, a: 틀린 답, r: 틀린 까닭(첫째가 정답), lab: 이어지는 개념 실험 */
+const WG=[['낮과 밤의 길이','해가 뜨고 진 시각으로 낮과 밤의 길이를 구해요',['16','17','18']],['늦어지는 시계','시간이 갈수록 늦어지는 시계의 시각을 구해요',['22','23','24']]];
+const WP={
+16:{lab:'sun',pic:[t3(6,6,24),t3(19,1,55),'낮'],q:'어느 날 해가 오전 6시 6분 24초에 뜨고 오후 7시 1분 55초에 졌어요. 이날 낮의 길이는 몇 시간 몇 분 몇 초일까요?',
+ f:'낮의 길이',w:['해 뜬 시각: 오전 6시 6분 24초','해 진 시각: 오후 7시 1분 55초'],
+ s:[['오후 시각은 낮 12시부터 다시 세니까 [[12]]를 더한다.','오후 7시 1분 55초 = [[19]]시 1분 55초'],
+  ['1분에서 6분을 뺄 수 없으니까 1시간을 [[60]]분으로 바꾼다.','19시 1분 55초 = 18시 [[61]]분 55초'],
+  ['낮은 해가 뜬 때부터 질 때까지니까 해 진 시각에서 해 뜬 시각을 [[뺀다|더한다,뺀다]].','18시 61분 55초 − 6시 6분 24초 = [[12]]시간 [[55]]분 [[31]]초']],
+ c:['해 뜬 시각에 낮의 길이를 더하면 해 진 시각이 되어야 하니까 더해 본다.','6시 6분 24초 + 12시간 55분 31초 = 19시 1분 55초'],a:'12시간 55분 31초',n:[12,55,31],
+ bad:{i:1,s:[['1분에서 6분을 뺄 수 없으니까 1시간을 10분으로 바꾼다.','19시 1분 55초 = 18시 11분 55초'],['낮은 해가 뜬 때부터 질 때까지니까 해 진 시각에서 해 뜬 시각을 뺀다.','18시 11분 55초 − 6시 6분 24초 = 12시간 5분 31초']],a:'12시간 5분 31초',r:['1시간은 10분이 아니라 60분이니까','낮의 길이는 더해서 구해야 하니까','초부터 바꾸어야 하니까']}},
+17:{lab:'sun',pic:[t3(6,40,35),t3(19,15,24),'밤'],q:'어느 날 해가 오전 6시 40분 35초에 뜨고 오후 7시 15분 24초에 졌어요. 이날 밤의 길이는 몇 시간 몇 분 몇 초일까요?',
+ f:'밤의 길이',w:['해 뜬 시각: 오전 6시 40분 35초','해 진 시각: 오후 7시 15분 24초','하루는 24시간'],
+ s:[['오후 시각은 낮 12시부터 다시 세니까 12를 더한다.','오후 7시 15분 24초 = [[19]]시 15분 24초'],
+  ['분과 초를 바로 뺄 수 없으니까 1분은 60초로, 1시간은 60분으로 바꾼다.','19시 15분 24초 = 18시 [[74]]분 [[84]]초'],
+  ['낮은 해가 뜬 때부터 질 때까지니까 해 진 시각에서 해 뜬 시각을 뺀다.','18시 74분 84초 − 6시 40분 35초 = [[12]]시간 [[34]]분 [[49]]초 (낮의 길이)'],
+  ['하루 24시간에서 낮이 아닌 때가 밤이니까 24시간에서 [[낮의 길이를|해 뜬 시각을,낮의 길이를]] 뺀다.','23시간 59분 60초 − 12시간 34분 49초 = [[11]]시간 [[25]]분 [[11]]초']],
+ c:['낮과 밤을 더하면 하루가 되어야 하니까 더해 본다.','12시간 34분 49초 + 11시간 25분 11초 = 24시간'],a:'11시간 25분 11초',n:[11,25,11],
+ bad:{i:3,s:[['해 진 시각에서 해 뜬 시각을 뺐으니까 그대로 밤의 길이이다.','밤의 길이 = 12시간 34분 49초']],a:'12시간 34분 49초',r:['해 진 시각에서 해 뜬 시각을 빼면 낮의 길이니까 24시간에서 한 번 더 빼야 해서','밤은 언제나 12시간이니까','초를 분으로 바꾸지 않았으니까']}},
+18:{lab:'sun',pic:[t3(5,59,10),t3(18,54,15),'밤'],q:'어느 날 해가 오전 5시 59분 10초에 뜨고 오후 6시 54분 15초에 졌어요. 이날 밤의 길이는 몇 시간 몇 분 몇 초일까요?',
+ f:'밤의 길이',w:['해 뜬 시각: 오전 5시 59분 10초','해 진 시각: 오후 6시 54분 15초','하루는 24시간'],
+ s:[['오후 시각은 낮 12시부터 다시 세니까 12를 더한다.','오후 6시 54분 15초 = [[18]]시 54분 15초'],
+  ['54분에서 59분을 뺄 수 없으니까 1시간을 60분으로 바꾼다.','18시 54분 15초 = 17시 [[114]]분 15초'],
+  ['낮은 해가 뜬 때부터 질 때까지니까 해 진 시각에서 해 뜬 시각을 [[뺀다|더한다,뺀다]].','17시 114분 15초 − 5시 59분 10초 = [[12]]시간 [[55]]분 [[5]]초 (낮의 길이)'],
+  ['하루 24시간에서 낮이 아닌 때가 밤이니까 24시간에서 낮의 길이를 뺀다.','23시간 59분 60초 − 12시간 55분 5초 = [[11]]시간 [[4]]분 [[55]]초']],
+ c:['낮과 밤을 더하면 하루가 되어야 하니까 더해 본다.','12시간 55분 5초 + 11시간 4분 55초 = 24시간'],a:'11시간 4분 55초',n:[11,4,55],
+ bad:{i:0,s:[['해 진 시각은 6시 54분 15초니까 그대로 쓴다.','오후 6시 54분 15초 = 6시 54분 15초'],['54분에서 59분을 뺄 수 없으니까 1시간을 60분으로 바꾼다.','6시 54분 15초 = 5시 114분 15초'],['낮은 해가 뜬 때부터 질 때까지니까 해 진 시각에서 해 뜬 시각을 뺀다.','5시 114분 15초 − 5시 59분 10초 = 55분 5초 (낮의 길이)'],['하루 24시간에서 낮이 아닌 때가 밤이니까 24시간에서 낮의 길이를 뺀다.','23시간 59분 60초 − 55분 5초 = 23시간 4분 55초']],a:'23시간 4분 55초',r:['오후 6시는 낮 12시에서 6시간이 더 지난 때니까 12를 더해야 해서','오전 시각에도 12를 더해야 하니까','해 뜬 시각에서 해 진 시각을 빼야 하니까']}},
+22:{lab:'slow',pic:[14,5,10],q:'1시간에 10초씩 늦어지는 시계를 오후 2시에 정확히 맞췄어요. 이날 오후 7시에 이 시계가 가리키는 시각은 오후 몇 시 몇 분 몇 초일까요?',
+ f:'오후 7시에 늦어지는 시계가 가리키는 시각',w:['1시간에 10초씩 늦어진다.','오후 2시에 정확히 맞췄다.'],
+ s:[['시계를 맞춘 때부터 늦어지니까 오후 2시부터 7시까지 지난 시간을 구한다.','7 − 2 = [[5]](시간)'],
+  ['1시간마다 10초씩 늦어지니까 지난 시간만큼 [[곱한다|더한다,곱한다]].','10 × 5 = [[50]](초)'],
+  ['늦어지는 시계는 정확한 시각보다 이른 시각을 가리키니까 늦어진 만큼 [[뺀다|더한다,뺀다]].','오후 7시 − 50초 = 오후 [[6]]시 [[59]]분 [[10]]초']],
+ c:['늦어진 시간을 다시 더하면 정확한 시각이 되어야 하니까 더해 본다.','오후 6시 59분 10초 + 50초 = 오후 7시'],a:'오후 6시 59분 10초',n:[6,59,10],
+ bad:{i:2,s:[['시계가 50초 늦어졌으니까 50초를 더한다.','오후 7시 + 50초 = 오후 7시 0분 50초']],a:'오후 7시 0분 50초',r:['늦어지는 시계는 정확한 시각을 따라오지 못해 이른 시각을 가리키니까','50초가 아니라 5초 늦어졌으니까','오후 2시에서 빼야 하니까']}},
+23:{lab:'slow',pic:[11,6,15],q:'1시간에 15초씩 늦어지는 시계를 오전 11시에 정확히 맞췄어요. 이날 오후 5시에 이 시계가 가리키는 시각은 오후 몇 시 몇 분 몇 초일까요?',
+ f:'오후 5시에 늦어지는 시계가 가리키는 시각',w:['1시간에 15초씩 늦어진다.','오전 11시에 정확히 맞췄다.'],
+ s:[['오전 11시부터 낮 12시까지 1시간, 낮 12시부터 오후 5시까지 5시간이니까 더한다.','1 + 5 = [[6]](시간)'],
+  ['1시간마다 15초씩 늦어지니까 지난 시간만큼 곱한다.','15 × 6 = [[90]](초)'],
+  ['60초는 1분이니까 90초를 분과 초로 바꾼다.','90초 = [[1]]분 [[30]]초'],
+  ['늦어지는 시계는 정확한 시각보다 이른 시각을 가리키니까 늦어진 만큼 [[뺀다|더한다,뺀다]].','오후 5시 − 1분 30초 = 오후 [[4]]시 [[58]]분 [[30]]초']],
+ c:['늦어진 시간을 다시 더하면 정확한 시각이 되어야 하니까 더해 본다.','오후 4시 58분 30초 + 1분 30초 = 오후 5시'],a:'오후 4시 58분 30초',n:[4,58,30],
+ bad:{i:2,s:[['10초는 1분이니까 90초를 분으로 바꾼다.','90초 = 9분'],['늦어지는 시계는 정확한 시각보다 이른 시각을 가리키니까 늦어진 만큼 뺀다.','오후 5시 − 9분 = 오후 4시 51분']],a:'오후 4시 51분',r:['10초가 아니라 60초가 모여야 1분이 되니까','90초는 바꿀 수 없는 수니까','15와 6을 더해야 하니까']}},
+24:{lab:'slow',pic:[9,6,18],q:'1시간에 18초씩 늦어지는 시계를 오전 9시에 정확히 맞췄어요. 이날 오후 3시에 이 시계가 가리키는 시각은 오후 몇 시 몇 분 몇 초일까요?',
+ f:'오후 3시에 늦어지는 시계가 가리키는 시각',w:['1시간에 18초씩 늦어진다.','오전 9시에 정확히 맞췄다.'],
+ s:[['오전 9시부터 낮 12시까지 3시간, 낮 12시부터 오후 3시까지 3시간이니까 더한다.','3 + 3 = [[6]](시간)'],
+  ['1시간마다 18초씩 늦어지니까 지난 시간만큼 [[곱한다|더한다,곱한다]].','18 × 6 = [[108]](초)'],
+  ['60초는 1분이니까 108초를 분과 초로 바꾼다.','108초 = [[1]]분 [[48]]초'],
+  ['늦어지는 시계는 정확한 시각보다 이른 시각을 가리키니까 늦어진 만큼 뺀다.','오후 3시 − 1분 48초 = 오후 [[2]]시 [[58]]분 [[12]]초']],
+ c:['늦어진 시간을 다시 더하면 정확한 시각이 되어야 하니까 더해 본다.','오후 2시 58분 12초 + 1분 48초 = 오후 3시'],a:'오후 2시 58분 12초',n:[2,58,12],
+ bad:{i:0,s:[['오전 9시부터 낮 12시까지 3시간이니까 지난 시간은 3시간이다.','12 − 9 = 3(시간)'],['1시간마다 18초씩 늦어지니까 지난 시간만큼 곱한다.','18 × 3 = 54(초)'],['늦어지는 시계는 정확한 시각보다 이른 시각을 가리키니까 늦어진 만큼 뺀다.','오후 3시 − 54초 = 오후 2시 59분 6초']],a:'오후 2시 59분 6초',r:['낮 12시부터 오후 3시까지 3시간도 더 지났으니까','18과 3을 더해야 하니까','오전 9시에는 시계가 멈춰 있으니까']}}
+};
+const WM=[['까닭 찾기','식을 보고 왜 그렇게 했는지 찾아요'],['차례 맞추기','섞인 풀이를 앞뒤가 맞게 놓아요'],['빈칸 채우기','식과 까닭의 빈칸을 채워요'],['틀린 곳 고치기','틀린 줄을 찾고 까닭을 말해요'],['혼자 쓰기','처음부터 끝까지 내 말로 써요']];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`), mix=n=>{const a=[...Array(n).keys()];for(let i=n;i>1;){const j=rnd(0,--i);[a[i],a[j]]=[a[j],a[i]]}return a};
+const TK=/\[\[([^\]|]+)(?:\|([^\]]+))?\]\]/g, plain=s=>s.replace(TK,'$1'), WL=P=>[...P.s,P.c], wdone=id=>ST.sol?.[id]||[];
+const wmark=()=>{ST.sol=ST.sol||{};const a=ST.sol[V.w]=ST.sol[V.w]||[];if(!a.includes(V.m))a.push(V.m);save();SFX.stamp()};
+/* 답을 알려 주지 않는 문제 그림 */
+function wpic(P){let g='';if(P.lab==='sun'){const[R,S,k]=P.pic,f=t=>20+t/216,r=f(R),s=f(S),n=k==='밤';
+  g=rc(20,48,400,46,'#3C5594',6)+rc(r,48,s-r,46,'#FFC93C')+tx('밤',(20+r)/2,78,18,'#fff')+tx('낮',(r+s)/2,78,18,DK)+tx('밤',(420+s)/2,78,18,'#fff')+[0,12,24].map(h=>ln(f(h*HR),94,f(h*HR),102)+tx(h===12?'낮 12시':h+'시',f(h*HR),120,15,WHT,h?h===24?'end':'middle':'start')).join('');
+  g+=ln(r,34,r,94,'#B8331B',3)+ln(s,34,s,94,'#1B659C',3)+tx(at(R,{ap:1}),r,24,15,'#B8331B')+tx(at(S,{ap:1}),s-6,24,15,'#1B659C');
+  g+=n?`<path d="M20 134v8H${r}v-8M${s} 134v8H420v-8" fill="none" stroke="${GT}" stroke-width="3"/>`+tx('구하는 것: 두 밤을 합한 길이',220,166,17,GT):`<path d="M${r} 134v8H${s}v-8" fill="none" stroke="${GT}" stroke-width="3"/>`+tx('구하는 것: 낮의 길이',(r+s)/2,166,17,GT);}
+ else{const[h,n,e]=P.pic,w=360/n;g=ln(24,96,416,96,WHT,3);for(let i=0;i<=n;i++){const x=40+i*w,H=h+i;g+=`<circle cx="${x}" cy="96" r="5" fill="${i===0||i===n?'#D8402F':WHT}"/>`+tx(H===12?'낮 12시':(H%12||12)+'시',x,122,15)+(i<n?`<path d="M${x} 88Q${x+w/2} 40 ${x+w} 88" fill="none" stroke="#4457A8" stroke-width="3"/>`+tx(e+'초',x+w/2,52,15,'#4457A8'):'')}
+  g+=tx('정확히 맞춘 때',30,24,15,'#B8331B','start')+ln(40,32,40,86,'#B8331B',2,'stroke-dasharray="4 4"')+tx('1시간마다 '+e+'초씩 늦어져요',220,156,17,GT)}
+ return `<svg class="wp" viewBox="0 0 440 176" role="img" aria-label="문제를 나타낸 그림">${g}</svg>`}
+function ppic([k,a,b,c,d]){if(k==='sun'||k==='slow')return wpic({lab:k,pic:[a,b,c]});let g=ln(30,100,410,100,WHT,3);
+ if(k==='span'){const h=Math.floor(a/HR)*HR,E=Math.ceil(b/HR)*HR,f=v=>40+360*(v-h)/(E-h);g=rc(f(a),62,f(b)-f(a),38,GOLD)+g;for(let v=h;v<=E;v+=600)g+=ln(f(v),100,f(v),v%HR?107:114,WHT,2)+(v%HR?'':tx(at(v),f(v),134,16));g+=tx('? 분',(f(a)+f(b))/2,88,19,DK)+ln(f(a),44,f(a),100,'#B8331B',4)+ln(f(b),44,f(b),100,'#1B659C',4)+tx(at(a),f(a)-4,34,16,'#B8331B',f(a)<90?'start':'end')+tx(at(b),f(b)+4,34,16,'#1B659C',f(b)>350?'end':'start')}
+ else{const w=300*b/(b+c);g+=rc(70,62,w,38,'#E58A6B')+rc(70+w,62,300-w,38,'#7DB2D8')+tx(dur(b),70+w/2,87,16,DK)+tx(dur(c),70+w+(300-w)/2,87,16,DK)+tx(d[0],70+w/2,50,15)+tx(d[1],70+w+(300-w)/2,50,15)+ln(70,58,70,112,'#B8331B',4)+ln(370,58,370,112,'#1B659C',4)+tx(at(a),70,136,17,'#B8331B')+tx('? 시각',370,136,18,'#1B659C')}
+ return `<svg class="wp" viewBox="0 10 440 138" role="img" aria-label="문제를 나타낸 그림">${g}</svg>`}
+function wopen(id,m){const P=WP[id],L=WL(P).length;V={k:'write',w:id,m,i:0,msg:'',o:m===3?mix(3):mix(L),v:{},bad:{},tr:0,hit:0,t:ST.draft?.[id]||{},end:0};if(m===1&&V.o.every((x,i)=>x===i))V.o.reverse();wshow();scrollTo(0,0)}
+const lines=(h,b,c='')=>`<section class="fr ${c}"><h3>${h}</h3><div>${b}</div></section>`, why=t=>`<span class="why">${t}</span>`, eq=t=>`<span class="eq">${t}</span>`;
+function wshow(){const P=WP[V.w],L=WL(P),m=V.m,N=P.s.length;$('#home').hidden=true;$('#lab').hidden=false;$('#T').textContent=V.w+'번 풀이 쓰기';
+ const top=lines('구하는 것',P.f)+lines('아는 것',P.w.map(x=>`<p>${x}</p>`).join('')), full=(i,c='')=>`<div class="ln ${c}">${why(plain(L[i][0]))}${eq(plain(L[i][1]))}</div>`;
+ const bot=(all,ok)=>lines('식과 까닭',all.slice(0,N).join(''))+lines('확인',all[N]||'')+(ok===0?'':lines('답',`<b>${P.a}</b>`)), msg=V.msg?tip(V.msg):'';let n='';
+ if(m===0){n=top+bot(L.map((l,i)=>`<div class="ln ${i===V.i?'cur':''}">${i<V.i?why(plain(l[0])):`<span class="hole">${i===V.i?'이 식을 쓴 까닭은 무엇일까요?':'까닭'}</span>`}${eq(plain(l[1]))}${i===V.i?`<div class="ch">${V.o.filter(x=>x>=V.i).map(x=>`<button data-w="${x}">${plain(L[x][0])}</button>`).join('')}</div>`+msg:''}</div>`))}
+ if(m===1){const put=[...Array(V.i).keys()].map(i=>full(i));n=top+lines('식과 까닭',put.slice(0,N).join('')||'<p class="em0">아래 카드에서 가장 먼저 와야 할 줄을 눌러요.</p>')+(V.i>N?lines('확인',put[N])+lines('답',`<b>${P.a}</b>`):`<div class="ch"><b>다음에 올 줄은 무엇일까요?</b>${V.o.filter(x=>x>=V.i).map(x=>`<button data-w="${x}">${plain(L[x][0])}<br>${plain(L[x][1])}</button>`).join('')}</div>`+msg)}
+ if(m===2){let q=0;const fill=s=>s.replace(TK,(z,a,o)=>{const i=q++,c=V.bad[i]?'bad':'',d=V.end?'disabled':'';return o?`<select id="w${i}" class="${c}" data-a="${a}" ${d} aria-label="알맞은 말 고르기"><option value="">고르기</option>${o.split(',').map(x=>`<option ${V.v[i]===x?'selected':''}>${x}</option>`).join('')}</select>`:`<input id="w${i}" class="${c}" data-a="${a}" inputmode="numeric" maxlength="3" value="${esc(V.v[i]||'')}" ${d} aria-label="빈칸">`});
+  n=`<form id="wf" autocomplete="off">`+top+lines('식과 까닭',P.s.map(l=>`<div class="ln">${why(fill(l[0]))}${eq(fill(l[1]))}</div>`).join(''))+(V.end?lines('확인',full(N))+lines('답',`<b>${P.a}</b>`):msg+`<div class="nav">${V.tr>1?'<button type="button" class="gh" data-w="show">모범 풀이 보기</button>':''}<button class="go">빈칸 확인하기</button></div>`)+'</form>'}
+ if(m===3){const b=P.bad,A=[...P.s.slice(0,b.i),...b.s];if(V.end)n=top+bot(L.map((l,i)=>full(i,i===b.i?'fixed':'')));
+  else n=top+lines('식과 까닭',A.map((l,i)=>`<${V.hit?'div':'button'} class="ln ${V.hit&&i===b.i?'err':''}" ${V.hit?'':`data-w="${i}"`}>${why(plain(l[0]))}${eq(plain(l[1]))}</${V.hit?'div':'button'}>${V.hit&&i===b.i?`<div class="ch"><b>왜 틀렸을까요?</b>${V.o.map(x=>`<button data-w="r${x}">${b.r[x]}</button>`).join('')}</div>`:''}`).join(''))+lines('답',b.a)+msg}
+ if(m===4){const T=(k,h,r,ph)=>`<label class="fr"><h3>${h}</h3><textarea id="t-${k}" rows="${r}" placeholder="${ph}">${esc(V.t[k]||'')}</textarea></label>`;
+  if(!V.end)n=T('f','구하는 것',1,'무엇을 구하라고 했나요?')+T('w','아는 것',3,'문제에 나온 시각과 시간을 써요')+T('s','식과 까닭',7,'~니까 ~를 한다. 그리고 식을 써요')+`<div class="row keys">${['니까 ',' + ',' − ',' × ',' = ','시간 ','시 ','분 ','초 '].map(x=>`<button type="button" data-ins="${x}">${x.trim()==='니까'?'~니까':x.trim()}</button>`).join('')}</div>`+T('c','확인',2,'답이 맞는지 거꾸로 셈해 봐요')+T('a','답',1,'단위까지 써요')+msg+`<div class="nav"><button class="gh" data-w="paper">종이에 썼어요</button><button class="go" data-w="cmp">내 풀이 살펴보기</button></div>`;
+  else{const t=V.t,s=t.s||'',nums=(t.a||'').match(/\d+/g)||[],C=[['답이 맞았어요',nums.length&&nums.join()===P.n.join()],['단위를 썼어요',/시|분|초/.test(t.a||'')],['식을 썼어요',/=/.test(s)&&/\d/.test(s)],['까닭을 쓴 말이 있어요',/니까|때문|므로|왜냐|라서|아서|어서/.test(s)],['확인을 썼어요',/\d/.test(t.c||'')]];
+   n=(V.end===2?tip('종이에 쓴 풀이를 옆에 놓고, 모범 풀이와 한 줄씩 비교해 봐요.'):`<div class="ck">${C.map(([h,ok])=>`<span class="${ok?'ok':''}">${ok?'✓ '+h:h.replace(/았어요|썼어요|있어요/,z=>({'았어요':'았는지 다시 봐요','썼어요':'썼는지 다시 봐요','있어요':'있는지 다시 봐요'})[z])}</span>`).join('')}</div><p class="em0">글자만 보고 살펴본 거예요. 까닭이 알맞은지는 아래 모범 풀이와 스스로 비교해요.</p>`+[['f','구하는 것'],['w','아는 것'],['s','식과 까닭'],['c','확인'],['a','답']].map(([k,h])=>lines(h,`<div class="mine">${esc(t[k]||'쓰지 않았어요')}</div>`)).join(''))+`<h3 class="mh">모범 풀이</h3><p class="em0">말이 똑같지 않아도 뜻이 같으면 맞아요.</p>`+top+bot(L.map((l,i)=>full(i)))+`<div class="nav"><button class="gh" data-w="edit">내 풀이 고치기</button></div>`}}
+ const fin=V.end||m===0&&V.i>N||m===1&&V.i>N, nx=m<4?[V.w,m+1,'다음 연습: '+WM[m+1][0]]:(()=>{const a=Object.keys(WP),j=a[(a.indexOf(V.w)+1)%a.length];return [j,0,j+'번 풀이 쓰러 가기']})();
+ B.innerHTML=`<div class="wr"><aside><div class="pq">${P.q}</div>${wpic(P)}<div class="lbl">연습 고르기</div><div class="ms">${WM.map((x,i)=>`<button data-m="${i}" class="${i===m?'on':''}" aria-pressed="${i===m}"><b>${x[0]}${wdone(V.w).includes(i)?' ✓':''}</b><span>${x[1]}</span></button>`).join('')}</div><button class="gh lk" data-k="${P.lab}">그림을 움직여 보며 생각하기</button></aside><div class="nt">${n}${fin?say(m===4?'<b>끝까지 써 보았구나!</b> 풀이는 다른 사람이 읽고 고개를 끄덕이게 하는 글이니라.':'<b>풀이 한 편을 완성했구나!</b> 처음부터 끝까지 소리 내어 읽어 보거라.')+`<div class="nav"><button class="go" data-go="${nx[0]}:${nx[1]}">${nx[2]}</button></div>`:''}</div></div>`}
+function wact(v){const P=WP[V.w],N=P.s.length,m=V.m,no=t=>{SFX.no();V.msg=t};
+ if(m<2){if(+v===V.i){V.i++;V.msg='';V.i>N?wmark():SFX.find()}else no(m?'그 줄은 아직 일러요. 그 줄에 나온 수를 앞에서 구했는지 살펴봐요.':'그 까닭은 다른 식의 까닭이에요. 식에서 무엇이 바뀌었는지 다시 봐요.')}
+ else if(m===2&&v==='show'){V.end=1;V.msg='';SFX.pop()}
+ else if(m===3){const b=P.bad;if(!V.hit){if(+v===b.i){V.hit=1;V.msg='';SFX.find()}else no(+v<b.i?'그 줄은 맞아요. 다음 줄을 살펴봐요.':'그 줄도 이상하지만, 더 앞에서 먼저 틀린 줄이 있어요.')}else if(v==='r0'){V.end=1;V.msg='';wmark()}else no('그것 때문은 아니에요. 틀린 줄의 식을 천천히 다시 읽어 봐요.')}
+ else if(m===4){if(v==='edit')V.end=0;else if(v==='paper'){V.end=2;wmark()}else if(!(V.t.s||'').trim()||!(V.t.a||'').trim())no('식과 까닭, 그리고 답을 먼저 써 봐요.');else{V.end=1;V.msg='';wmark()}}
+ const y=scrollY;wshow();if(m===4)scrollTo(0,0);else scrollTo(0,y)}
+function wcheck(){const F=[...document.querySelectorAll('#wf [data-a]')];V.bad={};let n=0;F.forEach((e,i)=>{V.v[i]=e.value.trim();const d=e.dataset.a,ok=/^\d+$/.test(d)?/^\d+$/.test(V.v[i])&&+V.v[i]===+d:V.v[i]===d;if(!ok){V.bad[i]=1;n++}});
+ if(n){V.tr++;SFX.no();V.msg=`빨간 빈칸 ${n}개를 다시 생각해 봐요. 바로 앞의 까닭을 읽으면 실마리가 있어요.`}else{V.end=1;V.msg='';wmark()}const y=scrollY;wshow();scrollTo(0,y)}
+const whome=()=>WG.map(([h,d,a])=>`<div class="wg"><h3>${h}</h3><p>${d}</p><div class="pc">${a.map(id=>`<button data-go="${id}:0"><b>${id}번</b><span>${WP[id].q}</span><i class="dots" role="img" aria-label="연습 ${wdone(id).length}/5">${WM.map((_,i)=>`<i class="${wdone(id).includes(i)?'on':''}"></i>`).join('')}</i></button>`).join('')}</div></div>`).join('');
+
+/* ===== 화면 ===== */
+let V={k:null,step:0};            /* 지금 화면의 모든 상태 */
+const FACE=$('#teacher svg').outerHTML, say=h=>`<div class="say">${FACE}<div>${h}</div></div>`, tip=h=>`<div class="say" role="status"><div>${h}</div></div>`;
+const B=$('#B');
+function home(){V={k:null,step:0};$('#home').hidden=false;$('#lab').hidden=true;$('#wlist').innerHTML=whome();$('#cnt').textContent=`모은 도장 ${cnt()}개`;
+  $('#snd').textContent=ST.snd?'소리 켜짐':'소리 꺼짐';$('#snd').setAttribute('aria-pressed',!!ST.snd);
+  const u=unit(ST.u)||UNITS[0],n=cnt(u),ok=n>=need(u);
+  $('#units').hidden=UNITS.length<2;$('#units').innerHTML=UNITS.map(v=>`<button data-u="${v.k}" class="${v===u?'on':''}" aria-pressed="${v===u}">${v.n}</button>`).join('');
+  $('#list').innerHTML=`<div class="uh"><h2>${u.n}</h2><span>${u.g}</span><span class="dots" role="img" aria-label="도장 ${n}/${u.x.length}">${u.x.map(k=>`<i class="${ST.done[k]?'on':''}"></i>`).join('')}</span></div><div class="grid">`
+   +u.x.map(by).map(e=>`<button class="ex" data-k="${e.k}"><svg viewBox="0 0 440 248" aria-hidden="true">${e.th()}</svg><b>${e.n}</b><span>${e.d}</span>${ST.done[e.k]?'<i class="st">완료</i>':''}</button>`).join('')
+   +`<button class="ex sp" data-k="${u.k}" ${ok?'':'disabled'}><b>특별 실험: ${u.m[0]}</b><span>${ok?'섞인 문제 5개 풀고 황금 도장!':`도장 ${need(u)}개를 모으면 열려요`}</span>${ST.done[u.k]?'<i class="st">황금</i>':''}</button></div>`;scrollTo(0,0)}
+function show(){if(V.w)return wshow();const C=by(V.k);$('#home').hidden=true;$('#lab').hidden=false;$('#T').textContent=C?C.n:unit(V.k).m[0];[s1,s1,s2,s2,s4,s5][V.step](C)}
+const go=n=>{V.step=n;if(n===2)V.no={};if(n===4)newP();show();scrollTo(0,0)};
+function open(k){const w=V.w&&[V.w,V.m];V=unit(k)?{k,step:4,mix:0,ok:0}:{k,step:1,found:{},s:by(k).i(),o:mix(3),no:{}};if(w){V.back=w}if(unit(k))newP();show();scrollTo(0,0)}
+function s1(C){B.innerHTML=`<div class="mi"><span class="dots" id="md" aria-hidden="true"></span><div role="status"><p id="was"></p><strong id="ms"></strong></div><button class="go" id="nx" data-n="2">그림 퀴즈</button></div>
+  <div class="play"><div><svg class="cv" id="cv" viewBox="0 0 440 330" tabindex="0" role="img" aria-label="${C.n}. 끌거나 좌우 방향키로 움직여요." style="touch-action:${C.touch||'pan-y'}${C.move?'':';cursor:default'}"></svg><div class="${C.note?'live':'sr'}" id="live" aria-live="polite"></div></div><div class="ctl" id="ctl"></div></div>`;
+  const cv=$('#cv');let on=0;const xy=e=>{const r=cv.getBoundingClientRect();return [(e.clientX-r.left)*440/r.width,(e.clientY-r.top)*330/r.height]};
+  if(C.move){cv.onpointerdown=e=>{on=1;V.tch=1;try{cv.setPointerCapture(e.pointerId)}catch(_){}C.down(V.s,...xy(e),got);paint()};cv.onpointermove=e=>{if(on){C.move(V.s,...xy(e),got);paint()}};cv.onpointerup=cv.onpointercancel=()=>on=0;
+   cv.onkeydown=e=>{const d={ArrowLeft:-1,ArrowRight:1}[e.key];if(d){e.preventDefault();V.tch=1;C.key(V.s,d,got);paint()}}}
+  if(V.s.a!==undefined&&C.arrive)V.s.a=V.s.h;paint()}
+/* 바늘이 스르륵 돌아가게: a가 h를 따라가요 */
+let raf=0,last=0;const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+function roll(n){raf=0;const C=by(V.k),s=V.s;if(!C?.arrive||V.step!==1||!$('#cv'))return;const d=s.h-s.a,k=Math.min(60,n-(last||n))/1000*Math.max(1,Math.abs(d))*.9;last=n;if(calm||Math.abs(d)<=k){s.a=s.h;last=0;C.arrive(s,got)}else s.a+=Math.sign(d)*k;paint()}
+function paint(){const C=by(V.k),s=V.s;if(C.arrive&&s.a!==s.h&&!raf)raf=requestAnimationFrame(roll);
+  let g=C.draw(s);if(C.hint&&!V.tch){const[x,y]=C.hint(s);g+=`<circle class="ping" cx="${x}" cy="${y}" r="20" fill="none" stroke="#D8402F" stroke-width="4" style="transform-origin:${x}px ${y}px"/>`}$('#cv').innerHTML=g;
+  const l=C.live(s);if($('#live').textContent!==l&&s.a===(C.arrive?s.h:s.a))$('#live').textContent=l;
+  const F=C.find,n=F.filter(f=>V.found[f[0]]).length,cur=F.find(f=>!V.found[f[0]]),was=F.find(f=>f[0]===V.was),h=C.ctl(s,n),c=$('#ctl');if(c.dataset.h!==h){const f=document.activeElement?.dataset?.c;c.dataset.h=h;c.innerHTML=h;if(f)c.querySelector(`[data-c="${f}"]`)?.focus()}
+  $('#md').innerHTML=F.map(f=>`<i class="${V.found[f[0]]?'on':''}"></i>`).join('');const a=was?'✓ '+was[2]:'',m=cur?cur[1]:'다 해냈어요!';if($('#was').textContent!==a)$('#was').textContent=a;if($('#ms').textContent!==m)$('#ms').textContent=m;$('#nx').hidden=!!cur}
+function got(k){if(!V.found[k]){V.found[k]=1;V.was=k;SFX.find()}}
+/* 그림 퀴즈: 첫째 그림이 정답 */
+function s2(C){const Z=C.qz;B.innerHTML=`<div class="mi"><strong>${Z.t}</strong></div><div class="qz">${V.o.map((x,i)=>`<button data-z="${x}" class="${V.no[x]?'no':''}" ${V.no[x]?'disabled':''} aria-label="${Z.o[x][1]||i+1+'번 그림'}">${Z.o[x][0]}${Z.o[x][1]?`<b>${Z.o[x][1]}</b>`:''}</button>`).join('')}</div>${Object.keys(V.no).length?tip('앗, 아니에요. 그림을 다시 움직여 볼까요?'):''}<div class="nav"><button class="gh" data-n="1">다시 움직여 보기</button></div>`}
+function pick(x){if(x){V.no[x]=1;SFX.no();return show()}ST.done[V.k]=1;save();SFX.stamp();V.step=5;show();scrollTo(0,0)}
+function s5(C){const u=unitOf(V.k),n=cnt(u),mix=!C;B.innerHTML=mix?`${tip(`<b>5문제를 모두 풀었어요!</b> 도움 없이 한 번에 맞힌 문제는 ${V.ok}개예요.`)}<div class="stamp gold">${u.m[1]}<span>${u.m[0]}</span></div><div class="nav"><button class="gh" data-k="${u.k}">또 풀기</button><button class="go" data-home>실험 목록으로</button></div>`
+  :`<div class="done"><div class="rl"><div class="qz"><div>${C.qz.o[0][0]}</div></div><p>${C.rule}</p></div><div class="stamp">참 잘했어요<span>${C.n}</span></div></div><div class="c"><b>${u.n} 단원 도장 ${n}/${u.x.length}개${n>=u.x.length?', 모두 모았어요!':''}</b></div><div class="nav"><button class="gh" data-home>${V.back?'풀이로 돌아가기':'다른 실험'}</button><button class="go" data-n="4">비슷한 문제 풀기</button></div>`}
+function newP(){const k=unit(V.k)?any(unit(V.k).x.filter((k,i,a)=>a.length<2||k!==V.last)):V.k;V.last=k;V.P=GEN[k](ST.lv);V.val=V.P.u.map(()=>'');V.try=0;V.right=0;V.note=''}
+function s4(C){const P=V.P;B.innerHTML=`${C?'':`<div class="lbl">${V.mix+1}번째 문제 (모두 5문제)</div>`}<div class="row"><button data-lv="1" class="${ST.lv<2?'on':''}" aria-pressed="${ST.lv<2}">쉬운 문제</button><button data-lv="2" class="${ST.lv>1?'on':''}" aria-pressed="${ST.lv>1}">교재만큼 어려운 문제</button></div><div class="pp">${P.pic?ppic(P.pic):''}<div class="pq">${P.q}</div></div>
+  <form id="pf" autocomplete="off"><div class="ans">${P.u.map((u,i)=>`<label><input id="a${i}" inputmode="numeric" maxlength="4" value="${V.val[i]}" ${V.right?'readonly':''} class="${V.try&&!V.right&&V.bad?.[i]?'bad':''}" aria-label="${u}">${u}</label>`).join('')}</div><div id="pn" style="margin:14px 0">${V.note}</div><div class="nav">${C?'<button type="button" class="gh" data-n="1">다시 움직여 보기</button>':''}<button class="go">${V.right?(C?'다음 문제':V.mix<4?'다음 문제':'황금 도장 받기'):'답 확인하기'}</button></div></form>${C?'<div class="nav"><button class="gh" data-home>실험 목록으로</button></div>':''}`}
+const sol=P=>`<ol class="sol">${P.s.map(t=>`<li>${t}</li>`).join('')}</ol>`;
+function check(){const P=V.P;if(V.right){if(unit(V.k)){V.mix++;if(V.mix>4){ST.done[V.k]=1;save();SFX.stamp();V.step=5;return show()}}newP();show();return $('#a0').focus()}
+  if(V.val.some(v=>!/^\d+$/.test(v))){V.note=tip('빈칸에 모두 숫자를 써 주세요. 없는 자리는 0을 써요.');V.bad=V.val.map(v=>!/^\d+$/.test(v));V.try=V.try||0;show();return $('#a'+Math.max(0,V.bad.indexOf(true))).focus()}
+  V.bad=V.val.map((v,i)=>+v!==P.a[i]);if(!V.bad.includes(true)){V.right=1;if(!V.try)V.ok=(V.ok||0)+1;SFX.find();V.note=say(`<b>맞았느니라!</b>${sol(P)}`)}
+  else{V.try++;SFX.no();V.note=V.try<2?say(`<b>빨간 칸을 다시 보거라.</b> ${P.h}`):say(`<b>이렇게 풀면 되느니라.</b> 따라 계산하고 답을 고쳐 보거라.${sol(P)}`)}show()}
+document.addEventListener('click',e=>{const q=a=>e.target.closest(a);let b;
+  if(b=q('[data-home]')){SFX.pop();V.back?wopen(...V.back):home()}
+  else if(b=q('[data-go]')){SFX.pop();const[i,m]=b.dataset.go.split(':');wopen(i,+m)}
+  else if(b=q('[data-m]')){SFX.pop();wopen(V.w,+b.dataset.m)}
+  else if(b=q('[data-w]'))wact(b.dataset.w)
+  else if(b=q('[data-ins]')){const e=$('#t-'+(V.last||'s'));e.setRangeText(b.dataset.ins,e.selectionStart,e.selectionEnd,'end');e.focus();e.dispatchEvent(new Event('input',{bubbles:true}))}
+  else if(b=q('[data-u]')){SFX.pop();ST.u=b.dataset.u;save();const y=scrollY;home();scrollTo(0,y)}
+  else if(b=q('[data-k]')){SFX.pop();open(b.dataset.k)}
+  else if(b=q('[data-z]'))pick(+b.dataset.z)
+  else if(b=q('[data-n]')){SFX.pop();go(+b.dataset.n)}
+  else if(b=q('[data-c]')){SFX.pop();V.tch=1;by(V.k).act(V.s,b.dataset.c,got);paint()}
+  else if(b=q('[data-lv]')){ST.lv=+b.dataset.lv;save();SFX.pop();newP();show()}
+  else if(q('#snd')){ST.snd=ST.snd?0:1;save();SFX.pop();$('#snd').textContent=ST.snd?'소리 켜짐':'소리 꺼짐';$('#snd').setAttribute('aria-pressed',!!ST.snd)}});
+document.addEventListener('focusin',e=>{if(/^t-/.test(e.target.id))V.last=e.target.id.slice(2)});
+document.addEventListener('input',e=>{const id=e.target.id;if(/^w\d/.test(id))V.v[+id.slice(1)]=e.target.value;if(/^t-/.test(id)){V.t[id.slice(2)]=e.target.value;ST.draft=ST.draft||{};ST.draft[V.w]=V.t;save()}if(/^a\d$/.test(e.target.id))V.val[+e.target.id[1]]=e.target.value.trim()});
+document.addEventListener('submit',e=>{e.preventDefault();V.w?wcheck():check()});
+
+/* 첫 화면의 진짜 시계 */
+function tick(){if($('#home').hidden)return;const d=new Date(),t=t3(d.getHours(),d.getMinutes(),d.getSeconds());$('#heroS').innerHTML=clock(285,205,168,t,{sec:1});$('#now').innerHTML=`<small>지금 시각</small>${at(t,{ap:1,m:1,s:1})}`}
+setInterval(tick,1000);
+const start=d=>{if(d&&d.V&&d.V.k){V=d.V;if(by(V.k)){V.o=V.o||mix(3);V.no=V.no||{};if(V.step<2)V.step=1;if(V.s&&V.k==='slow')V.s.a=V.s.h}show()}else home();tick()}, hot=window.claude?.hot;
+hot?.snapshot?.(()=>({V}));
+if(hot?.ready)hot.ready(start);else start(hot?.data);
+if(!V.k)home(),tick();
+/* 관리자 페이지의 링크: ?go=point 처럼 실험을, ?go=16 처럼 서술형 문제를 바로 열어요 */
+const goto=new URLSearchParams(location.search).get('go');if(goto&&!V.k){if(by(goto))open(goto);else if(Object.hasOwn(WP,goto))wopen(goto,0)}
+}
+</script>
+</body>
+</html>

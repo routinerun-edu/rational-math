@@ -65,9 +65,62 @@
       "id": "time-g3",
       "title": "길이와 시간",
       "grade": "초3",
-      "status": "soon",
+      "status": "open",
       "trouble": "활동이 끝난 시각, 낮과 밤의 길이, 걸음 수로 길이 구하기, 늦어지는 시계를 어려워해요.",
-      "links": []
+      "links": [
+        {
+          "name": "전체 화면: 홍정하의 수학 실험실",
+          "url": "time-lab/"
+        },
+        {
+          "name": "움직여 보기: 시각과 시간은 달라요",
+          "url": "time-lab/?go=point"
+        },
+        {
+          "name": "움직여 보기: 60이 모이면 1이 돼요",
+          "url": "time-lab/?go=sixty"
+        },
+        {
+          "name": "움직여 보기: 노래를 이어 들으면 몇 시?",
+          "url": "time-lab/?go=songs"
+        },
+        {
+          "name": "움직여 보기: 낮과 밤을 더하면",
+          "url": "time-lab/?go=sun"
+        },
+        {
+          "name": "움직여 보기: 모자라면 60을 빌려요",
+          "url": "time-lab/?go=borrow"
+        },
+        {
+          "name": "움직여 보기: 게으른 시계",
+          "url": "time-lab/?go=slow"
+        },
+        {
+          "name": "풀이 쓰기: 낮과 밤의 길이 16번",
+          "url": "time-lab/?go=16"
+        },
+        {
+          "name": "풀이 쓰기: 낮과 밤의 길이 17번",
+          "url": "time-lab/?go=17"
+        },
+        {
+          "name": "풀이 쓰기: 낮과 밤의 길이 18번",
+          "url": "time-lab/?go=18"
+        },
+        {
+          "name": "풀이 쓰기: 늦어지는 시계 22번",
+          "url": "time-lab/?go=22"
+        },
+        {
+          "name": "풀이 쓰기: 늦어지는 시계 23번",
+          "url": "time-lab/?go=23"
+        },
+        {
+          "name": "풀이 쓰기: 늦어지는 시계 24번",
+          "url": "time-lab/?go=24"
+        }
+      ]
     }
   ]
 }
