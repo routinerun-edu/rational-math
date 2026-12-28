@@ -4,5 +4,6 @@
 
 - `index.html`: 풀이 화면
 - `video.html`, `video.mp4`: 설명 영상
+- `admin/`: 선생님용 수학 개념 관리자 페이지. 개념 목록은 `admin/concepts.json`에 있습니다.
 
 학생 기록은 학생이 쓰는 기기에만 저장되고 어디에도 전송되지 않습니다.

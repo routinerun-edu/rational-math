@@ -376,7 +376,7 @@ document.addEventListener('submit',e=>{e.preventDefault();e.target.dataset.f==='
 document.addEventListener('input',e=>{const q=e.target.dataset.r;if(q){const v=+e.target.value;if(q==='fb')G.W.fb=v?-v:0;else{G.W.fa=v;G.W.seen={}}return free()}if(e.target.dataset.k)G.dr[e.target.dataset.k]=e.target.value});
 $('clr').onclick=()=>{D.miss={};save();draw()};
 const ro=new ResizeObserver(()=>{if(!G)return;line();if(G.s===6&&$('walk')&&performance.now()-BUSY>200)scene()});ro.observe($('svg'));ro.observe($('board'));
-const hot=window.claude&&window.claude.hot,boot=d=>{if(d&&d.G&&d.G.s!=null){G=d.G;try{draw();if(G.W&&G.W.free)free();return}catch(e){}}const[a,b]=D.w&&D.at||[6,0];open(a!==5&&NAMES[a]?a:6,b<len(a)?b:0)};
+const hot=window.claude&&window.claude.hot,boot=d=>{if(d&&d.G&&d.G.s!=null){G=d.G;try{draw();if(G.W&&G.W.free)free();return}catch(e){}}const u=/[?&]unit=([0-6])(?:&|$)/.exec(location.search);if(u){const i=+u[1],j=i!==5&&D.at&&D.at[0]===i?D.at[1]:0;open(i,j<len(i)?j:0);return}const[a,b]=D.w&&D.at||[6,0];open(a!==5&&NAMES[a]?a:6,b<len(a)?b:0)};
 if(hot&&hot.snapshot)hot.snapshot(()=>({G}));
 hot&&hot.ready?hot.ready(boot):boot(hot&&hot.data);
 }

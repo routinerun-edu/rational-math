@@ -1,0 +1,73 @@
+{
+  "concepts": [
+    {
+      "id": "rational-add",
+      "title": "유리수의 덧셈과 뺄셈",
+      "grade": "중1",
+      "status": "open",
+      "trouble": "붙어 있는 부호를 정리하는 규칙(−와 −가 만나면 +)과 절댓값을 비교해 답의 부호를 정하는 규칙을 섞어 써요.",
+      "links": [
+        {
+          "name": "전체 화면",
+          "url": "./"
+        },
+        {
+          "name": "수직선 걷기",
+          "url": "./?unit=6"
+        },
+        {
+          "name": "절댓값",
+          "url": "./?unit=0"
+        },
+        {
+          "name": "①② 구별",
+          "url": "./?unit=1"
+        },
+        {
+          "name": "정수",
+          "url": "./?unit=2"
+        },
+        {
+          "name": "분수와 소수",
+          "url": "./?unit=3"
+        },
+        {
+          "name": "혼합 계산",
+          "url": "./?unit=4"
+        },
+        {
+          "name": "확인 테스트",
+          "url": "./?unit=5"
+        },
+        {
+          "name": "설명 영상: 빼기는 뒤로 돌아",
+          "url": "video.html"
+        }
+      ]
+    },
+    {
+      "id": "int-mul",
+      "title": "정수의 곱셈과 나눗셈",
+      "grade": "중1",
+      "status": "soon",
+      "trouble": "",
+      "links": []
+    },
+    {
+      "id": "rational-mul",
+      "title": "유리수의 곱셈과 나눗셈",
+      "grade": "중1",
+      "status": "soon",
+      "trouble": "",
+      "links": []
+    },
+    {
+      "id": "time-g3",
+      "title": "길이와 시간",
+      "grade": "초3",
+      "status": "soon",
+      "trouble": "활동이 끝난 시각, 낮과 밤의 길이, 걸음 수로 길이 구하기, 늦어지는 시계를 어려워해요.",
+      "links": []
+    }
+  ]
+}
