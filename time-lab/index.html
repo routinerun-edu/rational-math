@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>홍정하의 수학 실험실</title>
-<meta name="claude:search" content="초등학생이 어려운 수학 개념을 손으로 움직이며 익히는 가상 수학 실험실. 조선의 수학자 홍정하 선생님과 함께 서술형 풀이의 까닭 찾기, 차례 맞추기, 빈칸 채우기, 틀린 곳 고치기, 혼자 쓰기를 연습해요. 3학년 1학기 시간 단원의 움직이는 그림 실험 6가지와 서술형 문제 6개가 있어요. 맑은 하늘색 배경에 흰 노트가 있는 밝은 화면이에요.">
+<title>시간 실험실</title>
+<meta name="claude:search" content="초등학생이 어려운 수학 개념을 손으로 움직이며 익히는 매쓰런의 시간 실험실. 서술형 풀이의 까닭 찾기, 차례 맞추기, 빈칸 채우기, 틀린 곳 고치기, 혼자 쓰기를 연습해요. 3학년 1학기 시간 단원의 20초쯤 되는 가이드 영상과 움직이는 그림 실험 6가지, 서술형 문제 6개가 있어요. 맑은 하늘색 배경에 흰 노트가 있는 밝은 화면이에요.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@700&family=Gowun+Dodum&family=Jua&display=swap" rel="stylesheet">
 <style>
@@ -103,6 +103,11 @@ textarea{width:100%;font:17px/1.6 "Gowun Dodum",sans-serif;color:var(--ink);bord
 @media(max-width:760px){.pc,.wr{grid-template-columns:minmax(0,1fr)}.fr{grid-template-columns:minmax(0,1fr);gap:4px}.ms{grid-template-columns:repeat(2,minmax(0,1fr))}.ms span{display:none}.wr .lk{order:0}}
 @media(max-width:760px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.play{grid-template-columns:minmax(0,1fr)}.lab{padding:0}.sheet{border-radius:0;padding:12px 12px 24px;min-height:100vh;box-shadow:none}.steps{gap:4px}.steps span{font-size:13px}.wrap{padding:0 12px 32px}.ex b{font-size:18px;padding:10px 10px 2px}.ex span{font-size:14px;padding:0 10px}.q,.sen,.pq{font-size:18px}.hero #heroS{right:-120px}.hero .now{background:#ffffffd9;width:fit-content;border-radius:12px;padding:2px 10px;margin-left:-10px}.hero h1,.hero h1+p{text-shadow:0 0 10px #C4E8FB,0 0 10px #C4E8FB,0 0 4px #C4E8FB}}
 @media(max-width:520px){.wide{display:none}}
+.tv{position:relative;border:0;padding:0;background:none;display:block;width:100%}.pl{position:absolute;right:10px;bottom:10px;width:56px;height:56px;border-radius:50%;background:#CF4016;border:3px solid #fff;box-shadow:0 3px 10px #0003}.pl::after{content:"";position:absolute;left:18px;top:13px;border:12px solid transparent;border-left:19px solid #fff;border-right:0}.tv:hover .pl{transform:scale(1.1)}
+.ex b{display:flex;align-items:center;gap:8px}.no{flex:none;width:28px;height:28px;border-radius:50%;background:var(--blue,#1F6FB5);color:#fff;display:grid;place-items:center;font-style:normal;font-size:17px}.flow{list-style:none;position:relative;margin:-34px 0 0;padding:14px 18px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;background:#FFF5D6;border-radius:16px;box-shadow:0 8px 24px #1b4d7022}.flow li{display:flex;align-items:center;justify-content:center;gap:10px;font:400 22px/1.2 "Jua",sans-serif}.flow i{flex:none;width:36px;height:36px;border-radius:50%;background:#CF4016;color:#fff;display:grid;place-items:center;font-style:normal}.hero .all{display:inline-flex;align-items:center;min-height:44px;margin-top:6px;padding:0 16px;border-radius:22px;background:#fff;color:#1F6FB5;font-weight:700;text-decoration:none;pointer-events:auto}
+.two{display:flex;flex-wrap:wrap;gap:8px;padding:10px 14px 0;margin-top:auto}.two button{flex:1 1 104px;min-height:48px;border-radius:12px;border:2px solid var(--line);background:#fff;font-weight:700}.two .on{background:#1F6FB5;border-color:#1F6FB5;color:#fff}
+.vd{display:block;width:100%;max-width:calc((100vh - 230px)*16/9);min-width:min(100%,480px);margin:auto;aspect-ratio:16/9;border-radius:16px;background:#CDEBFB}.vs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}.vs button{border:3px solid var(--line);border-radius:12px;background:#fff;padding:0 0 6px;overflow:hidden;font-size:15px;line-height:1.3}.vs img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;margin-bottom:6px}.vs span{display:block;padding:0 6px}.vs .on{border-color:#CF4016;background:#FFEFAE}
+@media(max-width:760px){.vs{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.vs button{font-size:13px}.two{padding:8px 8px 0}.pl{transform:scale(.7);transform-origin:100% 100%}.flow{padding:12px 6px;gap:4px}.flow li{flex-direction:column;gap:4px;font-size:16px}.flow i{width:30px;height:30px}}
 .mi{display:flex;align-items:center;gap:8px 18px;background:#FFEFAE;border-radius:18px;padding:12px 20px;min-height:84px}.mi strong{display:block;font:400 clamp(23px,3.6vw,32px)/1.2 "Jua","Gowun Dodum",sans-serif;color:var(--ink)}.mi div{flex:1}.mi p{margin:0 0 2px;color:#2C6B2A;font-weight:700}.mi .go{flex:none;min-height:56px;padding:0 26px;border-radius:14px;font-size:20px;font-weight:700}.mi .dots i{background:#fff}.mi .dots i.on{background:var(--red)}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.sheet .play{grid-template-columns:minmax(0,2.3fr) minmax(0,1fr)}.sheet .ctl{align-self:center}.sheet .ctl .row button{min-height:68px;font-size:18px}.cv:focus:not(:focus-visible){outline:none}
 .ping{animation:pg 1.2s ease-out infinite}@keyframes pg{from{transform:scale(.7);opacity:1}to{transform:scale(1.6);opacity:0}}
@@ -117,20 +122,19 @@ textarea{width:100%;font:17px/1.6 "Gowun Dodum",sans-serif;color:var(--ink);bord
 <main id="home" class="home">
   <header class="hero"><svg id="scene" viewBox="0 0 1200 380" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><g class="wide"><g transform="translate(560 84) scale(0.9)" fill="#fff"><circle cx="0" cy="0" r="26"/><circle cx="34" cy="-14" r="34"/><circle cx="74" cy="0" r="27"/><rect x="-24" y="0" width="122" height="27" rx="13"/></g><g transform="translate(400 176) scale(0.5)" fill="#fff"><circle cx="0" cy="0" r="26"/><circle cx="34" cy="-14" r="34"/><circle cx="74" cy="0" r="27"/><rect x="-24" y="0" width="122" height="27" rx="13"/></g></g><g transform="translate(1090 70) scale(0.8)" fill="#fff"><circle cx="0" cy="0" r="26"/><circle cx="34" cy="-14" r="34"/><circle cx="74" cy="0" r="27"/><rect x="-24" y="0" width="122" height="27" rx="13"/></g><path d="M0 300Q200 236 430 288T820 270T1200 262V380H0z" fill="#B9E3A0"/><path d="M0 340Q260 288 560 326T1200 304V380H0z" fill="#8FCB78"/>
 <g class="wide" transform="translate(440 212)"><rect x="22" y="44" width="136" height="58" fill="#FFF8E6"/><path d="M22 44h8v58h-8zM86 44h8v58h-8zM150 44h8v58h-8z" fill="#B8793F"/><path d="M42 58h32v44H42zM106 58h32v24h-32z" fill="#FFE08A"/><path d="M58 58v44M42 80h32M122 58v24M106 70h32" stroke="#B8793F" stroke-width="2.500"/><path d="M-14 46Q24 36 40 6H140Q156 36 194 46Q90 56-14 46z" fill="#4F6F9A"/><path d="M36 2H144v9H36z" fill="#3A557D"/><rect x="10" y="100" width="160" height="10" rx="2" fill="#D9CDB8"/></g></svg><div class="in"><svg id="heroS" viewBox="0 0 480 440" aria-hidden="true"></svg>
-    <div><h1><span>홍정하의</span> 수학 실험실</h1><p>움직여 보고, 까닭을 쓰는 수학</p></div><p class="now" id="now"></p></div></header>
+    <div><h1>시간 실험실</h1><p>보고, 움직여요</p><a class="all" id="all" href="../" hidden>매쓰런 모든 단원 보기</a></div><p class="now" id="now"></p></div></header>
   <div class="wrap">
-    <div class="say" id="teacher"><svg viewBox="0 0 58 66" aria-hidden="true"><path d="M7 66c0-20 9-27 22-27s22 7 22 27z" fill="#4C78A8"/><path d="M29 39l-9 9 9 8 9-8z" fill="#FFFBF2"/><path d="M29 55l-3 11M30 55l5 10" stroke="#2C3140" stroke-width="2.4" stroke-linecap="round"/><circle cx="29" cy="28" r="14" fill="#F6D7B8"/><path d="M18 17L20 3q9-3 18 0l2 14z" fill="#2B2A33"/><ellipse cx="29" cy="18" rx="27" ry="4.6" fill="#2B2A33"/><path d="M16 21q-1 12 5 19M42 21q1 12-5 19" stroke="#2B2A33" stroke-width="1.4" fill="none"/><circle cx="23.5" cy="28" r="1.9" fill="#2B2A33"/><circle cx="34.5" cy="28" r="1.9" fill="#2B2A33"/><path d="M23 35q6-4 12 0M29 38v6" stroke="#2B2A33" stroke-width="2.2" fill="none" stroke-linecap="round"/><circle cx="20" cy="32.500" r="2.300" fill="#EFA08E"/><circle cx="38" cy="32.500" r="2.300" fill="#EFA08E"/></svg>
-    <div><b>홍정하 선생님</b><br>글은 나중에! 그림부터 <b>움직여</b> 보거라.</div></div>
-    <div class="bar"><h2>움직여 보기</h2><span class="n" id="cnt"></span><span class="sp"></span><button class="mini" id="snd"></button></div>
+    <ol class="flow" aria-label="공부하는 차례"><li><i>1</i>영상 보기</li><li><i>2</i>움직여 보기</li><li><i>3</i>그림 퀴즈</li><li><i>4</i>문제 풀기</li></ol>
+    <div class="bar"><h2>영상과 실험</h2><span class="n" id="cnt"></span><span class="sp"></span><button class="mini" id="snd"></button></div>
     <nav class="units" id="units" aria-label="단원 고르기"></nav>
     <div id="list"></div>
     <div class="uh w2"><h2>풀이 쓰기</h2><span>움직여 본 것을 식과 까닭으로 써요</span></div>
     <ol class="how"><li>구하는 것</li><li>아는 것</li><li>식과 까닭</li><li>확인</li><li>답</li></ol>
     <div id="wlist"></div>
-    <p class="foot">풀이가 막히면 “움직여 보기”로 돌아가요. 연습 표시와 쓰던 풀이, 도장은 이 기기의 브라우저에만 저장돼요.</p>
+    <p class="foot">풀이가 막히면 “움직여 보기”로 돌아가요. 연습 표시와 쓰던 풀이, 도장은 이 기기의 브라우저에만 저장돼요. 영상 목소리는 AI 목소리예요.</p>
   </div>
 </main>
-<main id="lab" class="lab" hidden><div class="sheet"><div class="top"><h2 id="T"></h2><button class="x" data-home aria-label="실험 목록으로">✕</button></div><div id="B"></div></div></main>
+<main id="lab" class="lab" hidden><div class="sheet"><div class="top"><h2 id="T"></h2><button class="mini" id="tv">영상 보기</button><button class="x" data-home aria-label="실험 목록으로">✕</button></div><div id="B"></div></div></main>
 <script>
 {
 /* ===== 저장, 소리 ===== */
@@ -377,7 +381,7 @@ function ppic([k,a,b,c,d]){if(k==='sun'||k==='slow')return wpic({lab:k,pic:[a,b,
  return `<svg class="wp" viewBox="0 10 440 138" role="img" aria-label="문제를 나타낸 그림">${g}</svg>`}
 function wopen(id,m){const P=WP[id],L=WL(P).length;V={k:'write',w:id,m,i:0,msg:'',o:m===3?mix(3):mix(L),v:{},bad:{},tr:0,hit:0,t:ST.draft?.[id]||{},end:0};if(m===1&&V.o.every((x,i)=>x===i))V.o.reverse();wshow();scrollTo(0,0)}
 const lines=(h,b,c='')=>`<section class="fr ${c}"><h3>${h}</h3><div>${b}</div></section>`, why=t=>`<span class="why">${t}</span>`, eq=t=>`<span class="eq">${t}</span>`;
-function wshow(){const P=WP[V.w],L=WL(P),m=V.m,N=P.s.length;$('#home').hidden=true;$('#lab').hidden=false;$('#T').textContent=V.w+'번 풀이 쓰기';
+function wshow(){$('#tv').hidden=true;const P=WP[V.w],L=WL(P),m=V.m,N=P.s.length;$('#home').hidden=true;$('#lab').hidden=false;$('#T').textContent=V.w+'번 풀이 쓰기';
  const top=lines('구하는 것',P.f)+lines('아는 것',P.w.map(x=>`<p>${x}</p>`).join('')), full=(i,c='')=>`<div class="ln ${c}">${why(plain(L[i][0]))}${eq(plain(L[i][1]))}</div>`;
  const bot=(all,ok)=>lines('식과 까닭',all.slice(0,N).join(''))+lines('확인',all[N]||'')+(ok===0?'':lines('답',`<b>${P.a}</b>`)), msg=V.msg?tip(V.msg):'';let n='';
  if(m===0){n=top+bot(L.map((l,i)=>`<div class="ln ${i===V.i?'cur':''}">${i<V.i?why(plain(l[0])):`<span class="hole">${i===V.i?'이 식을 쓴 까닭은 무엇일까요?':'까닭'}</span>`}${eq(plain(l[1]))}${i===V.i?`<div class="ch">${V.o.filter(x=>x>=V.i).map(x=>`<button data-w="${x}">${plain(L[x][0])}</button>`).join('')}</div>`+msg:''}</div>`))}
@@ -391,7 +395,7 @@ function wshow(){const P=WP[V.w],L=WL(P),m=V.m,N=P.s.length;$('#home').hidden=tr
   else{const t=V.t,s=t.s||'',nums=(t.a||'').match(/\d+/g)||[],C=[['답이 맞았어요',nums.length&&nums.join()===P.n.join()],['단위를 썼어요',/시|분|초/.test(t.a||'')],['식을 썼어요',/=/.test(s)&&/\d/.test(s)],['까닭을 쓴 말이 있어요',/니까|때문|므로|왜냐|라서|아서|어서/.test(s)],['확인을 썼어요',/\d/.test(t.c||'')]];
    n=(V.end===2?tip('종이에 쓴 풀이를 옆에 놓고, 모범 풀이와 한 줄씩 비교해 봐요.'):`<div class="ck">${C.map(([h,ok])=>`<span class="${ok?'ok':''}">${ok?'✓ '+h:h.replace(/았어요|썼어요|있어요/,z=>({'았어요':'았는지 다시 봐요','썼어요':'썼는지 다시 봐요','있어요':'있는지 다시 봐요'})[z])}</span>`).join('')}</div><p class="em0">글자만 보고 살펴본 거예요. 까닭이 알맞은지는 아래 모범 풀이와 스스로 비교해요.</p>`+[['f','구하는 것'],['w','아는 것'],['s','식과 까닭'],['c','확인'],['a','답']].map(([k,h])=>lines(h,`<div class="mine">${esc(t[k]||'쓰지 않았어요')}</div>`)).join(''))+`<h3 class="mh">모범 풀이</h3><p class="em0">말이 똑같지 않아도 뜻이 같으면 맞아요.</p>`+top+bot(L.map((l,i)=>full(i)))+`<div class="nav"><button class="gh" data-w="edit">내 풀이 고치기</button></div>`}}
  const fin=V.end||m===0&&V.i>N||m===1&&V.i>N, nx=m<4?[V.w,m+1,'다음 연습: '+WM[m+1][0]]:(()=>{const a=Object.keys(WP),j=a[(a.indexOf(V.w)+1)%a.length];return [j,0,j+'번 풀이 쓰러 가기']})();
- B.innerHTML=`<div class="wr"><aside><div class="pq">${P.q}</div>${wpic(P)}<div class="lbl">연습 고르기</div><div class="ms">${WM.map((x,i)=>`<button data-m="${i}" class="${i===m?'on':''}" aria-pressed="${i===m}"><b>${x[0]}${wdone(V.w).includes(i)?' ✓':''}</b><span>${x[1]}</span></button>`).join('')}</div><button class="gh lk" data-k="${P.lab}">그림을 움직여 보며 생각하기</button></aside><div class="nt">${n}${fin?say(m===4?'<b>끝까지 써 보았구나!</b> 풀이는 다른 사람이 읽고 고개를 끄덕이게 하는 글이니라.':'<b>풀이 한 편을 완성했구나!</b> 처음부터 끝까지 소리 내어 읽어 보거라.')+`<div class="nav"><button class="go" data-go="${nx[0]}:${nx[1]}">${nx[2]}</button></div>`:''}</div></div>`}
+ B.innerHTML=`<div class="wr"><aside><div class="pq">${P.q}</div>${wpic(P)}<div class="lbl">연습 고르기</div><div class="ms">${WM.map((x,i)=>`<button data-m="${i}" class="${i===m?'on':''}" aria-pressed="${i===m}"><b>${x[0]}${wdone(V.w).includes(i)?' ✓':''}</b><span>${x[1]}</span></button>`).join('')}</div><button class="gh lk" data-k="${P.lab}">그림을 움직여 보며 생각하기</button></aside><div class="nt">${n}${fin?tip(m===4?'<b>끝까지 썼어요!</b> 다른 사람이 읽어도 고개를 끄덕일지 살펴봐요.':'<b>풀이 한 편을 완성했어요!</b> 처음부터 끝까지 소리 내어 읽어 봐요.')+`<div class="nav"><button class="go" data-go="${nx[0]}:${nx[1]}">${nx[2]}</button></div>`:''}</div></div>`}
 function wact(v){const P=WP[V.w],N=P.s.length,m=V.m,no=t=>{SFX.no();V.msg=t};
  if(m<2){if(+v===V.i){V.i++;V.msg='';V.i>N?wmark():SFX.find()}else no(m?'그 줄은 아직 일러요. 그 줄에 나온 수를 앞에서 구했는지 살펴봐요.':'그 까닭은 다른 식의 까닭이에요. 식에서 무엇이 바뀌었는지 다시 봐요.')}
  else if(m===2&&v==='show'){V.end=1;V.msg='';SFX.pop()}
@@ -404,16 +408,16 @@ const whome=()=>WG.map(([h,d,a])=>`<div class="wg"><h3>${h}</h3><p>${d}</p><div 
 
 /* ===== 화면 ===== */
 let V={k:null,step:0};            /* 지금 화면의 모든 상태 */
-const FACE=$('#teacher svg').outerHTML, say=h=>`<div class="say">${FACE}<div>${h}</div></div>`, tip=h=>`<div class="say" role="status"><div>${h}</div></div>`;
+const tip=h=>`<div class="say" role="status"><div>${h}</div></div>`;
 const B=$('#B');
 function home(){V={k:null,step:0};$('#home').hidden=false;$('#lab').hidden=true;$('#wlist').innerHTML=whome();$('#cnt').textContent=`모은 도장 ${cnt()}개`;
   $('#snd').textContent=ST.snd?'소리 켜짐':'소리 꺼짐';$('#snd').setAttribute('aria-pressed',!!ST.snd);
   const u=unit(ST.u)||UNITS[0],n=cnt(u),ok=n>=need(u);
   $('#units').hidden=UNITS.length<2;$('#units').innerHTML=UNITS.map(v=>`<button data-u="${v.k}" class="${v===u?'on':''}" aria-pressed="${v===u}">${v.n}</button>`).join('');
   $('#list').innerHTML=`<div class="uh"><h2>${u.n}</h2><span>${u.g}</span><span class="dots" role="img" aria-label="도장 ${n}/${u.x.length}">${u.x.map(k=>`<i class="${ST.done[k]?'on':''}"></i>`).join('')}</span></div><div class="grid">`
-   +u.x.map(by).map(e=>`<button class="ex" data-k="${e.k}"><svg viewBox="0 0 440 248" aria-hidden="true">${e.th()}</svg><b>${e.n}</b><span>${e.d}</span>${ST.done[e.k]?'<i class="st">완료</i>':''}</button>`).join('')
+   +u.x.map(by).map((e,i)=>`<div class="ex"><button class="tv" data-v="${e.k}" aria-label="${e.n} 가이드 영상 보기"><svg viewBox="0 0 440 248" aria-hidden="true">${e.th()}</svg><i class="pl"></i></button><b><i class="no">${i+1}</i>${e.n}</b><div class="two"><button data-v="${e.k}">영상 보기</button><button class="on" data-k="${e.k}">움직여 보기</button></div>${ST.done[e.k]?'<i class="st">완료</i>':''}</div>`).join('')
    +`<button class="ex sp" data-k="${u.k}" ${ok?'':'disabled'}><b>특별 실험: ${u.m[0]}</b><span>${ok?'섞인 문제 5개 풀고 황금 도장!':`도장 ${need(u)}개를 모으면 열려요`}</span>${ST.done[u.k]?'<i class="st">황금</i>':''}</button></div>`;scrollTo(0,0)}
-function show(){if(V.w)return wshow();const C=by(V.k);$('#home').hidden=true;$('#lab').hidden=false;$('#T').textContent=C?C.n:unit(V.k).m[0];[s1,s1,s2,s2,s4,s5][V.step](C)}
+function show(){if(V.w)return wshow();const C=by(V.k);$('#home').hidden=true;$('#lab').hidden=false;$('#T').textContent=C?C.n:unit(V.k).m[0];$('#tv').hidden=!C||V.step===6;$('#tv').dataset.v=V.k;[s1,s1,s2,s2,s4,s5,s6][V.step](C)}
 const go=n=>{V.step=n;if(n===2)V.no={};if(n===4)newP();show();scrollTo(0,0)};
 function open(k){const w=V.w&&[V.w,V.m];V=unit(k)?{k,step:4,mix:0,ok:0}:{k,step:1,found:{},s:by(k).i(),o:mix(3),no:{}};if(w){V.back=w}if(unit(k))newP();show();scrollTo(0,0)}
 function s1(C){B.innerHTML=`<div class="mi"><span class="dots" id="md" aria-hidden="true"></span><div role="status"><p id="was"></p><strong id="ms"></strong></div><button class="go" id="nx" data-n="2">그림 퀴즈</button></div>
@@ -433,6 +437,9 @@ function paint(){const C=by(V.k),s=V.s;if(C.arrive&&s.a!==s.h&&!raf)raf=requestA
 function got(k){if(!V.found[k]){V.found[k]=1;V.was=k;SFX.find()}}
 /* 그림 퀴즈: 첫째 그림이 정답 */
 function s2(C){const Z=C.qz;B.innerHTML=`<div class="mi"><strong>${Z.t}</strong></div><div class="qz">${V.o.map((x,i)=>`<button data-z="${x}" class="${V.no[x]?'no':''}" ${V.no[x]?'disabled':''} aria-label="${Z.o[x][1]||i+1+'번 그림'}">${Z.o[x][0]}${Z.o[x][1]?`<b>${Z.o[x][1]}</b>`:''}</button>`).join('')}</div>${Object.keys(V.no).length?tip('앗, 아니에요. 그림을 다시 움직여 볼까요?'):''}<div class="nav"><button class="gh" data-n="1">다시 움직여 보기</button></div>`}
+/* 가이드 영상: video/실험k.mp4, 첫 그림은 video/실험k.jpg */
+function vid(k){const bk=V.back;if(V.k!==k){open(k);if(bk)V.back=bk}V.step=6;show();scrollTo(0,0);$('#vd').play().catch(()=>{})}
+function s6(C){const x=unitOf(C.k).x;B.innerHTML=`<video id="vd" class="vd" src="video/${C.k}.mp4" poster="video/${C.k}.jpg" controls playsinline aria-label="${C.n} 가이드 영상"></video><div class="nav"><button class="go" data-n="1">움직여 보기</button></div><div class="vs">${x.map((k,i)=>`<button data-v="${k}" class="${k===C.k?'on':''}" ${k===C.k?'aria-current="true"':''}><img src="video/${k}.jpg" alt=""><span>${i+1}. ${by(k).n}</span></button>`).join('')}</div>`}
 function pick(x){if(x){V.no[x]=1;SFX.no();return show()}ST.done[V.k]=1;save();SFX.stamp();V.step=5;show();scrollTo(0,0)}
 function s5(C){const u=unitOf(V.k),n=cnt(u),mix=!C;B.innerHTML=mix?`${tip(`<b>5문제를 모두 풀었어요!</b> 도움 없이 한 번에 맞힌 문제는 ${V.ok}개예요.`)}<div class="stamp gold">${u.m[1]}<span>${u.m[0]}</span></div><div class="nav"><button class="gh" data-k="${u.k}">또 풀기</button><button class="go" data-home>실험 목록으로</button></div>`
   :`<div class="done"><div class="rl"><div class="qz"><div>${C.qz.o[0][0]}</div></div><p>${C.rule}</p></div><div class="stamp">참 잘했어요<span>${C.n}</span></div></div><div class="c"><b>${u.n} 단원 도장 ${n}/${u.x.length}개${n>=u.x.length?', 모두 모았어요!':''}</b></div><div class="nav"><button class="gh" data-home>${V.back?'풀이로 돌아가기':'다른 실험'}</button><button class="go" data-n="4">비슷한 문제 풀기</button></div>`}
@@ -442,8 +449,8 @@ function s4(C){const P=V.P;B.innerHTML=`${C?'':`<div class="lbl">${V.mix+1}번�
 const sol=P=>`<ol class="sol">${P.s.map(t=>`<li>${t}</li>`).join('')}</ol>`;
 function check(){const P=V.P;if(V.right){if(unit(V.k)){V.mix++;if(V.mix>4){ST.done[V.k]=1;save();SFX.stamp();V.step=5;return show()}}newP();show();return $('#a0').focus()}
   if(V.val.some(v=>!/^\d+$/.test(v))){V.note=tip('빈칸에 모두 숫자를 써 주세요. 없는 자리는 0을 써요.');V.bad=V.val.map(v=>!/^\d+$/.test(v));V.try=V.try||0;show();return $('#a'+Math.max(0,V.bad.indexOf(true))).focus()}
-  V.bad=V.val.map((v,i)=>+v!==P.a[i]);if(!V.bad.includes(true)){V.right=1;if(!V.try)V.ok=(V.ok||0)+1;SFX.find();V.note=say(`<b>맞았느니라!</b>${sol(P)}`)}
-  else{V.try++;SFX.no();V.note=V.try<2?say(`<b>빨간 칸을 다시 보거라.</b> ${P.h}`):say(`<b>이렇게 풀면 되느니라.</b> 따라 계산하고 답을 고쳐 보거라.${sol(P)}`)}show()}
+  V.bad=V.val.map((v,i)=>+v!==P.a[i]);if(!V.bad.includes(true)){V.right=1;if(!V.try)V.ok=(V.ok||0)+1;SFX.find();V.note=tip(`<b>맞았어요!</b>${sol(P)}`)}
+  else{V.try++;SFX.no();V.note=V.try<2?tip(`<b>빨간 칸을 다시 봐요.</b> ${P.h}`):tip(`<b>이렇게 풀면 돼요.</b> 따라 계산하고 답을 고쳐 봐요.${sol(P)}`)}show()}
 document.addEventListener('click',e=>{const q=a=>e.target.closest(a);let b;
   if(b=q('[data-home]')){SFX.pop();V.back?wopen(...V.back):home()}
   else if(b=q('[data-go]')){SFX.pop();const[i,m]=b.dataset.go.split(':');wopen(i,+m)}
@@ -451,6 +458,7 @@ document.addEventListener('click',e=>{const q=a=>e.target.closest(a);let b;
   else if(b=q('[data-w]'))wact(b.dataset.w)
   else if(b=q('[data-ins]')){const e=$('#t-'+(V.last||'s'));e.setRangeText(b.dataset.ins,e.selectionStart,e.selectionEnd,'end');e.focus();e.dispatchEvent(new Event('input',{bubbles:true}))}
   else if(b=q('[data-u]')){SFX.pop();ST.u=b.dataset.u;save();const y=scrollY;home();scrollTo(0,y)}
+  else if(b=q('[data-v]')){SFX.pop();vid(b.dataset.v)}
   else if(b=q('[data-k]')){SFX.pop();open(b.dataset.k)}
   else if(b=q('[data-z]'))pick(+b.dataset.z)
   else if(b=q('[data-n]')){SFX.pop();go(+b.dataset.n)}
@@ -468,8 +476,10 @@ const start=d=>{if(d&&d.V&&d.V.k){V=d.V;if(by(V.k)){V.o=V.o||mix(3);V.no=V.no||{
 hot?.snapshot?.(()=>({V}));
 if(hot?.ready)hot.ready(start);else start(hot?.data);
 if(!V.k)home(),tick();
-/* 관리자 페이지의 링크: ?go=point 처럼 실험을, ?go=16 처럼 서술형 문제를 바로 열어요 */
-const goto=new URLSearchParams(location.search).get('go');if(goto&&!V.k){if(by(goto))open(goto);else if(Object.hasOwn(WP,goto))wopen(goto,0)}
+/* 매쓰런 사이트에서 열었을 때만 모든 단원으로 가는 링크를 보여요 */
+$('#all').hidden=!location.hostname.endsWith('github.io');
+/* 관리자 페이지의 링크: ?go=point 처럼 실험을, ?go=video-point 처럼 가이드 영상을, ?go=16 처럼 서술형 문제를 바로 열어요 */
+const goto=new URLSearchParams(location.search).get('go');if(goto&&!V.k){if(by(goto))open(goto);else if(goto.startsWith('video-')&&by(goto.slice(6)))vid(goto.slice(6));else if(Object.hasOwn(WP,goto))wopen(goto,0)}
 }
 </script>
 </body>

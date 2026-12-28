@@ -10,12 +10,36 @@
       "grade": "초3",
       "area": "시간",
       "status": "open",
-      "text": "시계와 시간 띠를 직접 움직이고, 풀이를 까닭까지 써요.",
+      "text": "영상을 보고 시계와 시간 띠를 직접 움직여요. 풀이도 까닭까지 써요.",
       "trouble": "활동이 끝난 시각, 낮과 밤의 길이, 걸음 수로 길이 구하기, 늦어지는 시계를 어려워해요.",
       "links": [
         {
           "name": "전체 화면",
           "url": "time-lab/"
+        },
+        {
+          "name": "가이드 영상: 시각과 시간은 달라요",
+          "url": "time-lab/?go=video-point"
+        },
+        {
+          "name": "가이드 영상: 60이 모이면 1이 돼요",
+          "url": "time-lab/?go=video-sixty"
+        },
+        {
+          "name": "가이드 영상: 노래를 이어 들으면 몇 시?",
+          "url": "time-lab/?go=video-songs"
+        },
+        {
+          "name": "가이드 영상: 낮과 밤을 더하면",
+          "url": "time-lab/?go=video-sun"
+        },
+        {
+          "name": "가이드 영상: 모자라면 60을 빌려요",
+          "url": "time-lab/?go=video-borrow"
+        },
+        {
+          "name": "가이드 영상: 게으른 시계",
+          "url": "time-lab/?go=video-slow"
         },
         {
           "name": "움직여 보기: 시각과 시간은 달라요",
