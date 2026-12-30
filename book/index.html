@@ -19,6 +19,7 @@
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:36px;margin-top:24px;align-items:start}
 #ask{font-size:21px;line-height:1.7;min-height:84px;margin:0 0 14px}#ask.calc{font-size:clamp(24px,5vw,32px);font-weight:700}
 .in{display:flex;flex-wrap:wrap;gap:10px;align-items:center;font-weight:700}.in label{display:flex;align-items:center;gap:6px}.in input{width:92px;font-size:22px;text-align:center}.in .one input{width:190px}
+.in.hi{min-height:112px}.fq{display:inline-flex;align-items:center;gap:10px}.fq[hidden],.in label[hidden]{display:none}.fq .sg{width:56px;min-height:56px;border:2px solid var(--ink);border-radius:10px;background:#fff;font-size:26px;font-weight:700;padding:0}.fq .sg:empty::after{content:"부호";font-size:15px;font-weight:400;color:var(--soft)}.fq .vv{display:grid;gap:5px;width:118px}.fq .vv i{height:3px;background:var(--ink);border-radius:2px}.in .fq input{width:100%;min-height:48px;padding:4px 8px}.fq input::placeholder{font-size:15px;font-weight:400;color:var(--soft);opacity:1}.keys [aria-pressed=true]{background:var(--sun)}.keys .btn[data-dim]{opacity:.35}
 .in .ch{min-height:58px;font-size:21px;min-width:130px}.ch[aria-pressed=true]{background:var(--sun)}
 .keys{display:flex;gap:8px;margin-top:10px}.keys .btn{min-width:58px;font-size:20px;padding:4px 10px}
 #do{margin-top:18px}
@@ -31,7 +32,7 @@ input[type=file]{position:absolute;opacity:0;width:1px;min-height:0;height:1px;p
 <header><div class="w"><h1>매쓰런 문제집</h1><div class="acts" id="who"></div></div></header>
 <div id="demo" hidden><div class="w">미리보기예요. 기록은 이 기기에만 남아요. 아이디 <b>m101</b>(중1), <b>e301</b>(초3). <a href="../teacher/?demo">선생님 화면 미리보기</a></div></div>
 <main class="w" id="m"></main>
-<script src="../class/config.js?v=2"></script><script src="../class/books.js?v=4"></script><script src="../class/make.js?v=1"></script><script src="../class/core.js?v=5"></script><script src="../class/demo.js?v=6"></script><script src="../class/track.js?v=1"></script>
+<script src="../class/config.js?v=2"></script><script src="../class/books.js?v=4"></script><script src="../class/make.js?v=1"></script><script src="../class/core.js?v=6"></script><script src="../class/demo.js?v=6"></script><script src="../class/track.js?v=1"></script>
 <script>
 {
 let W=[],DB={},ym=today().slice(0,7),loaded=0;
@@ -90,27 +91,41 @@ const open=(B,n)=>{const p=B.p[n-1],calc=!/[가-힣]/.test(p.q),neg=B.grade[0]!=
   $('sol').onclick=()=>{const p=cur.p;TR.count('풀이 보기');if(state(tr(p))==='x'&&!tr(p).some(x=>x.r==='풀이 봄'))push(p,'','풀이 봄');solution()};
   $('next').onclick=()=>go(cur.n%cur.B.p.length+1);pen();scrollTo(0,0)}
  $('no').textContent=`${n}번`;$('ask').innerHTML=show(p.q)+(calc?' =':'');$('ask').className=calc?'calc':'';
- $('in').innerHTML=p.c?p.c.map((c,i)=>`<button class="btn ch" data-i="${i}" aria-pressed="false">${show(c)}</button>`).join(''):p.f.map((u,i)=>`<label class="${p.f.length>1?'':'one'}"><input id="a${i}" inputmode="${neg?'decimal':'numeric'}" autocomplete="off" aria-label="답${u?' '+esc(u):''}">${esc(u)}</label>`).join('');
- $('ks').innerHTML=!p.c&&neg?['−','/','.','지움'].map(k=>`<button class="btn" data-k="${k}"${k==='−'?' aria-label="음수 부호"':k==='/'?' aria-label="분수 선"':''}>${k}</button>`).join('')+'<span class="soft" style="align-self:center">분수는 3/4처럼 써요</span>':'';
- $('ks').querySelectorAll('button').forEach(b=>{b.onmousedown=e=>e.preventDefault();b.onclick=()=>{const a=$('a0'),k=b.dataset.k;if(a.disabled)return;if(k==='지움'){if(a.value)TR.count('답 지우기');a.value=a.value.slice(0,-1)}else{const s=a.selectionStart??a.value.length;a.value=a.value.slice(0,s)+k+a.value.slice(a.selectionEnd??s);a.focus();a.setSelectionRange(s+1,s+1)}}});
+ $('in').innerHTML=p.c?p.c.map((c,i)=>`<button class="btn ch" data-i="${i}" aria-pressed="false">${show(c)}</button>`).join(''):p.f.map((u,i)=>`<label class="${p.f.length>1?'':'one'}"><input id="a${i}" inputmode="${neg?'decimal':'numeric'}" autocomplete="off" aria-label="답${u?' '+esc(u):''}">${esc(u)}</label>`).join('')+(neg&&p.f.length===1?'<span class="fq" id="fq" role="group" aria-label="분수로 쓰기" hidden><button type="button" class="sg" id="fs" aria-label="부호"></button><span class="vv"><input id="fn" inputmode="numeric" autocomplete="off" maxlength="6" placeholder="분자" aria-label="분자"><i></i><input id="fd" inputmode="numeric" autocomplete="off" maxlength="6" placeholder="분모" aria-label="분모"></span></span>':'');$('in').className='in'+($('fq')?' hi':'');
+ $('ks').innerHTML=$('fq')?['−','분수','.','지움'].map(k=>`<button class="btn" data-k="${k}"${k==='−'?' aria-label="음수 부호"':k==='분수'?' aria-pressed="false"':''}>${k}</button>`).join(''):'';
+ $('ks').querySelectorAll('button').forEach(b=>{b.onmousedown=e=>e.preventDefault();b.onclick=()=>{const a=$('a0'),k=b.dataset.k;if(a.disabled)return;if(k==='분수')return frac(!isFr());if(isFr())return k==='−'?sign($('fs').textContent==='−'?'':'−'):k==='지움'?back8():0;if(k==='지움'){if(a.value)TR.count('답 지우기');a.value=a.value.slice(0,-1)}else{const s=a.selectionStart??a.value.length;a.value=a.value.slice(0,s)+k+a.value.slice(a.selectionEnd??s);a.focus();a.setSelectionRange(s+1,s+1)}}});
  $('in').querySelectorAll('.ch').forEach(b=>b.onclick=()=>{cur.pick=+b.dataset.i;$('in').querySelectorAll('.ch').forEach(x=>x.setAttribute('aria-pressed',x===b))});
- $('in').querySelectorAll('input').forEach(e=>e.oninput=x=>{if(/^delete/.test(x.inputType||''))TR.count('답 지우기')});
- $('in').querySelectorAll('input').forEach((e,i,A)=>e.onkeydown=k=>{if(k.key==='Enter'){k.preventDefault();A[i+1]&&!A[i+1].value?A[i+1].focus():check()}});
+ $('in').querySelectorAll('label input').forEach(e=>e.oninput=x=>{if(/^delete/.test(x.inputType||''))TR.count('답 지우기')});
+ if($('fq'))fracOn();$('in').querySelectorAll('label input').forEach((e,i,A)=>e.onkeydown=k=>{if(k.key==='/'&&$('fq')&&!/\S\s/.test(e.value)){k.preventDefault();return frac(true,1)}if(k.key==='Enter'){k.preventDefault();A[i+1]&&!A[i+1].value?A[i+1].focus():check()}});
  fb('','<p class="soft">답을 쓰고 확인을 눌러요.</p>');$('st').textContent='';strip();const s=state(tr(p));if('ab'.includes(s||'x'))right(false);else tools();
  TR.sync();loadNote(p.id);if(!p.c&&matchMedia('(pointer:fine)').matches&&$('a0')&&!$('a0').disabled)$('a0').focus({preventScroll:true})};
+// 분수 모양 칸: 부호, 분자, 분모. 쓴 것은 늘 a0에 -3/4 꼴로 모아서 채점과 기록은 그대로 쓴다
+let last8='fn';
+const isFr=()=>!!$('fq')&&!$('fq').hidden;
+const join8=()=>{const n=$('fn').value,d=$('fd').value;$('a0').value=n||d?$('fs').textContent+n+'/'+d:''};
+const sign=t=>{$('fs').textContent=t;$('fs').setAttribute('aria-label',`부호 ${t==='−'?'마이너스':t==='+'?'플러스':'없음'}`);join8()};
+const frac=(on,den)=>{const a=$('a0'),m=/^\s*([+−–—-]?)\s*(\d*)(?:\/(\d*))?/.exec(a.value)||[];
+ if(on){$('fn').value=m[2]||'';$('fd').value=m[3]||'';sign(m[1]?m[1]==='+'?'+':'−':'')}else a.value=$('fs').textContent+$('fn').value;
+ $('fq').hidden=!on;a.parentNode.hidden=on;$('ks').querySelector('[data-k="분수"]').setAttribute('aria-pressed',on);$('ks').querySelector('[data-k="."]').toggleAttribute('data-dim',on);
+ if(!a.disabled)$(!on?'a0':den||$('fn').value?'fd':'fn').focus({preventScroll:true})};
+const back8=()=>{let e=$(last8);if(!e.value&&last8==='fd')e=$('fn');if(e.value){TR.count('답 지우기');e.value=e.value.slice(0,-1)}else sign('');e.focus();join8()};
+const fracOn=()=>{last8='fn';$('fs').onclick=()=>sign({'':'−','−':'+','+':''}[$('fs').textContent]);
+ for(const [id,to] of [['fn','fd'],['fd','fn']]){const e=$(id);e.onfocus=()=>last8=id;
+  e.oninput=x=>{if(/^delete/.test(x.inputType||''))TR.count('답 지우기');if(/[-−–—]/.test(e.value))sign('−');else if(/\+/.test(e.value))sign('+');const go=id==='fn'&&e.value.includes('/');e.value=e.value.replace(/\D/g,'');join8();if(go)$('fd').focus()};
+  e.onkeydown=k=>{if(k.key==='Enter'){k.preventDefault();if(id==='fn'&&!$('fd').value)$('fd').focus();else check()}else if(k.key===(id==='fn'?'ArrowDown':'ArrowUp')||k.key==='/'&&id==='fn'||k.key==='Backspace'&&id==='fd'&&!e.value){k.preventDefault();$(to).focus()}else if(k.key==='Backspace'&&id==='fn'&&!e.value)sign('')}}};
 const fb=(c,h)=>{$('fb').className=c;$('fb').innerHTML=h};
 const tools=()=>{const p=cur.p,s=state(tr(p)),done='ab'.includes(s||'x'),miss=(tr(p)||[]).filter(x=>x.r==='틀림').length;$('ok').disabled=done;$('hint').disabled=done;$('sol').disabled=!done&&miss<2};
 const solution=()=>fb('ok',`<p><b>풀이</b></p><p>${show(cur.p.s)}</p>`);
-const right=fresh=>{const p=cur.p;$('in').querySelectorAll('input,button').forEach(e=>e.disabled=true);if(!fresh){if(p.c)$('in').querySelectorAll('.ch')[p.a[0]].setAttribute('aria-pressed',true);else p.a.forEach((x,i)=>$('a'+i).value=x.replace('-','−'))}
+const right=fresh=>{const p=cur.p;$('in').querySelectorAll('input,button').forEach(e=>e.disabled=true);if(!fresh){if(p.c)$('in').querySelectorAll('.ch')[p.a[0]].setAttribute('aria-pressed',true);else p.a.forEach((x,i)=>$('a'+i).value=x.replace('-','−'));if($('fq')&&p.a[0].includes('/'))frac(true)}
  fb('ok',`<p><b>맞았어요!</b></p>${fresh&&solved(cur.B)===cur.B.p.length?`<p><b>${cur.B.p.length}문제를 모두 풀었어요. 정말 수고했어요!</b></p>`:''}<p>${show(p.s)}</p>`);tools();if(fresh&&matchMedia('(pointer:fine)').matches)$('next').focus({preventScroll:true})};
 const check=()=>{const p=cur.p;let v,ok,msg;
  if(p.c){if(cur.pick===null)return fb('','<p>먼저 하나를 골라요.</p>');v=p.c[cur.pick];ok=cur.pick===+p.a[0]}
  else{const raw=p.f.map((_,i)=>$('a'+i).value.trim());if(p.f.length>1&&raw.some(x=>x))raw.forEach((x,i)=>{if(!x)raw[i]='0'});const val=raw.map(read);
-  if(val.some(x=>x===null))return fb('',`<p>${raw.some(x=>x)?'답을 숫자로 써 주세요.'+(p.f[0]?'':' 분수는 3/4처럼 써요.'):'답을 먼저 써 주세요.'}</p>`);
+  if(val.some(x=>x===null))return fb('',`<p>${raw.some(x=>x)?isFr()?'분자와 분모를 모두 써 주세요. 분모에는 0을 쓸 수 없어요.':'답을 숫자로 써 주세요.'+($('fq')?' 분수는 "분수" 단추를 누르고 써요.':''):'답을 먼저 써 주세요.'}</p>`);
   ok=val.every((x,i)=>x===p.a[i]);msg=(p.w||{})[val.join('|')];v=raw.map((x,i)=>x+p.f[i]).join(' ');
   if(!ok&&!msg&&p.f.length>1&&p.f.some((u,i)=>/^(분|초)$/.test(u)&&i&&+val[i]>59))msg='60이 넘은 자리가 있어요. 앞 단위로 올려요.'}
  TR.count(ok?'맞은 답 내기':'틀린 답 내기');push(p,v,ok?'맞음':'틀림');TR.sync();strip();
- if(ok)right(true);else{const n=tr(p).filter(x=>x.r==='틀림').length;fb('no',`<p><b>다시 생각해 봐요.</b></p><p>${show(msg||p.h)}</p>${n>=2?'<p>어려우면 풀이 보기를 눌러도 돼요.</p>':''}`);tools();$('a0')?.select()}
+ if(ok)right(true);else{const n=tr(p).filter(x=>x.r==='틀림').length;fb('no',`<p><b>다시 생각해 봐요.</b></p><p>${show(msg||p.h)}</p>${n>=2?'<p>어려우면 풀이 보기를 눌러도 돼요.</p>':''}`);tools();$(isFr()?'fn':'a0')?.select()}
  saveNote()};
 // 풀이 공책
 const NS=s=>{const e=$('ns');if(e)e.textContent=s};
