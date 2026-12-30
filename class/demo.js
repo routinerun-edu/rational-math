@@ -1,6 +1,6 @@
 // 미리보기(?demo): 실제 서버 코드 Code.gs를 이 기기 안의 가짜 시트로 돌린다. 어디에도 보내지 않는다.
 let demoP;const demoServer=()=>demoP??=(async()=>{
-const KEY='mr-demo-sheets4',src=await(await fetch('../class/Code.gs',{cache:'no-cache'})).text();
+const KEY='mr-demo-sheets5',src=await(await fetch('../class/Code.gs',{cache:'no-cache'})).text();
 const db=jget(KEY)||{s:{},p:{}},save=()=>jset(KEY,db);
 const Sh=n=>{const d=()=>db.s[n];return{getMaxRows:()=>1e6,insertRowsAfter(){},setFrozenRows(){},getLastRow:()=>d().length,getLastColumn:()=>Math.max(...d().map(r=>r.length)),getDataRange:()=>({getValues:()=>d().map(r=>[...r])}),
  deleteRow(i){d().splice(i-1,1);save()},
@@ -12,7 +12,7 @@ const g={SpreadsheetApp:{getActiveSpreadsheet:()=>ss,flush(){}},PropertiesServic
  CacheService:{getScriptCache:()=>({get:k=>cache[k]??null,put(k,v){cache[k]=v}})},LockService:{getScriptLock:()=>({waitLock(){},releaseLock(){}})},ContentService:{}};
 const m=new Function(...Object.keys(g),src+'\nreturn{handle,saveTeacherPassword}')(...Object.values(g));
 if(!db.p.teacher){m.saveTeacherPassword('demo1234');const T=m.handle({do:'teacher',pw:'demo1234'}).token;
- m.handle({do:'issue',token:T,grade:'중1',list:[{id:'m101',name:'예시 하나'},{id:'m102',name:'예시 둘'},{id:'모몽가357',name:''}]});m.handle({do:'issue',token:T,grade:'초3',list:[{id:'e301',name:'예시 셋'}]});
+ m.handle({do:'issue',token:T,grade:'중1',list:[{id:'m101',name:'예시 하나'},{id:'m102',name:'예시 둘'},{id:'우사기357',name:''}]});m.handle({do:'issue',token:T,grade:'초3',list:[{id:'e301',name:'예시 셋'}]});
  let n=0,now=Date.now()-864e5;const put=(id,nm,q,v,r)=>db.s['답 기록'].push(['',id,nm,q.split('-')[0],q,v,r,`${now+=47000}-${++n}`]);
  const fill=(id,nm,bk,cnt,bad)=>BK[bk].p.slice(0,cnt).forEach((p,i)=>{const good=p.c?p.c[p.a[0]]:p.a.map((x,j)=>x+(p.f[j]?p.f[j]:'')).join(' '),w=Object.keys(p.w||{})[0];if(bad.includes(i+1)&&w){put(id,nm,p.id,w.split('|').map((x,j)=>x+(p.f[j]||'')).join(' '),'틀림');if(i%2)put(id,nm,p.id,good,'맞음')}else put(id,nm,p.id,good,'맞음')});
  fill('m101','예시 하나','m2',20,[7,10,18]);fill('m101','예시 하나','m3',14,[11,12,13]);fill('m102','예시 둘','m2',12,[7,8]);fill('m102','예시 둘','m3',13,[11,13]);fill('e301','예시 셋','t1',15,[7,10]);fill('e301','예시 셋','t2',8,[5,8]);
