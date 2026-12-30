@@ -78,7 +78,7 @@ const make=()=>{if(made){$('v').innerHTML=`<h2>아이디 ${made.length}개를 �
  $('mf').onsubmit=async e=>{e.preventDefault();const L=$('nm').value.split('\n').map(x=>x.split(/[,，]/)).map(([id,name])=>({id:id.trim(),name:(name||'').trim()})).filter(x=>x.id);if(!L.length)return say('아이디를 적어 주세요.');if(L.length>60)return say('한 번에 60명까지 만들 수 있어요.');$('mb').disabled=true;const r=await call({do:'issue',grade:$('gr').value,list:L});if(!K)return;if(r.error){$('mb').disabled=false;return say(errText())}
   D.students.push(...r.made);if(r.made.length){made=r.made;draw()}else $('mb').disabled=false;if(r.bad.length)say(`쓸 수 없거나 이미 있는 아이디예요: ${r.bad.join(', ')}`)}};
 // 아이디 앞말. 뒤에 무작위 숫자를 붙인다
-const SERIES=['크리만쥬','치이카와','하치와레','우사기'];
+const SERIES=['쿠리만쥬','치이카와','하치와레','우사기'];
 // 통계
 const stat=()=>{const DAY=864e5,now=Date.now(),t0=per?new Date(new Date().setHours(0,0,0,0)).getTime()-(per-1)*DAY:0,L=D.students.filter(s=>!pick||s.id===pick),X=STATS(L,G,ACT,t0);
  $('v').innerHTML=`<h2>통계</h2><div class="pick"><select id="p1" aria-label="학생">${[['','모든 학생'],...D.students.map(s=>[s.id,nm(s)])].map(([v,t])=>`<option value="${esc(v)}" ${v===pick?'selected':''}>${esc(t)}</option>`).join('')}</select><select id="p2" aria-label="기간">${[[1,'오늘'],[7,'최근 7일'],[30,'최근 30일'],[0,'전체']].map(([v,t])=>`<option value="${v}" ${v===per?'selected':''}>${t}</option>`).join('')}</select></div>${STATHTML(X,L,nm,{all:!pick,per,G,ACT})}`;
