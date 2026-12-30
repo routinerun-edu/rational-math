@@ -50,11 +50,11 @@
           "url": "time-lab/?go=sixty"
         },
         {
-          "name": "움직여 보기: 노래를 이어 들으면 몇 시?",
+          "name": "움직이며 문제 풀기: 노래를 이어 들으면 몇 시? (13~15번과 연습)",
           "url": "time-lab/?go=songs"
         },
         {
-          "name": "움직여 보기: 낮과 밤을 더하면",
+          "name": "움직이며 문제 풀기: 낮과 밤을 더하면 (16~18번과 연습)",
           "url": "time-lab/?go=sun"
         },
         {
@@ -62,8 +62,44 @@
           "url": "time-lab/?go=borrow"
         },
         {
-          "name": "움직여 보기: 게으른 시계",
+          "name": "움직이며 문제 풀기: 게으른 시계 (22~24번과 연습)",
           "url": "time-lab/?go=slow"
+        },
+        {
+          "name": "풀이 영상: 13번",
+          "url": "time-lab/?go=video-13"
+        },
+        {
+          "name": "풀이 영상: 14번",
+          "url": "time-lab/?go=video-14"
+        },
+        {
+          "name": "풀이 영상: 15번",
+          "url": "time-lab/?go=video-15"
+        },
+        {
+          "name": "풀이 영상: 16번",
+          "url": "time-lab/?go=video-16"
+        },
+        {
+          "name": "풀이 영상: 17번",
+          "url": "time-lab/?go=video-17"
+        },
+        {
+          "name": "풀이 영상: 18번",
+          "url": "time-lab/?go=video-18"
+        },
+        {
+          "name": "풀이 영상: 22번",
+          "url": "time-lab/?go=video-22"
+        },
+        {
+          "name": "풀이 영상: 23번",
+          "url": "time-lab/?go=video-23"
+        },
+        {
+          "name": "풀이 영상: 24번",
+          "url": "time-lab/?go=video-24"
         },
         {
           "name": "풀이 쓰기: 낮과 밤의 길이 16번",
