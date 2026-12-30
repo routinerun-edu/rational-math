@@ -31,7 +31,7 @@ input[type=file]{position:absolute;opacity:0;width:1px;min-height:0;height:1px;p
 <header><div class="w"><h1>매쓰런 문제집</h1><div class="acts" id="who"></div></div></header>
 <div id="demo" hidden><div class="w">미리보기예요. 기록은 이 기기에만 남아요. 아이디 <b>m101</b>(중1), <b>e301</b>(초3). <a href="../teacher/?demo">선생님 화면 미리보기</a></div></div>
 <main class="w" id="m"></main>
-<script src="../class/config.js?v=2"></script><script src="../class/books.js?v=4"></script><script src="../class/core.js?v=3"></script><script src="../class/demo.js?v=5"></script><script src="../class/track.js?v=1"></script>
+<script src="../class/config.js?v=2"></script><script src="../class/books.js?v=4"></script><script src="../class/make.js?v=1"></script><script src="../class/core.js?v=4"></script><script src="../class/demo.js?v=6"></script><script src="../class/track.js?v=1"></script>
 <script>
 {
 let W=[],DB={},ym=today().slice(0,7),loaded=0;
@@ -67,10 +67,13 @@ const route=()=>{if(!S)return;const [b,n]=location.hash.slice(1).split('/'),B=BK
 const first=B=>(B.p.findIndex(p=>!'ab'.includes(state(tr(p,B))||'x'))+1)||1;
 addEventListener('hashchange',async()=>{const s=saveNote();route();await s});
 const home=()=>{cur=null;TR.sync();TR.flush();const L=BOOKS.filter(b=>b.grade===S.grade&&!b.day),U=[...new Set(L.map(b=>b.unit))];
- if(Date.now()-loaded>3e5){loaded=Date.now();const me=S;api({do:'mine',token:S.token}).then(r=>{if(S===me&&!r.error&&!cur){setWork(r.work);home()}}).catch(()=>{})}
+ if(Date.now()-loaded>6e4)again()
  $('m').innerHTML=plan()+(L.length?U.map(u=>`<h2>${esc(u)}</h2><p class="soft">풀고 싶은 문제집을 골라요.</p>${[...new Set(L.filter(b=>b.unit===u).map(b=>b.sub))].map((s,i)=>{const G=L.filter(b=>b.unit===u&&b.sub===s);return`<h3 class="sub">${i+1}. ${esc(s)}<span>${G.reduce((n,b)=>n+b.p.length,0)}문제 중 ${G.reduce((n,b)=>n+solved(b),0)}문제 맞힘</span></h3><div class="g">${G.map(b=>{const n=solved(b);return`<button class="bk" data-b="${b.id}"><b>${esc(b.title)}</b><span class="soft">${b.p.length}문제 중 ${n}문제 맞힘</span><span class="bar"><i style="width:${n/b.p.length*100}%"></i></span></button>`}).join('')}</div>`}).join('')}`).join(''):W.length?'':'<p>아직 이 학년의 문제집이 없어요.</p>');
  planOn();
  document.querySelectorAll('.bk').forEach(e=>e.onclick=()=>location.hash=e.dataset.b);scrollTo(0,0)};
+// 첫 화면을 보고 있을 때 선생님이 새로 낸 문제를 받아 온다. 바뀐 것이 있을 때만 다시 그린다
+const again=async()=>{if(!S||cur||!loaded)return;loaded=Date.now();const me=S,old=W.map(w=>w.k+w.d).join();let r;try{r=await api({do:'mine',token:S.token})}catch(e){return}if(S!==me||r.error||cur)return;setWork(r.work);if(W.map(w=>w.k+w.d).join()!==old)home()};
+setInterval(()=>document.hidden||again(),60000);addEventListener('visibilitychange',()=>document.hidden||Date.now()-loaded>15e3&&again());
 // 오늘의 문제와 달력
 const plan=()=>{if(!W.length)return'';const D=today(),B=dayBook(D),n=B?solved(B):0,late=[...new Set(W.filter(w=>w.d<D).map(w=>w.d))].sort().map(dayBook).filter(b=>b&&solved(b)<b.p.length),next=W.map(w=>w.d).filter(d=>d>D).sort()[0];
  return`<div class="plan"><section><div class="tdy">${B?`<p>오늘의 문제, ${mdw(D)}</p><b>${esc(B.note)}</b><p>${n===B.p.length?`${B.p.length}문제를 모두 맞혔어요. 수고했어요!`:`${B.p.length}문제 중 ${n}문제 맞힘`}</p><span class="bar"><i style="width:${n/B.p.length*100}%"></i></span><button class="btn go" data-go="${D}">${n===B.p.length?'다시 보기':n?'이어 풀기':'시작하기'}</button>`:`<p>오늘, ${mdw(D)}</p><b>오늘은 정해진 문제가 없어요</b>${next?`<p>다음 문제는 ${mdw(next)}에 열려요.</p>`:''}`}</div>

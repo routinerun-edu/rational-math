@@ -5,7 +5,9 @@ const DEMO=/[?&]demo(&|=|$)/.test(location.search);
 const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 // 문제 글: {3/4}는 분수, [2]는 거듭제곱
 const show=s=>esc(s).replace(/\{(\d+)&#47;(\d+)\}|\{(\d+)\/(\d+)\}/g,(m,a,b,c,d)=>`<span class="fr" role="img" aria-label="${b||d}분의 ${a||c}"><i>${a||c}</i><i>${b||d}</i></span>`).replace(/\[(\d)\]/g,'<sup>$1</sup>');
-const PQ={},BK={};for(const b of BOOKS){BK[b.id]=b;b.p.forEach((p,i)=>PQ[p.id]={b,p,n:i+1})}
+const BASE=[...BOOKS],PQ0={},BK={},addBook=b=>{BK[b.id]=b;b.p.forEach((p,i)=>PQ0[p.id]={b,p,n:i+1})};BOOKS.forEach(addBook);
+// 비슷한 새 문제 x(문제집 차례×1000+몇 번째)-번호 는 처음 찾을 때 그 자리에서 만든다. 선생님과 학생 화면에서 똑같이 만들어진다
+const noX=new Set,PQ=new Proxy(PQ0,{get(o,q){const m=!(q in o)&&/^x((\d+)(\d{3}))-\d+$/.exec(q);if(m&&!noX.has(m[1])){const base=BASE[m[2]-1];let v=null;try{v=base&&+m[3]&&VARIANT('x'+m[1],base,+m[3])}catch(e){}if(v){v.title+=' (비슷한 문제)';BOOKS.push(v);addBook(v)}else noX.add(m[1])}return o[q]}});
 // 답을 분수로 읽기: -3/4, −0.75, 1 1/2, 못 읽으면 null
 const read=s=>{s=String(s).trim().replace(/[−–—]/g,'-').replace(/^\+/,'').replace(/\s*\/\s*/,'/').replace(/^-\s+/,'-');let m;
  const q=(n,d)=>{if(!d)return null;const g=(a,b)=>b?g(b,a%b):a,k=g(Math.abs(n),d)||1;return n/k+(d/k>1?'/'+d/k:'')};
