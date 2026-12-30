@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8">
 <title>매쓰런 선생님</title><meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap"><link rel="stylesheet" href="../class/style.css?v=2">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"><link rel="stylesheet" href="../class/style.css?v=3">
 <style>
 nav{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}nav [aria-current=true]{background:var(--sun)}
 table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:10px 12px 10px 0;border-bottom:1px solid var(--line);vertical-align:middle}th{font-size:15px;color:var(--soft);font-weight:500}.sc{overflow-x:auto}
@@ -19,7 +19,7 @@ form.mk{display:grid;gap:16px;max-width:520px}form.mk label{display:grid;gap:5px
 .col{display:flex;align-items:flex-end;gap:2px;height:130px;border-bottom:1px solid var(--soft)}.col span{flex:1;display:flex;flex-direction:column;justify-content:flex-end;height:100%;text-align:center;font-size:13px;color:var(--soft)}.col i{display:block;background:var(--blue);border-radius:4px 4px 0 0}.col span:hover i{background:var(--ink)}
 .ax{display:flex;justify-content:space-between;font-size:14px;color:var(--soft)}
 .hb{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr) auto;gap:4px 12px;align-items:center}.hb i{display:block;height:14px;background:var(--blue);border-radius:0 4px 4px 0}
-.calbox{max-width:920px;margin-top:18px}.day{border-top:2px solid var(--ink);margin-top:28px;padding-top:16px;max-width:920px;scroll-margin-top:8px}.wk{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:4px 16px;align-items:center;border-bottom:1px solid var(--line);padding:8px 0}
+.calbox{max-width:920px;margin-top:18px}.day{border-top:2px solid var(--ink);margin-top:28px;padding-top:16px;max-width:920px;scroll-margin-top:8px}.wk .del{min-width:124px}.wk{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:4px 16px;align-items:center;border-bottom:1px solid var(--line);padding:8px 0}
 .mv{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:14px 0 0}.mv input{width:auto}.putin{background:#f3f6fb;border-radius:12px;padding:18px 20px;margin-top:22px;display:grid;gap:18px}.putin h3,.putin h4{margin:0}.putin h4{font-size:17px;margin-bottom:8px}.putin select,.putin input[type=number]{width:auto}
 .ck{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:4px 14px 4px 10px;border:2px solid var(--line);border-radius:10px;background:#fff}.ck:has(:checked){border-color:var(--ink);background:#fff0b3}.ck input{width:20px;height:20px;min-height:0;margin:0;accent-color:var(--ink)}.modes [aria-pressed=true]{background:var(--sun)}
 .ln{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center}.ln label{display:inline-flex;align-items:center;gap:8px}.ty{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:8px 28px}.ty label{display:flex;justify-content:space-between;align-items:center;gap:12px}.ty input{width:84px!important}
@@ -32,7 +32,7 @@ form.mk{display:grid;gap:16px;max-width:520px}form.mk label{display:grid;gap:5px
 <header><div class="w"><h1>매쓰런 선생님</h1><div class="acts" id="who"></div></div></header>
 <div id="demo" hidden><div class="w">미리보기예요. 예시 학생과 예시 기록이고, 이 기기에만 남아요. 비밀번호 <b>demo1234</b>. <a href="../book/?demo">학생 화면 미리보기</a></div></div>
 <main class="w" id="m"></main><div id="toast" role="status" hidden></div>
-<script src="../class/config.js?v=2"></script><script src="../class/books.js?v=4"></script><script src="../class/make.js?v=1"></script><script src="../class/core.js?v=4"></script><script src="../class/demo.js?v=6"></script><script src="../class/stats.js?v=4"></script>
+<script src="../class/config.js?v=2"></script><script src="../class/books.js?v=4"></script><script src="../class/make.js?v=1"></script><script src="../class/core.js?v=5"></script><script src="../class/demo.js?v=6"></script><script src="../class/stats.js?v=4"></script>
 <script>
 {
 let ACT=[],per=7,pick='';
@@ -82,17 +82,21 @@ const detail=async()=>{const {b,p,n}=PQ[qid],t=(G[sid]||{})[qid]||[],me=qid,who=
  if(d.ink.length){const y=Math.max(300,...d.ink.map(s=>Math.max(...s.filter((_,i)=>i%2))))+40;$('cv').style.aspectRatio=`1000/${y}`;drawInk($('cv'),d.ink)}};
 // ── 달력: 학생마다 언제 무엇을 내주었는지 보고, 빼거나 옮긴다
 const actives=()=>D.students.filter(s=>s.on),stu=id=>D.students.find(s=>s.id===id)||{id,name:'',grade:''};
-const replan=async(keys,d,msg)=>{const r=await call({do:'replan',keys,d});if(!K)return;if(r.error){draw();return say(errText())}W=readWork(r.work);draw();say(msg,1)};
+const replan=async(keys,d,msg)=>{const r=await call({do:'replan',keys,d});if(!K)return;if(r.error){draw();return say(errText())}const y=scrollY;W=readWork(r.work);draw();say(msg,1);scrollTo(0,y)};
+// 내준 문제 한 줄. 지우기는 한 번 더 물어본다. 달력에서만 지우고 학생이 푼 답은 그대로 둔다
+const rowOf=(w,day)=>`<div class="wk"><span><b>${esc(nm(stu(w.id)))}</b><br>${day?mdw(w.d)+', ':''}${esc(w.t)}</span><span>${doneOf(w,G[w.id]||{})} / ${w.q.length}</span><span class="acts"><button class="btn" data-r="${esc(w.k)}">결과</button><button class="btn del" data-x="${esc(w.k)}" aria-label="${esc(nm(stu(w.id)))} ${esc(w.t)} 지우기">지우기</button></span></div>`;
+const sure=(b,f)=>{let t;const old=b.textContent;b.style.minWidth=b.offsetWidth+'px';b.onclick=()=>{if(!t){b.textContent='정말 지우기';t=setTimeout(()=>{t=0;b.textContent=old},5000);return}clearTimeout(t);b.disabled=true;b.textContent='지우는 중';f()}};
+const delOn=()=>document.querySelectorAll('[data-x]').forEach(b=>sure(b,()=>replan([b.dataset.x],'','문제를 지웠어요. 학생이 이미 푼 기록은 남아 있어요.')));
 const monthOf=(L,on,past)=>month(ym,d=>{const X=L.filter(w=>w.d===d),x={on:on(d),off:past&&d<today()};if(!X.length)return x;const N=X.reduce((n,w)=>n+w.q.length,0),n=X.reduce((n,w)=>n+doneOf(w,G[w.id]||{}),0),ids=[...new Set(X.map(w=>w.id))],fin=ids.filter(i=>X.filter(w=>w.id===i).every(w=>doneOf(w,G[i]||{})===w.q.length)).length,c=d>today()?'later':n===N?'full':n?'some':'has';
- return ids.length<2?{...x,c,l:`${N}문제 중 ${n}문제 맞힘`,h:`<span>${n}/${N}</span><span class="wide">${esc(X.map(w=>w.t).join(', '))}</span>`}:{...x,c,l:`학생 ${ids.length}명 중 ${fin}명 다 풂`,h:`<span>${ids.length}명</span><span class="wide">${fin}명 다 풂</span>`}});
+ return ids.length<2?{...x,c,l:`${N}문제 중 ${n}문제 맞힘`,h:`${cnt(n,N)}<span class="wide">${esc(brief(X.map(w=>w.t).join(', ')))}</span>`}:{...x,c,l:`학생 ${ids.length}명 중 ${fin}명 다 풂`,h:`<span class="num">${ids.length}명</span><span class="wide">${fin}명 다 풂</span>`}});
 const cal=()=>{if(cw&&!D.students.some(s=>s.id===cw))cw='';
  $('v').innerHTML=`<h2>문제 달력</h2><p class="soft">날짜를 누르면 그날 내준 문제가 아래에 나와요.</p><div class="pick"><select id="cw" aria-label="학생">${[['','모든 학생'],...D.students.map(s=>[s.id,nm(s)])].map(([v,t])=>`<option value="${esc(v)}" ${v===cw?'selected':''}>${esc(t)}</option>`).join('')}</select></div><div class="calbox">${monthOf(W.filter(w=>!cw||w.id===cw),d=>d===sel)}<p class="key"><span>파랑: 다 풂</span><span>노랑: 푸는 중</span><span>점선: 아직 안 온 날</span></p></div><section class="day" id="dy"></section>`;
  $('cw').onchange=()=>{cw=$('cw').value;draw()};moves(()=>draw());
  document.querySelectorAll('[data-d8]').forEach(b=>b.onclick=()=>{sel=b.dataset.d8;document.querySelectorAll('[data-d8]').forEach(x=>x===b?x.setAttribute('aria-current','true'):x.removeAttribute('aria-current'));say('');dayBox();$('dy').scrollIntoView({block:'nearest',behavior:'smooth'})});dayBox()};
 const moves=f=>document.querySelectorAll('[data-mv]').forEach(b=>b.onclick=()=>{ym=mvMonth(ym,+b.dataset.mv);f()});
 const dayBox=()=>{const L=W.filter(w=>w.d===sel&&(!cw||w.id===cw));
- $('dy').innerHTML=`<h2>${mdw(sel)}${sel===today()?', 오늘':''}</h2>${L.length?L.map(w=>`<div class="wk"><span><b>${esc(nm(stu(w.id)))}</b><br>${esc(w.t)}</span><span>${doneOf(w,G[w.id]||{})} / ${w.q.length}</span><span class="acts"><button class="btn" data-r="${esc(w.k)}">결과</button><button class="btn" data-x="${esc(w.k)}" aria-label="${esc(nm(stu(w.id)))} ${esc(w.t)} 빼기">빼기</button></span></div>`).join('')+`<div class="mv"><label for="md">이날 문제 모두</label><input type="date" id="md" value="${plus(sel,1)}"><button class="btn" id="mb8">이 날짜로 옮기기</button></div>`:'<p class="soft">내준 문제가 없어요.</p>'}${sel>=today()?'<p style="margin-top:20px"><button class="btn go" id="ad">이 날짜에 문제 넣기</button></p>':''}`;
- document.querySelectorAll('[data-x]').forEach(b=>b.onclick=()=>{b.disabled=true;replan([b.dataset.x],'','달력에서 뺐어요. 푼 기록은 그대로 있어요.')});resultOn();
+ $('dy').innerHTML=`<h2>${mdw(sel)}${sel===today()?', 오늘':''}</h2>${L.length?L.map(w=>rowOf(w)).join('')+`<div class="mv"><label for="md">이날 문제 모두</label><input type="date" id="md" value="${plus(sel,1)}"><button class="btn" id="mb8">이 날짜로 옮기기</button><button class="btn del" id="da" style="margin-left:auto">이날 문제 모두 지우기</button></div>`:'<p class="soft">내준 문제가 없어요.</p>'}${sel>=today()?'<p style="margin-top:20px"><button class="btn go" id="ad">이 날짜에 문제 넣기</button></p>':''}`;
+ delOn();if($('da'))sure($('da'),()=>replan(L.map(w=>w.k),'',`${mdw(sel)} 문제를 모두 지웠어요. 학생이 이미 푼 기록은 남아 있어요.`));resultOn();
  if($('ad'))$('ad').onclick=()=>{P=fresh8();if(cw)P.who.add(cw);P.days.add(sel);goto('put')};
  if($('mb8'))$('mb8').onclick=()=>{const d=$('md').value;if(!isDay(d))return say('옮길 날짜를 골라 주세요.');$('mb8').disabled=true;replan(L.map(w=>w.k),d,`${mdw(d)}로 옮겼어요.`)}};
 const goto=v=>{view=v;sid=qid=null;made=null;draw();scrollTo(0,0)};
@@ -133,17 +137,19 @@ const put=()=>{P??=fresh8();const A=actives();for(const i of P.who)if(!A.some(s=
  const S=A.filter(s=>P.who.has(s.id)),gr=new Set((S.length?S:A).map(s=>s.grade)),mid=gr.has('중1'),bt=(k,t)=>`<button class="btn ty8" data-k="${k}" aria-pressed="${P.types.has(k)}">${esc(t||kindName(k))}</button>`,
   grp=[['틀린 문제로',['sim','again'].map(k=>bt(k))],...(mid?[['덧셈과 뺄셈, 혼합 계산',[10,12,11,0,1,2,3,4,5,6,7,8,9].map(k=>bt('k'+k)).concat(bt('D'))]]:[]),...[...gr].flatMap(g=>[...new Set(BASE.filter(b=>b.grade===g&&!b.day&&!/^m[2-5]$/.test(b.id)).map(b=>b.sub))].map(s=>[`${g} ${s}${s==='곱셈과 나눗셈'?' (배운 뒤에 골라요)':''}`,BASE.filter(b=>b.grade===g&&!b.day&&b.sub===s&&!/^m[2-5]$/.test(b.id)).map(b=>bt('b'+b.id))]))];
  const {items,ds,none}=plan8(),tot=items.reduce((n,x)=>n+x.L.length,0),why=!P.who.size?'1번에서 학생을 골라 주세요.':!P.days.size?'2번에서 날짜를 눌러 주세요.':!P.types.size?'3번에서 유형을 골라 주세요.':!items.length?(none.length?'틀린 문제가 아직 없어요. 다른 유형을 골라 주세요.':'10일치를 이미 다 내주었어요. 다른 유형을 골라 주세요.'):'';
+ const had=W.filter(w=>P.who.has(w.id)&&P.days.has(w.d)).sort((a,b)=>a.d<b.d?-1:1);
  const f=document.activeElement?.dataset?.f,ww=scrollY;
  $('v').innerHTML=`<h2>문제 넣기</h2><p class="soft">위에서부터 차례로 눌러요. 고른 것은 노란색이 돼요.</p>
  <section class="st8"><h3><i>1</i>어느 학생에게</h3><div class="acts">${A.map(s=>`<button class="btn ty8" data-w="${esc(s.id)}" data-f="w${esc(s.id)}" aria-pressed="${P.who.has(s.id)}">${esc(nm(s))}<span class="soft">&nbsp;${esc(s.grade)}</span></button>`).join('')}</div></section>
- <section class="st8"><h3><i>2</i>언제 풀까요</h3><p class="soft">${S.length?`${esc(S.map(nm).join(', '))}의 달력이에요. `:''}날짜를 여러 개 눌러도 돼요.</p><div class="acts" style="margin-bottom:12px"><button class="btn" data-q8="5">오늘부터 5일</button><button class="btn" data-q8="10">오늘부터 10일</button><button class="btn" data-q8="w">고른 날에서 주말 빼기</button><button class="btn" data-q8="0">날짜 지우기</button></div><div class="calbox pk">${monthOf(W.filter(w=>P.who.has(w.id)),d=>P.days.has(d),1)}</div></section>
+ <section class="st8"><h3><i>2</i>언제 풀까요</h3><p class="soft">${S.length?`${esc(S.map(nm).join(', '))}의 달력이에요. `:''}날짜를 여러 개 눌러도 돼요.</p><div class="acts" style="margin-bottom:12px"><button class="btn" data-q8="5">오늘부터 5일</button><button class="btn" data-q8="10">오늘부터 10일</button><button class="btn" data-q8="w">고른 날에서 주말 빼기</button><button class="btn" data-q8="0">날짜 지우기</button></div><div class="calbox pk">${monthOf(W.filter(w=>P.who.has(w.id)),d=>P.days.has(d),1)}</div><p class="soft">고른 날에 이미 내준 문제는 맨 아래에 나오고, 거기서 지울 수 있어요.</p></section>
  <section class="st8"><h3><i>3</i>어떤 유형을</h3><p class="soft">여러 개를 고르면 문제 수를 고르게 나눠요.${P.sim?' 결과에서 고른 틀린 문제를 바탕으로 만들어요.':''}</p>${grp.map(([t,b])=>`<h4>${esc(t)}</h4><div class="acts">${b.join('')}</div>`).join('')}</section>
  <section class="st8"><h3><i>4</i>하루에 몇 문제</h3><div class="acts">${[10,20,30,40,50].map(n=>`<button class="btn ty8" data-n="${n}" data-f="n${n}" aria-pressed="${P.n===n}">${n}문제</button>`).join('')}<label class="ln">직접 쓰기 <input type="number" id="nn" data-f="nn" min="1" max="100" value="${P.n}" style="width:90px"></label></div></section>
- <section class="st8 fin"><p role="status"><b>${why||`${esc(S.map(nm).join(', '))}, ${span(ds)}, ${each(items)}${S.length>1||ds.length>1?` (모두 ${tot}문제)`:''}`}</b>${!why&&none.length?`<br>${esc(none.join(', '))} 학생은 틀린 문제가 아직 없어서 빠져요.`:''}</p>${why?'':`<details><summary>문제 미리 보기</summary><ol>${items[0].L.map(q=>`<li>${show(PQ[q].p.q)}</li>`).join('')}</ol></details>`}<button class="btn go big" id="go8" ${why?'disabled':''}>학생에게 보내기</button></section>`;
+ <section class="st8 fin"><p role="status"><b>${why||`${esc(S.map(nm).join(', '))}, ${span(ds)}, ${each(items)}${S.length>1||ds.length>1?` (모두 ${tot}문제)`:''}`}</b>${!why&&none.length?`<br>${esc(none.join(', '))} 학생은 틀린 문제가 아직 없어서 빠져요.`:''}</p>${why?'':`<details><summary>문제 미리 보기</summary><ol>${items[0].L.map(q=>`<li>${show(PQ[q].p.q)}</li>`).join('')}</ol></details>`}<button class="btn go big" id="go8" ${why?'disabled':''}>학생에게 보내기</button></section>${had.length?`<section class="st8"><h4>고른 날에 이미 내준 문제</h4><div style="max-width:920px">${had.map(w=>rowOf(w,1)).join('')}</div></section>`:''}`;
  scrollTo(0,ww);if(f)document.querySelector(`[data-f="${CSS.escape(f)}"]`)?.focus({preventScroll:true});
  const tg=(set,v)=>set.has(v)?set.delete(v):set.add(v),on=(a,h)=>document.querySelectorAll(`#v [data-${a}]`).forEach(b=>b.onclick=()=>{h(b.dataset[a]);say('');put()});
  on('w',v=>tg(P.who,v));on('d8',v=>tg(P.days,v));on('k',v=>tg(P.types,v));on('n',v=>P.n=+v);on('mv',v=>ym=mvMonth(ym,+v));
  on('q8',v=>{if(v==='0')P.days.clear();else if(v==='w')P.days=new Set([...P.days].filter(d=>dt(d).getDay()%6));else{P.days=new Set(Array.from({length:+v},(_,i)=>plus(today(),i)));ym=today().slice(0,7)}});
+ delOn();resultOn();
  $('nn').onchange=()=>{P.n=Math.min(100,Math.max(1,Math.floor(+$('nn').value)||1));put()};
  $('go8').onclick=async()=>{$('go8').disabled=true;$('go8').textContent='보내고 있어요';const r=await call({do:'assign',items:items.map(({id,d,t,q})=>({id,d,t,q}))});if(!K)return;if(r.error){put();return say(errText())}W=readWork(r.work);P.done=items;draw();scrollTo(0,0)}};
 const sent8=()=>{const L=P.done,ids=[...new Set(L.map(x=>x.id))];

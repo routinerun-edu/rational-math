@@ -46,4 +46,6 @@ const doneOf=(w,g)=>w.q.filter(q=>'ab'.includes(state(since(g[q],w.at))||'x')).l
 // 한 달 그림. 줄 수를 늘 여섯으로 두어 단추 자리가 바뀌지 않는다. cell(날짜)는 {c,h,off,l}
 const month=(ym,cell)=>{const [y,m]=ym.split('-').map(Number),s=ymd(new Date(y,m-1,1-new Date(y,m-1,1).getDay())),T=today();
  return`<div class="calh"><button class="btn" data-mv="-1" aria-label="지난달">◀</button><b>${y}년 ${m}월</b><button class="btn" data-mv="1" aria-label="다음 달">▶</button><button class="btn" data-mv="0">이번 달</button></div><div class="cal">${[...WD].map(w=>`<span class="wd">${w}</span>`).join('')}${Array.from({length:42},(_,i)=>{const d=plus(s,i),x=cell(d)||{};return`<button class="${x.c||''}${d.slice(0,7)===ym?'':' o'}${d===T?' t':''}" data-d8="${d}"${x.off?' disabled':''} aria-label="${mdw(d)}${d===T?' 오늘':''} ${x.l||'문제 없음'}"${x.on?' aria-current="true"':''}><b>${d.slice(8)==='01'?`${+d.slice(5,7)}/1`:+d.slice(8)}</b>${x.h||''}</button>`}).join('')}</div>`};
+// 달력 칸에 쓰는 짧은 제목과 문제 수
+const brief=t=>t.replace(/의 혼합 계산/g,' 혼합').replace(/의 덧셈과 뺄셈/g,' 덧뺄셈').replace(/유리수의 덧셈/g,'유리수 덧셈').replace(/^\d+일차 /,'').replace(/ \(.*\)$/,''),cnt=(n,N)=>`<span class="num">${n&&n<N?`${n}/${N}`:`${N}<span class="u">문제</span>`}</span>`;
 const mvMonth=(ym,n)=>{if(!n)return today().slice(0,7);const [y,m]=ym.split('-').map(Number);return ymd(new Date(y,m-1+n,1)).slice(0,7)};

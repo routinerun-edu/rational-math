@@ -10,7 +10,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <title>매쓰런 문제집</title><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="선생님께 받은 아이디로 들어와 문제를 풀어요. 틀리면 어디서 틀렸는지 바로 알려 줘요.">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap"><link rel="stylesheet" href="../class/style.css?v=2">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"><link rel="stylesheet" href="../class/style.css?v=3">
 <style>
 .g{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:16px}
 .bk{display:grid;gap:8px;text-align:left;border:2px solid var(--ink);border-radius:14px;background:#fff;padding:16px 18px}.bk:hover{background:#fff6cf}.bk b{font-size:20px;line-height:1.35}
@@ -31,7 +31,7 @@ input[type=file]{position:absolute;opacity:0;width:1px;min-height:0;height:1px;p
 <header><div class="w"><h1>매쓰런 문제집</h1><div class="acts" id="who"></div></div></header>
 <div id="demo" hidden><div class="w">미리보기예요. 기록은 이 기기에만 남아요. 아이디 <b>m101</b>(중1), <b>e301</b>(초3). <a href="../teacher/?demo">선생님 화면 미리보기</a></div></div>
 <main class="w" id="m"></main>
-<script src="../class/config.js?v=2"></script><script src="../class/books.js?v=4"></script><script src="../class/make.js?v=1"></script><script src="../class/core.js?v=4"></script><script src="../class/demo.js?v=6"></script><script src="../class/track.js?v=1"></script>
+<script src="../class/config.js?v=2"></script><script src="../class/books.js?v=4"></script><script src="../class/make.js?v=1"></script><script src="../class/core.js?v=5"></script><script src="../class/demo.js?v=6"></script><script src="../class/track.js?v=1"></script>
 <script>
 {
 let W=[],DB={},ym=today().slice(0,7),loaded=0;
@@ -79,7 +79,7 @@ const plan=()=>{if(!W.length)return'';const D=today(),B=dayBook(D),n=B?solved(B)
  return`<div class="plan"><section><div class="tdy">${B?`<p>오늘의 문제, ${mdw(D)}</p><b>${esc(B.note)}</b><p>${n===B.p.length?`${B.p.length}문제를 모두 맞혔어요. 수고했어요!`:`${B.p.length}문제 중 ${n}문제 맞힘`}</p><span class="bar"><i style="width:${n/B.p.length*100}%"></i></span><button class="btn go" data-go="${D}">${n===B.p.length?'다시 보기':n?'이어 풀기':'시작하기'}</button>`:`<p>오늘, ${mdw(D)}</p><b>오늘은 정해진 문제가 없어요</b>${next?`<p>다음 문제는 ${mdw(next)}에 열려요.</p>`:''}`}</div>
  ${late.length?`<h3>덜 푼 날</h3><div class="acts">${late.slice(0,6).map(b=>`<button class="btn" data-go="${b.id}">${mdw(b.id)} ${b.p.length-solved(b)}문제 남음</button>`).join('')}</div>`:''}</section><section id="mon" aria-label="문제 달력"></section></div>`};
 const planOn=()=>{document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>location.hash=b.dataset.go);if(!$('mon'))return;const D=today();
- $('mon').innerHTML=month(ym,d=>{const B=dayBook(d);if(!B)return{off:1};const n=solved(B),N=B.p.length,s=d>D?'later':n===N?'full':n?'some':'has';return{c:s,off:d>D,l:`${N}문제 중 ${n}문제 맞힘`,h:`<span>${d>D?`${N}<span class="wide">문제</span>`:`${n}/${N}`}</span><span class="wide">${d>D?'':n===N?'다 풀었어요':''}</span>`}})+`<p class="key"><span>파랑: 다 풂</span><span>노랑: 푸는 중</span><span>점선: 그날 열려요</span></p>`;
+ $('mon').innerHTML=month(ym,d=>{const B=dayBook(d);if(!B)return{off:1};const n=solved(B),N=B.p.length,s=d>D?'later':n===N?'full':n?'some':'has';return{c:s,off:d>D,l:`${N}문제 중 ${n}문제 맞힘`,h:`${cnt(d>D?0:n,N)}<span class="wide">${d>D?'':n===N?'다 풀었어요':n?'푸는 중':''}</span>`}})+`<p class="key"><span>파랑: 다 풂</span><span>노랑: 푸는 중</span><span>점선: 그날 열려요</span></p>`;
  $('mon').querySelectorAll('[data-mv]').forEach(b=>b.onclick=()=>{ym=mvMonth(ym,+b.dataset.mv);planOn()});$('mon').querySelectorAll('[data-d8]').forEach(b=>b.onclick=()=>location.hash=b.dataset.d8)};
 const strip=()=>{$('nums').innerHTML=cur.B.p.map((p,i)=>{const s=state(tr(p));return`<button class="${s}" data-n="${i+1}" aria-label="${i+1}번 ${WORD[s]}" aria-current="${i+1===cur.n}">${i+1}<small>${MARK[s]}</small></button>`}).join('');$('nums').querySelectorAll('button').forEach(b=>b.onclick=()=>go(+b.dataset.n));const c=$('nums').children[cur.n-1];if(c)$('nums').scrollLeft=c.offsetLeft-$('nums').offsetLeft-$('nums').clientWidth/2+23};
 const go=n=>{location.hash=`${cur.B.id}/${n}`};
