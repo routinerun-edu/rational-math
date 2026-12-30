@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<title>매쓰런 선생님</title><meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap"><link rel="stylesheet" href="../class/style.css?v=1">
+<style>
+nav{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}nav [aria-current=true]{background:var(--sun)}
+table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:10px 12px 10px 0;border-bottom:1px solid var(--line);vertical-align:middle}th{font-size:15px;color:var(--soft);font-weight:500}.sc{overflow-x:auto}
+td .lk{border:0;background:none;padding:8px 0;font-weight:700;font-size:19px;text-decoration:underline;text-underline-offset:4px;text-align:left}
+.bx{border-top:2px solid var(--ink);padding-top:14px;margin-top:26px}.bx h3{margin:0 0 8px}.bx .bar{max-width:320px;margin:2px 0 12px}
+#d{scroll-margin-top:12px}.det{background:#f3f6fb;border-radius:12px;padding:16px 18px;margin-top:14px}.det .q{font-size:20px;font-weight:500}.det canvas{height:auto;aspect-ratio:1000/620;max-width:640px}.det img{max-width:100%;border-radius:10px;margin-top:10px}.det ol{margin:4px 0 12px;padding-left:1.5em}
+.nt::after{content:"";display:block;width:8px;height:8px;border-radius:50%;background:var(--ink);margin:-2px auto 0}
+form.mk{display:grid;gap:16px;max-width:520px}form.mk label{display:grid;gap:5px;font-weight:700}form small{font-weight:400;color:var(--soft)}
+.off{opacity:.55}
+@media(max-width:620px){.hd{display:none}}
+@media print{header,nav,#demo,.noprint{display:none!important}}
+</style></head><body>
+<header><div class="w"><h1>매쓰런 선생님</h1><div class="acts" id="who"></div></div></header>
+<div id="demo" hidden><div class="w">미리보기예요. 예시 학생과 예시 기록이고, 이 기기에만 남아요. 비밀번호 <b>demo1234</b>. <a href="../book/?demo">학생 화면 미리보기</a></div></div>
+<main class="w" id="m"></main>
+<script src="../class/config.js"></script><script src="../class/books.js?v=1"></script><script src="../class/core.js?v=1"></script><script src="../class/demo.js?v=1"></script>
+<script>
+{
+let K=jget(PRE+'t'),D=null,G={},N=new Set,view='list',sid=null,qid=null,made=null,ask='';
+const BOOKURL=new URL('../book/'+(DEMO?'?demo':''),location.href).href;
+$('demo').hidden=!DEMO;
+const GR=[...new Set(BOOKS.map(b=>b.grade))];
+const out=msg=>{K=null;jset(PRE+'t',null);D=null;login(msg)};
+const login=msg=>{$('who').innerHTML='';if(!DEMO&&!API){$('m').innerHTML='<h2>구글 시트를 연결하면 열려요</h2><p>앱스크립트 주소가 아직 연결되지 않았어요.</p><p><a class="btn" href="?demo">예시로 미리보기</a></p>';return}
+ $('m').innerHTML=`<form class="login" id="lf"><h2>선생님 비밀번호</h2><label for="pw">비밀번호<input id="pw" type="password" autocomplete="current-password" required></label><button class="btn go" id="lb">들어가기</button><p class="err" id="le" role="alert">${esc(msg||'')}</p></form>`;
+ $('lf').onsubmit=async e=>{e.preventDefault();$('lb').disabled=true;$('le').textContent='';const r=await call({do:'teacher',pw:$('pw').value},1);if(r.error){$('lb').disabled=false;$('le').textContent=errText(r.error);return}K=r.token;jset(PRE+'t',K);load()}};
+const call=async(q,raw)=>{let r;try{r=await api({...q,token:K})}catch(e){r={error:'net'}}if(r.error==='auth'&&!raw)out(ERR.auth);return r};
+const load=async()=>{$('who').innerHTML='<button class="btn" id="rf">새로고침</button><button class="btn" id="bye">나가기</button>';$('rf').onclick=load;$('bye').onclick=()=>out();
+ if(!D)$('m').innerHTML='<p>학생 기록을 불러오고 있어요.</p>';$('rf').disabled=true;const r=await call({do:'all'});if(!K)return;$('rf').disabled=false;
+ if(r.error){if(!D)$('m').innerHTML=`<p class="err">${errText()}</p>`;else say(errText());return}
+ D=r;G=group(r.log);N=new Set(r.notes.map(n=>n.join('|')));if(sid&&!D.students.some(s=>s.id===sid))sid=null;draw()};
+const say=t=>{const e=$('say');if(e)e.textContent=t};
+const sum=s=>{const g=G[s.id]||{},v=Object.values(g),st=v.map(state),bk=BOOKS.filter(b=>b.grade===s.grade);return{n:st.length,a:st.filter(x=>x==='a').length,x:st.filter(x=>x==='x').length,all:bk.reduce((n,b)=>n+b.p.length,0),last:Math.max(0,...v.flat().map(t=>t.at))}};
+const day=t=>t?new Date(t).toLocaleString('ko-KR',{month:'long',day:'numeric',hour:'numeric',minute:'2-digit'}):'아직 없음';
+const draw=()=>{$('m').innerHTML=`<nav aria-label="메뉴">${[['list','학생'],['miss','많이 틀린 문제'],['make','아이디 만들기']].map(([k,t])=>`<button class="btn" data-v="${k}" aria-current="${view===k}">${t}</button>`).join('')}</nav><p class="err" id="say" role="status"></p><div id="v"></div>`;
+ document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{view=b.dataset.v;sid=qid=null;made=null;draw()});({list:sid?one:list,miss,make})[view]()};
+const list=()=>{$('v').innerHTML=D.students.length?`<div class="sc"><table><thead><tr><th>이름</th><th>푼 문제</th><th>한 번에 맞음</th><th>아직 틀림</th><th class="hd">마지막으로 푼 때</th></tr></thead><tbody>${D.students.map(s=>{const u=sum(s);return`<tr class="${s.on?'':'off'}"><td><button class="lk" data-s="${esc(s.id)}">${esc(s.name)}</button><br><span class="soft">${esc(s.grade)}, ${esc(s.id)}${s.on?'':', 중지됨'}</span></td><td>${u.n} / ${u.all}</td><td>${u.n?Math.round(u.a/u.n*100)+'%':'-'}</td><td>${u.x||'-'}</td><td class="hd">${day(u.last)}</td></tr>`}).join('')}</tbody></table></div>`:'<h2>아직 학생이 없어요</h2><p>아이디를 만들어 학생에게 나눠 주세요.</p><button class="btn go" id="mk">아이디 만들기</button>';
+ if($('mk'))$('mk').onclick=()=>{view='make';draw()};document.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{sid=b.dataset.s;qid=null;ask='';draw();scrollTo(0,0)})};
+const card=s=>`매쓰런 문제집\n${s.name}\n주소: ${BOOKURL}\n아이디: ${s.id}\n비밀번호: ${s.pw}`;
+const copy=async t=>{try{await navigator.clipboard.writeText(t);say('복사했어요. 카카오톡에 붙여 넣으면 돼요.')}catch(e){say('복사가 막혀 있어요. 글자를 직접 골라 복사해 주세요.')}};
+const one=()=>{const s=D.students.find(x=>x.id===sid),g=G[sid]||{},u=sum(s);
+ $('v').innerHTML=`<p><button class="btn" id="bk">학생 목록</button></p><h2>${esc(s.name)}</h2><p class="soft">${esc(s.grade)}, 아이디 ${esc(s.id)}, 비밀번호 ${esc(s.pw)}${s.on?'':', 지금은 중지됨'}</p>
+ <div class="acts"><button class="btn" id="cp">아이디 안내 복사</button><button class="btn" id="np">비밀번호 새로 만들기</button><button class="btn" id="of">${s.on?'사용 중지':'다시 사용'}</button><button class="btn del" id="de">${ask==='de'?'정말 지우기':'학생 지우기'}</button></div>${ask==='de'?'<p class="err" style="margin-top:8px">아이디와 푼 기록이 모두 사라지고 되돌릴 수 없어요.</p>':''}
+ <p style="margin-top:20px">${u.n}문제를 풀었고 ${u.a}문제를 한 번에 맞혔어요. 번호를 누르면 쓴 답과 풀이가 보여요.</p>${KEYS}<p class="key">점이 있는 번호는 풀이 공책을 남긴 문제예요.</p>
+ ${BOOKS.filter(b=>b.grade===s.grade||b.p.some(p=>g[p.id])).map(b=>{const n=b.p.filter(p=>g[p.id]).length;return`<section class="bx"><h3>${esc(b.title)} <span class="soft">${n} / ${b.p.length}</span></h3><div class="nums">${b.p.map((p,i)=>{const t=state(g[p.id]),h=N.has(sid+'|'+p.id);return`<button class="${t}${h?' nt':''}" data-q="${p.id}" aria-label="${i+1}번 ${WORD[t]}${h?', 풀이 있음':''}" aria-current="${qid===p.id}">${i+1}<small>${MARK[t]}</small></button>`}).join('')}</div><div data-d="${b.id}"></div></section>`}).join('')}`;
+ $('bk').onclick=()=>{sid=null;draw()};$('cp').onclick=()=>copy(card(s));
+ const ch=async(w,f)=>{const r=await call({do:'change',id:sid,what:w});if(!K)return;if(r.error)return say(errText());f(r);draw()};
+ $('np').onclick=e=>{e.target.disabled=true;ch('pw',r=>{s.pw=r.pw})};$('of').onclick=e=>{e.target.disabled=true;ch(s.on?'off':'on',()=>{s.on=!s.on})};
+ $('de').onclick=e=>{if(ask!=='de'){ask='de';return draw()}e.target.disabled=true;ch('delete',()=>{D.students=D.students.filter(x=>x!==s);delete G[sid];sid=null;ask=''})};
+ document.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>{qid=b.dataset.q;document.querySelectorAll('[data-q]').forEach(x=>x.setAttribute('aria-current',x===b));detail()});if(qid)detail()};
+const detail=async()=>{const {b,p,n}=PQ[qid],t=(G[sid]||{})[qid]||[],me=qid,who=sid;document.querySelectorAll('[data-d]').forEach(e=>e.innerHTML='');const e=document.querySelector(`[data-d="${b.id}"]`);
+ e.innerHTML=`<div class="det"><p class="q">${n}번. ${show(p.q)}</p><p>정답 <b>${show(ansText(p))}</b></p>${t.length?`<b>학생이 쓴 답</b><ol>${t.map(x=>`<li>${x.r==='풀이 봄'?'풀이를 봤어요':`${show(x.v)} <b>${esc(x.r)}</b>`} <span class="soft">${day(x.at)}</span></li>`).join('')}</ol>`:'<p>아직 풀지 않았어요.</p>'}<div id="nt"></div></div>`;
+ if(!N.has(sid+'|'+qid)){$('nt').innerHTML='<p class="soft">풀이 공책은 비어 있어요.</p>';return}
+ $('nt').innerHTML='<p class="soft">풀이를 불러오고 있어요.</p>';const r=await call({do:'readnote',id:sid,q:qid});if(qid!==me||sid!==who||!$('nt'))return;if(r.error){$('nt').innerHTML='<p class="err">풀이를 불러오지 못했어요. 번호를 다시 눌러 주세요.</p>';return}
+ const d=noteData(r.data);$('nt').innerHTML=`<b>풀이 공책</b>${r.text?`<p style="white-space:pre-wrap">${esc(r.text)}</p>`:''}${d.ink.length?'<canvas id="cv" role="img" aria-label="학생이 손으로 쓴 풀이"></canvas>':''}${d.photo?`<img alt="학생이 올린 공책 사진" src="${d.photo}">`:''}`;
+ if(d.ink.length){const y=Math.max(300,...d.ink.map(s=>Math.max(...s.filter((_,i)=>i%2))))+40;$('cv').style.aspectRatio=`1000/${y}`;drawInk($('cv'),d.ink)}};
+const miss=()=>{const M={};for(const s of D.students)for(const [q,t] of Object.entries(G[s.id]||{})){const m=M[q]??={n:0,x:0,w:{},who:[]};m.n++;if(state(t)!=='a'){m.x++;m.who.push(s.name);const v=t.find(x=>x.r==='틀림')?.v;if(v)m.w[v]=(m.w[v]||0)+1}}
+ const L=Object.entries(M).filter(([,m])=>m.x).sort((a,b)=>b[1].x-a[1].x||b[1].x/b[1].n-a[1].x/a[1].n).slice(0,30);
+ $('v').innerHTML=L.length?`<h2>많이 틀린 문제</h2><p class="soft">처음에 틀린 학생이 많은 차례예요.</p>${L.map(([q,m])=>{const {b,p,n}=PQ[q],w=Object.entries(m.w).sort((a,b)=>b[1]-a[1])[0];return`<div class="det"><p class="soft">${esc(b.title)} ${n}번, 푼 학생 ${m.n}명 중 <b style="color:var(--red)">${m.x}명 틀림</b></p><p class="q">${show(p.q)}</p><p>정답 <b>${show(ansText(p))}</b>${w?`, 처음 쓴 틀린 답 ${show(w[0])}`:''}</p><p class="soft" style="margin:0">${m.who.map(esc).join(', ')}</p></div>`}).join('')}`:'<h2>아직 틀린 문제가 없어요</h2>'};
+const make=()=>{if(made){$('v').innerHTML=`<h2>아이디 ${made.length}개를 만들었어요</h2><p>학생 화면 주소: ${esc(BOOKURL)}</p><div class="sc"><table><thead><tr><th>이름</th><th>아이디</th><th>비밀번호</th></tr></thead><tbody>${made.map(s=>`<tr><td>${esc(s.name)}</td><td><b>${esc(s.id)}</b></td><td><b>${esc(s.pw)}</b></td></tr>`).join('')}</tbody></table></div><div class="acts noprint" style="margin-top:16px"><button class="btn go" id="ca">모두 복사</button><button class="btn" id="pr">인쇄</button><button class="btn" id="mo">더 만들기</button></div>`;
+  $('ca').onclick=()=>copy(made.map(card).join('\n\n'));$('pr').onclick=()=>print();$('mo').onclick=()=>{made=null;draw()};return}
+ $('v').innerHTML=`<form class="mk" id="mf"><h2>학생 아이디 만들기</h2><label for="gr">학년<select id="gr">${GR.map(g=>`<option>${g}</option>`).join('')}</select><small>고른 학년의 문제집이 학생에게 보여요.</small></label><label for="nm">학생 이름<textarea id="nm" rows="6" required placeholder="한 줄에 한 명씩"></textarea><small>실명 대신 별명을 써도 돼요. 아이디와 비밀번호는 저절로 만들어져요. 아이디를 직접 정하려면 이름 뒤에 쉼표를 찍고 영어와 숫자로 적어요.</small></label><button class="btn go" id="mb">아이디 만들기</button></form>`;
+ $('mf').onsubmit=async e=>{e.preventDefault();const L=$('nm').value.split('\n').map(x=>x.split(/[,，]/)).map(([name,id])=>({name:name.trim(),id:(id||'').trim()})).filter(x=>x.name);if(!L.length)return say('이름을 적어 주세요.');if(L.length>60)return say('한 번에 60명까지 만들 수 있어요.');$('mb').disabled=true;const r=await call({do:'issue',grade:$('gr').value,list:L});if(!K)return;if(r.error){$('mb').disabled=false;return say(errText())}
+  D.students.push(...r.made);if(r.made.length){made=r.made;draw()}else $('mb').disabled=false;if(r.bad.length)say(`쓸 수 없거나 이미 있는 아이디예요: ${r.bad.join(', ')}`)}};
+K?load():login();
+}
+</script></body></html>
