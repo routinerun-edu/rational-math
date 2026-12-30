@@ -1,4 +1,6 @@
 // 학생 화면과 선생님 화면이 함께 쓰는 것
+// 활동 줄 [아이디, 화면, 항목, 초, 조작, 기록 번호]를 읽기 좋게
+const readActs=a=>(a||[]).map(([id,w,q,s,o,k])=>({id,w,q,s,at:parseInt(k),o:Object.fromEntries(o.split(' / ').map(x=>/^(.+) (\d+)$/.exec(x)).filter(Boolean).map(m=>[m[1],+m[2]]))}));
 const DEMO=/[?&]demo(&|=|$)/.test(location.search);
 const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 // 문제 글: {3/4}는 분수, [2]는 거듭제곱
@@ -20,7 +22,7 @@ const group=log=>{const o={},s=new Set;for(const [id,q,v,r,k] of [...log].sort((
 const api=async q=>{if(DEMO)return (await demoServer())(JSON.parse(JSON.stringify(q)));
  const c=new AbortController,t=setTimeout(()=>c.abort(),40000);
  try{const r=await fetch(API,{method:'POST',body:JSON.stringify(q),signal:c.signal});if(!r.ok)throw Error('net');return await r.json()}finally{clearTimeout(t)}};
-const ERR={login:'아이디나 비밀번호가 달라요. 다시 확인해 주세요.',locked:'여러 번 틀려서 잠시 잠겼어요. 10분 뒤에 다시 해 주세요.',off:'지금은 쓸 수 없는 아이디예요. 선생님께 물어보세요.',setup:'구글 시트의 "매쓰런" 메뉴에서 선생님 비밀번호를 먼저 정해 주세요.',auth:'다시 로그인해 주세요.'};
+const ERR={login:'비밀번호가 달라요. 다시 확인해 주세요.',noid:'없는 아이디예요. 선생님께 받은 아이디를 다시 확인해 주세요.',locked:'여러 번 틀려서 잠시 잠겼어요. 10분 뒤에 다시 해 주세요.',off:'지금은 쓸 수 없는 아이디예요. 선생님께 물어보세요.',setup:'구글 시트의 "매쓰런" 메뉴에서 선생님 비밀번호를 먼저 정해 주세요.',auth:'다시 로그인해 주세요.'};
 const errText=e=>ERR[e]||'연결이 잘 안 돼요. 잠시 뒤에 다시 해 주세요.';
 const jget=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},jset=(k,v)=>{try{v==null?localStorage.removeItem(k):localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 const PRE=DEMO?'mr-demo-':'mr-';

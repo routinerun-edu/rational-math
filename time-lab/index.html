@@ -150,7 +150,7 @@ const $=s=>document.querySelector(s), KEY='timelab-3-1';
 let ST={done:{},snd:1,lv:1}; try{Object.assign(ST,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(ST))}catch(e){}};
 let AC=null; const tone=(f,t=.1,v=.07,ty='sine',w=0)=>{if(!ST.snd)return;try{AC=AC||new (window.AudioContext||webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain(),n=AC.currentTime+w;o.type=ty;o.frequency.value=f;g.gain.setValueAtTime(v,n);g.gain.exponentialRampToValueAtTime(.0001,n+t);o.connect(g).connect(AC.destination);o.start(n);o.stop(n+t)}catch(e){}};
-const SFX={pop:()=>tone(620,.08),tick:()=>tone(1400,.03,.03,'square'),find:()=>{tone(660,.12);tone(990,.2,.07,'sine',.1)},no:()=>tone(200,.16,.07,'triangle'),stamp:()=>{tone(120,.2,.2,'triangle');[523,659,784].forEach((f,i)=>tone(f,.3,.06,'sine',.15+i*.1))}};
+const SFX={pop:()=>tone(620,.08),tick:()=>tone(1400,.03,.03,'square'),find:()=>{tone(660,.12);tone(990,.2,.07,'sine',.1)},no:()=>{window.TR?.count('틀린 답 내기');tone(200,.16,.07,'triangle')},stamp:()=>{window.TR?.count('도장 받기');tone(120,.2,.2,'triangle');[523,659,784].forEach((f,i)=>tone(f,.3,.06,'sine',.15+i*.1))}};
 
 /* ===== 시간 계산 도우미 (모두 초 단위) ===== */
 const HR=3600, t3=(h,m=0,s=0)=>h*HR+m*60+s, sp=t=>[Math.floor(t/HR),Math.floor(t/60)%60,t%60];
@@ -486,6 +486,9 @@ if(hot?.ready)hot.ready(start);else start(hot?.data);
 if(!V.k)home(),tick();
 /* 매쓰런 사이트에서 열었을 때만 모든 단원으로 가는 링크를 보여요 */
 $('#all').hidden=!location.hostname.endsWith('github.io');
+/* 매쓰런 사이트에서는 문제집에 로그인한 학생의 활동을 선생님 통계로 보내요 */
+window.whereAt=()=>V.w?`${V.w}번 풀이 쓰기`:V.k&&!$('#lab').hidden?(by(V.k)?by(V.k).n+(V.step===6?' 영상':V.step===4?' 문제':''):unit(V.k).m[0]):'';
+if(/github\.io$|^127\./.test(location.hostname))for(const f of['config.js?v=2','track.js?v=1']){const e=document.createElement('script');e.src='../class/'+f;e.async=false;document.body.append(e)}
 /* 관리자 페이지의 링크: ?go=point 처럼 실험을, ?go=video-point 처럼 가이드 영상을, ?go=16 처럼 서술형 문제를 바로 열어요 */
 const goto=new URLSearchParams(location.search).get('go');if(goto&&!V.k){if(by(goto))open(goto);else if(goto.startsWith('video-')&&by(goto.slice(6)))vid(goto.slice(6));else if(Object.hasOwn(WP,goto))wopen(goto,0)}
 }

@@ -194,7 +194,8 @@ function open(s,i,g){ // 문제 열기
  else if(s<5)G.w=start(g?gen(pk(GEN[s])):SETS[s][i]),G.g=!!g;
  else{G.test={ps:['i3','same','diff','dec','three'].map(gen),r:[],n:0,tr:0};G.ln=null}
  draw()}
-const say=(ok,m,t)=>{beep(ok?'ok':'no');return G.fb={ok,m,t:t||(ok?'맞았어요':'다시 볼 곳')}};
+window.whereAt=()=>!G||G.s==null?'':G.s===5?NAMES[5]:G.W&&G.s===6&&G.W.intro!=null?'걷는 법 보기':G.s===6&&G.W&&G.W.free?'자유롭게 걷기':`${NAMES[G.s]} ${G.g?'새 문제':G.i+1+'번'}`;
+const say=(ok,m,t)=>{if(!/빈칸/.test(t||''))window.TR?.count(ok?'맞은 답 내기':'틀린 답 내기');beep(ok?'ok':'no');return G.fb={ok,m,t:t||(ok?'맞았어요':'다시 볼 곳')}};
 function bad(o,k,m,ans){o.tr++;miss(k);say(0,m+(o.tr>=3&&ans?`<br>이 단계의 답은 <b style="display:inline">${ans}</b>예요. 까닭을 읽고 직접 넣어 보세요.`:''))}
 function good(o,m){o.tr=0;G.dr={};say(1,m)}
 const pair=w=>[w.ts[0],w.ts[1]];
@@ -405,4 +406,4 @@ const hot=window.claude&&window.claude.hot,boot=d=>{if(d&&d.G&&d.G.s!=null){G=d.
 if(hot&&hot.snapshot)hot.snapshot(()=>({G}));
 hot&&hot.ready?hot.ready(boot):boot(hot&&hot.data);
 }
-</script></body></html>
+</script><script src="../class/config.js?v=2"></script><script src="../class/track.js?v=1"></script></body></html>

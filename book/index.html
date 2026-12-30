@@ -26,25 +26,26 @@ input[type=file]{position:absolute;opacity:0;width:1px;min-height:0;height:1px;p
 @media(max-width:820px){.two{grid-template-columns:minmax(0,1fr);gap:24px}}
 </style></head><body>
 <header><div class="w"><h1>매쓰런 문제집</h1><div class="acts" id="who"></div></div></header>
-<div id="demo" hidden><div class="w">미리보기예요. 기록은 이 기기에만 남아요. 아이디 <b>m101</b>(중1), <b>e301</b>(초3), 비밀번호 <b>123456</b>. <a href="../teacher/?demo">선생님 화면 미리보기</a></div></div>
+<div id="demo" hidden><div class="w">미리보기예요. 기록은 이 기기에만 남아요. 아이디 <b>m101</b>(중1), <b>e301</b>(초3). <a href="../teacher/?demo">선생님 화면 미리보기</a></div></div>
 <main class="w" id="m"></main>
-<script src="../class/config.js?v=2"></script><script src="../class/books.js?v=1"></script><script src="../class/core.js?v=1"></script><script src="../class/demo.js?v=1"></script>
+<script src="../class/config.js?v=2"></script><script src="../class/books.js?v=1"></script><script src="../class/core.js?v=2"></script><script src="../class/demo.js?v=2"></script><script src="../class/track.js?v=1"></script>
 <script>
 {
 let S=jget(PRE+'me'),T={},notes=new Set,cache={},cur=null,note=null,dirty=false,saveT,seq=0,noteBusy=false;
 const QK=()=>PRE+'q-'+S.id,queue=()=>jget(QK())||[];
 $('demo').hidden=!DEMO;
-const out=msg=>{S=null;jset(PRE+'me',null);T={};notes=new Set;cache={};cur=note=null;dirty=false;history.replaceState(null,'',location.pathname+location.search);login(msg)};
+window.whereAt=()=>S&&cur&&!'ab'.includes(state(T[cur.p.id])||'x')?cur.p.id:'';
+const out=msg=>{TR.close();S=null;jset(PRE+'me',null);T={};notes=new Set;cache={};cur=note=null;dirty=false;history.replaceState(null,'',location.pathname+location.search);login(msg)};
 const login=msg=>{$('who').innerHTML='';if(!DEMO&&!API){$('m').innerHTML='<h2>곧 열려요</h2><p>선생님이 문제집을 준비하고 있어요.</p>';return}
- $('m').innerHTML=`<form class="login" id="lf"><h2>아이디로 들어가기</h2><label for="id">아이디<input id="id" autocomplete="username" autocapitalize="none" spellcheck="false" required></label><label for="pw">비밀번호<input id="pw" type="password" autocomplete="current-password" required></label><button class="btn go" id="lb">들어가기</button><p class="err" id="le" role="alert">${esc(msg||'')}</p></form>`;
- $('lf').onsubmit=async e=>{e.preventDefault();$('lb').disabled=true;$('le').textContent='';let r;try{r=await api({do:'login',id:$('id').value,pw:$('pw').value})}catch(x){r={error:'net'}}
+ $('m').innerHTML=`<form class="login" id="lf"><h2>아이디로 들어가기</h2><label for="id">아이디<input id="id" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="20" required></label><button class="btn go" id="lb">들어가기</button><p class="err" id="le" role="alert">${esc(msg||'')}</p></form>`;
+ $('lf').onsubmit=async e=>{e.preventDefault();$('lb').disabled=true;$('le').textContent='';let r;try{r=await api({do:'login',id:$('id').value})}catch(x){r={error:'net'}}
   if(r.error){$('lb').disabled=false;$('le').textContent=errText(r.error);return}S=r;jset(PRE+'me',S);start()}};
 const start=async()=>{$('m').innerHTML='<p>기록을 불러오고 있어요.</p>';let r;try{r=await api({do:'mine',token:S.token})}catch(e){r={error:'net'}}
  if(r.error==='auth')return out(ERR.auth);
  if(r.error){$('m').innerHTML=`<p class="err">${errText()}</p><button class="btn go" id="re">다시 불러오기</button>`;$('re').onclick=start;return}
- S.name=r.name;S.grade=r.grade;jset(PRE+'me',S);notes=new Set(r.notes);
+ S.grade=r.grade;jset(PRE+'me',S);notes=new Set(r.notes);
  T=group([...r.log,...queue().map(x=>[S.id,x.q,x.v,x.r,x.k])])[S.id]||{};
- $('who').innerHTML=`<b>${esc(S.name)}</b><button class="btn" id="bye">나가기</button>`;$('bye').onclick=async()=>{await saveNote();await flush();if((dirty||queue().length)&&!confirm('아직 보내지 못한 기록이 있어요. 그래도 나갈까요?'))return;out()};
+ $('who').innerHTML=`<b>${esc(S.id)}</b><button class="btn" id="bye">나가기</button>`;$('bye').onclick=async()=>{TR.close();await saveNote();await flush();await TR.flush();if((dirty||queue().length)&&!confirm('아직 보내지 못한 기록이 있어요. 그래도 나갈까요?'))return;out()};
  flush();route()};
 // 답 보내기: 못 보낸 답은 기기에 남겨 두고 다시 보낸다
 let sending=false;const flush=async()=>{if(!S||sending)return;const me=S,q=queue();if(!q.length)return sent(true);sending=true;const part=q.slice(0,100);let r;
@@ -56,7 +57,7 @@ const push=(p,v,r)=>{const k=`${Date.now()}-${++seq}`;jset(QK(),[...queue(),{q:p
 const route=()=>{if(!S)return;const [b,n]=location.hash.slice(1).split('/'),B=BK[b];if(B&&B.grade===S.grade)open(B,Math.min(Math.max(1,+n||first(B)),B.p.length));else home()};
 const first=B=>(B.p.findIndex(p=>!'ab'.includes(state(T[p.id])||'x'))+1)||1;
 addEventListener('hashchange',async()=>{const s=saveNote();route();await s});
-const home=()=>{cur=null;const L=BOOKS.filter(b=>b.grade===S.grade),U=[...new Set(L.map(b=>b.unit))];
+const home=()=>{cur=null;TR.sync();TR.flush();const L=BOOKS.filter(b=>b.grade===S.grade),U=[...new Set(L.map(b=>b.unit))];
  $('m').innerHTML=L.length?U.map(u=>`<h2>${esc(u)}</h2><p class="soft">풀고 싶은 문제집을 골라요.</p><div class="g">${L.filter(b=>b.unit===u).map(b=>{const n=b.p.filter(p=>'ab'.includes(state(T[p.id])||'x')).length;return`<button class="bk" data-b="${b.id}"><b>${esc(b.title)}</b><span class="soft">${b.p.length}문제 중 ${n}문제 맞힘</span><span class="bar"><i style="width:${n/b.p.length*100}%"></i></span></button>`}).join('')}</div>`).join(''):'<p>아직 이 학년의 문제집이 없어요.</p>';
  document.querySelectorAll('.bk').forEach(e=>e.onclick=()=>location.hash=e.dataset.b);scrollTo(0,0)};
 const strip=()=>{$('nums').innerHTML=cur.B.p.map((p,i)=>{const s=state(T[p.id]);return`<button class="${s}" data-n="${i+1}" aria-label="${i+1}번 ${WORD[s]}" aria-current="${i+1===cur.n}">${i+1}<small>${MARK[s]}</small></button>`}).join('');$('nums').querySelectorAll('button').forEach(b=>b.onclick=()=>go(+b.dataset.n))};
@@ -64,17 +65,18 @@ const go=n=>{location.hash=`${cur.B.id}/${n}`};
 const open=(B,n)=>{const p=B.p[n-1],calc=!/[가-힣]/.test(p.q),neg=B.grade[0]!=='초';const same=cur&&cur.B===B&&$('nums');cur={B,n,p,pick:null};
  if(!same){$('m').innerHTML=`<p><button class="btn" id="back">문제집 고르기</button></p><h2>${esc(B.title)}</h2><div class="nums" id="nums"></div>${KEYS}<div class="two"><section aria-label="문제"><h3 id="no" style="margin-top:0"></h3><p id="ask"></p><div class="in" id="in"></div><div class="keys" id="ks"></div><div class="acts" id="do"><button class="btn go" id="ok">확인</button><button class="btn" id="hint">힌트</button><button class="btn" id="sol">풀이 보기</button><button class="btn" id="next">다음 문제</button></div><div id="fb" aria-live="polite"></div><p class="soft" id="st"></p></section>
  <section aria-label="풀이 공책"><h3 style="margin-top:0">풀이 공책</h3><p class="soft">어떻게 풀었는지 남기면 선생님이 볼 수 있어요.</p><canvas id="cv" aria-label="손으로 풀이 쓰는 곳"></canvas><div class="acts pen"><button class="btn" id="undo">한 획 지우기</button><button class="btn" id="clr">모두 지우기</button><input type="file" id="file" accept="image/*"><label class="btn" for="file">공책 사진 올리기</label></div><div id="ph"></div><textarea id="tx" rows="2" maxlength="2000" aria-label="글로 풀이 쓰기" placeholder="글로 써도 돼요"></textarea><p class="soft" id="ns"></p></section></div>`;
-  $('back').onclick=()=>location.hash='';$('ok').onclick=check;$('hint').onclick=()=>{fb('',`<p><b>힌트</b></p><p>${show(cur.p.h)}</p>`)};
-  $('sol').onclick=()=>{const p=cur.p;if(state(T[p.id])==='x'&&!T[p.id].some(x=>x.r==='풀이 봄'))push(p,'','풀이 봄');solution()};
+  $('back').onclick=()=>location.hash='';$('ok').onclick=check;$('hint').onclick=()=>{TR.count('힌트 보기');fb('',`<p><b>힌트</b></p><p>${show(cur.p.h)}</p>`)};
+  $('sol').onclick=()=>{const p=cur.p;TR.count('풀이 보기');if(state(T[p.id])==='x'&&!T[p.id].some(x=>x.r==='풀이 봄'))push(p,'','풀이 봄');solution()};
   $('next').onclick=()=>go(cur.n%cur.B.p.length+1);pen();scrollTo(0,0)}
  $('no').textContent=`${n}번`;$('ask').innerHTML=show(p.q)+(calc?' =':'');$('ask').className=calc?'calc':'';
  $('in').innerHTML=p.c?p.c.map((c,i)=>`<button class="btn ch" data-i="${i}" aria-pressed="false">${show(c)}</button>`).join(''):p.f.map((u,i)=>`<label class="${p.f.length>1?'':'one'}"><input id="a${i}" inputmode="${neg?'decimal':'numeric'}" autocomplete="off" aria-label="답${u?' '+esc(u):''}">${esc(u)}</label>`).join('');
  $('ks').innerHTML=!p.c&&neg?['−','/','.','지움'].map(k=>`<button class="btn" data-k="${k}"${k==='−'?' aria-label="음수 부호"':k==='/'?' aria-label="분수 선"':''}>${k}</button>`).join('')+'<span class="soft" style="align-self:center">분수는 3/4처럼 써요</span>':'';
- $('ks').querySelectorAll('button').forEach(b=>{b.onmousedown=e=>e.preventDefault();b.onclick=()=>{const a=$('a0'),k=b.dataset.k;if(a.disabled)return;if(k==='지움')a.value=a.value.slice(0,-1);else{const s=a.selectionStart??a.value.length;a.value=a.value.slice(0,s)+k+a.value.slice(a.selectionEnd??s);a.focus();a.setSelectionRange(s+1,s+1)}}});
+ $('ks').querySelectorAll('button').forEach(b=>{b.onmousedown=e=>e.preventDefault();b.onclick=()=>{const a=$('a0'),k=b.dataset.k;if(a.disabled)return;if(k==='지움'){if(a.value)TR.count('답 지우기');a.value=a.value.slice(0,-1)}else{const s=a.selectionStart??a.value.length;a.value=a.value.slice(0,s)+k+a.value.slice(a.selectionEnd??s);a.focus();a.setSelectionRange(s+1,s+1)}}});
  $('in').querySelectorAll('.ch').forEach(b=>b.onclick=()=>{cur.pick=+b.dataset.i;$('in').querySelectorAll('.ch').forEach(x=>x.setAttribute('aria-pressed',x===b))});
+ $('in').querySelectorAll('input').forEach(e=>e.oninput=x=>{if(/^delete/.test(x.inputType||''))TR.count('답 지우기')});
  $('in').querySelectorAll('input').forEach((e,i,A)=>e.onkeydown=k=>{if(k.key==='Enter'){k.preventDefault();A[i+1]&&!A[i+1].value?A[i+1].focus():check()}});
  fb('','<p class="soft">답을 쓰고 확인을 눌러요.</p>');$('st').textContent='';strip();const s=state(T[p.id]);if('ab'.includes(s||'x'))right(false);else tools();
- loadNote(p.id);if(!p.c&&matchMedia('(pointer:fine)').matches&&$('a0')&&!$('a0').disabled)$('a0').focus({preventScroll:true})};
+ TR.sync();loadNote(p.id);if(!p.c&&matchMedia('(pointer:fine)').matches&&$('a0')&&!$('a0').disabled)$('a0').focus({preventScroll:true})};
 const fb=(c,h)=>{$('fb').className=c;$('fb').innerHTML=h};
 const tools=()=>{const p=cur.p,s=state(T[p.id]),done='ab'.includes(s||'x'),miss=(T[p.id]||[]).filter(x=>x.r==='틀림').length;$('ok').disabled=done;$('hint').disabled=done;$('sol').disabled=!done&&miss<2};
 const solution=()=>fb('ok',`<p><b>풀이</b></p><p>${show(cur.p.s)}</p>`);
@@ -86,20 +88,20 @@ const check=()=>{const p=cur.p;let v,ok,msg;
   if(val.some(x=>x===null))return fb('',`<p>${raw.some(x=>x)?'답을 숫자로 써 주세요.'+(p.f[0]?'':' 분수는 3/4처럼 써요.'):'답을 먼저 써 주세요.'}</p>`);
   ok=val.every((x,i)=>x===p.a[i]);msg=(p.w||{})[val.join('|')];v=raw.map((x,i)=>x+p.f[i]).join(' ');
   if(!ok&&!msg&&p.f.length>1&&p.f.some((u,i)=>/^(분|초)$/.test(u)&&i&&+val[i]>59))msg='60이 넘은 자리가 있어요. 앞 단위로 올려요.'}
- push(p,v,ok?'맞음':'틀림');strip();
+ TR.count(ok?'맞은 답 내기':'틀린 답 내기');push(p,v,ok?'맞음':'틀림');TR.sync();strip();
  if(ok)right(true);else{const n=T[p.id].filter(x=>x.r==='틀림').length;fb('no',`<p><b>다시 생각해 봐요.</b></p><p>${show(msg||p.h)}</p>${n>=2?'<p>어려우면 풀이 보기를 눌러도 돼요.</p>':''}`);tools();$('a0')?.select()}
  saveNote()};
 // 풀이 공책
 const NS=s=>{const e=$('ns');if(e)e.textContent=s};
 const touch=()=>{dirty=true;note.dirty=true;NS('');clearTimeout(saveT);saveT=setTimeout(saveNote,4000)};
-const paint=()=>{if(!$('cv'))return;drawInk($('cv'),note?.ink);$('ph').innerHTML=note?.photo?`<img alt="올린 공책 사진" src="${note.photo}"><button class="btn" id="phx" style="margin-top:8px">사진 지우기</button>`:'';if($('phx'))$('phx').onclick=()=>{note.photo='';touch();paint()}};
+const paint=()=>{if(!$('cv'))return;drawInk($('cv'),note?.ink);$('ph').innerHTML=note?.photo?`${note.photo===1?'<p>올린 사진이 있어요. 선생님만 볼 수 있어요.</p>':`<img alt="올린 공책 사진" src="${note.photo}">`}<button class="btn" id="phx" style="margin-top:8px">사진 지우기</button>`:'';if($('phx'))$('phx').onclick=()=>{note.photo='';touch();paint()}};
 const lock=b=>{for(const i of['undo','clr','file','tx'])$(i).disabled=b;$('cv').style.opacity=b?.4:1};
 const loadNote=async id=>{note=cache[id];if(!note&&!notes.has(id))note=cache[id]={id,ink:[],photo:'',text:''};
- if(!note){lock(true);$('tx').value='';paint();NS('남긴 풀이를 불러오고 있어요.');let r;try{r=await api({do:'readnote',token:S.token,q:id})}catch(e){r={error:'net'}}if(!cur||cur.p.id!==id)return;if(r.error){NS('남긴 풀이를 불러오지 못했어요. 문제를 다시 눌러 주세요.');return}note=cache[id]={id,text:r.text,...noteData(r.data)}}
+ if(!note){lock(true);$('tx').value='';paint();NS('남긴 풀이를 불러오고 있어요.');let r;try{r=await api({do:'readnote',token:S.token,q:id})}catch(e){r={error:'net'}}if(!cur||cur.p.id!==id)return;if(r.error){NS('남긴 풀이를 불러오지 못했어요. 문제를 다시 눌러 주세요.');return}note=cache[id]={id,text:r.text,...noteData(r.data),photo:r.photo?1:''}}
  lock(false);$('tx').value=note.text;NS(note.dirty?'아직 저장하지 못했어요.':'');paint()};
 const saveNote=async()=>{clearTimeout(saveT);if(noteBusy||!S)return;const n=Object.values(cache).find(x=>x.dirty);if(!n){dirty=false;return}noteBusy=true;n.dirty=false;let r;const me=S;if(cur?.p.id===n.id)NS('풀이를 저장하고 있어요.');
- const data=n.ink.length||n.photo?JSON.stringify({ink:n.ink,photo:n.photo}):'';
- try{r=await api({do:'note',token:S.token,q:n.id,text:n.text,data})}catch(e){r={error:'net'}}noteBusy=false;if(S!==me)return;
+ const keep=n.photo===1,data=n.ink.length||n.photo?JSON.stringify({ink:n.ink,photo:keep?'':n.photo}):'';
+ try{r=await api({do:'note',token:S.token,q:n.id,text:n.text,data,keep})}catch(e){r={error:'net'}}noteBusy=false;if(S!==me)return;
  if(r.error==='auth')return out(ERR.auth);
  if(r.error){n.dirty=true;if(cur?.p.id===n.id)NS(r.error==='big'?'쓴 양이 너무 많아요. 사진을 지우거나 조금 줄여 주세요.':'아직 저장하지 못했어요. 다시 해 볼게요.');if(r.error!=='big')saveT=setTimeout(saveNote,15000);return}
  notes.add(n.id);if(cur?.p.id===n.id&&!n.dirty)NS('풀이를 저장했어요.');return saveNote()};
@@ -107,10 +109,10 @@ addEventListener('beforeunload',e=>{if(dirty&&Object.values(cache).some(x=>x.dir
 const pen=()=>{const c=$('cv');let s=null;const at=e=>{const r=c.getBoundingClientRect(),k=1000/c.clientWidth;return[Math.round((e.clientX-r.left-c.clientLeft)*k),Math.round((e.clientY-r.top-c.clientTop)*k)]};
  c.onpointerdown=e=>{if(!note||note.id!==cur.p.id||e.button)return;c.setPointerCapture(e.pointerId);s=at(e);note.ink.push(s);drawInk(c,note.ink)};
  c.onpointermove=e=>{if(!s)return;for(const x of e.getCoalescedEvents?.().length?e.getCoalescedEvents():[e]){const[a,b]=at(x),n=s.length;if(Math.hypot(a-s[n-2],b-s[n-1])>3)s.push(a,b)}drawInk(c,note.ink)};
- c.onpointerup=c.onpointercancel=()=>{if(s){s=null;touch()}};
- $('undo').onclick=()=>{if(note?.ink.length){note.ink.pop();touch();paint()}};$('clr').onclick=()=>{if(note?.ink.length){note.ink=[];touch();paint()}};
+ c.onpointerup=c.onpointercancel=()=>{if(s){s=null;TR.count('손글씨 획');touch()}};
+ $('undo').onclick=()=>{if(note?.ink.length){note.ink.pop();TR.count('획 지우기');touch();paint()}};$('clr').onclick=()=>{if(note?.ink.length){note.ink=[];TR.count('모두 지우기');touch();paint()}};
  $('tx').oninput=()=>{if(note){note.text=$('tx').value;touch()}};
- $('file').onchange=async()=>{const f=$('file').files[0],n=note;$('file').value='';if(!f||!n)return;NS('사진을 줄이고 있어요.');try{const u=URL.createObjectURL(f),i=new Image;i.src=u;await i.decode();let w=1200,q=.7,d;do{const k=Math.min(1,w/Math.max(i.width,i.height)),x=document.createElement('canvas');x.width=i.width*k;x.height=i.height*k;x.getContext('2d').drawImage(i,0,0,x.width,x.height);d=x.toDataURL('image/jpeg',q);w*=.85;q=Math.max(.5,q-.05)}while(d.length>200000);URL.revokeObjectURL(u);n.photo=d;n.dirty=dirty=true;if(note===n)paint();saveNote()}catch(e){NS('이 사진은 열 수 없어요. 다른 사진으로 해 주세요.')}};
+ $('file').onchange=async()=>{const f=$('file').files[0],n=note;$('file').value='';if(!f||!n)return;NS('사진을 줄이고 있어요.');try{const u=URL.createObjectURL(f),i=new Image;i.src=u;await i.decode();let w=1200,q=.7,d;do{const k=Math.min(1,w/Math.max(i.width,i.height)),x=document.createElement('canvas');x.width=i.width*k;x.height=i.height*k;x.getContext('2d').drawImage(i,0,0,x.width,x.height);d=x.toDataURL('image/jpeg',q);w*=.85;q=Math.max(.5,q-.05)}while(d.length>200000);URL.revokeObjectURL(u);n.photo=d;TR.count('사진 올리기');n.dirty=dirty=true;if(note===n)paint();saveNote()}catch(e){NS('이 사진은 열 수 없어요. 다른 사진으로 해 주세요.')}};
  new ResizeObserver(()=>note&&drawInk(c,note.ink)).observe(c)};
 S?start():login();
 }

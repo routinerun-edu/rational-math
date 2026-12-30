@@ -4,9 +4,13 @@
  * 처음 한 번: 시트를 새로고침 → 맨 위 "매쓰런" 메뉴 → "선생님 비밀번호 정하기"
  * 그다음: 배포 → 새 배포 → 웹 앱 (실행: 나, 액세스: 모든 사용자)
  */
-var S_HEAD = ['아이디', '이름', '학년', '비밀번호', '상태', '만든 날'];
+var S_HEAD = ['아이디', '이름', '학년', '(안 씀)', '상태', '만든 날'];
 var L_HEAD = ['시각', '아이디', '이름', '문제집', '문제', '답', '결과', '기록 번호'];
 var N_HEAD = ['시각', '아이디', '문제', '풀이 글'];
+var A_HEAD = ['시각', '아이디', '이름', '화면', '항목', '걸린 초', '조작', '기록 번호'];
+// 학생은 아이디만으로 들어온다. 그래서 학생에게 보내는 답에는 이름과 공책 사진을 넣지 않는다
+var IDOK = /^[가-힣a-z0-9_-]{2,20}$/;
+function tidy(v) { return String(v || '').normalize('NFC').trim().toLowerCase(); }
 var CHUNK = 45000, NOTE_MAX = 400000;
 
 function onOpen() {
@@ -52,18 +56,18 @@ function sign(x) {
 }
 function students() {
   return rows(sheet('학생', S_HEAD)).map(function (r, i) {
-    return { row: i + 2, id: String(r[0]).trim().toLowerCase(), name: String(r[1]), grade: String(r[2]), pw: String(r[3]).trim(), on: String(r[4]) !== '중지' };
+    return { row: i + 2, id: tidy(r[0]), name: String(r[1]), grade: String(r[2]), on: String(r[4]) !== '중지' };
   }).filter(function (x) { return x.id; });
 }
 function student(id) { return students().filter(function (x) { return x.id === id; })[0]; }
-// 표: 만료 시각까지 쓰는 서명. 비밀번호가 바뀌면 예전 표는 못 쓴다
+// 표: 만료 시각까지 쓰는 서명. 선생님 비밀번호가 바뀌면 선생님의 예전 표는 못 쓴다
 function ticket(who, pw, days) { var e = Date.now() + days * 864e5; return [who, e, sign([who, e, pw].join('|'))].join('.'); }
 function whois(tk) {
   var p = String(tk || '').split('.');
   if (p.length !== 3 || !(Number(p[1]) > Date.now())) return null;
   if (p[0] === '*') return sign(['*', p[1], PropertiesService.getScriptProperties().getProperty('teacher')].join('|')) === p[2] ? { teacher: true } : null;
   var s = student(p[0]);
-  return s && s.on && sign([s.id, p[1], s.pw].join('|')) === p[2] ? s : null;
+  return s && s.on && sign([s.id, p[1], 'student'].join('|')) === p[2] ? s : null;
 }
 function locked(who) { return Number(CacheService.getScriptCache().get('f' + who) || 0) >= 10; }
 function failed(who) { var c = CacheService.getScriptCache(); c.put('f' + who, String(Number(c.get('f' + who) || 0) + 1), 600); }
@@ -78,6 +82,14 @@ function logOf(id) {
     var k = r[1] + '|' + r[7]; if (!r[1] || (id && r[1] !== id) || seen[k]) return false; return (seen[k] = 1);
   }).map(function (r) { return [String(r[1]), String(r[4]), String(r[5]), String(r[6]), String(r[7])]; });
 }
+// 활동: 어디에 몇 초 머물렀고 무엇을 몇 번 눌렀는지. 최근 3만 줄까지 읽는다
+function acts() {
+  var s = sheet('활동', A_HEAD), last = s.getLastRow(), from = Math.max(2, last - 29999), seen = {};
+  if (last < 2) return [];
+  return s.getRange(from, 2, last - from + 1, 7).getValues().filter(function (r) {
+    var k = r[0] + '|' + r[6]; if (!r[0] || seen[k]) return false; return (seen[k] = 1);
+  }).map(function (r) { return [String(r[0]), String(r[2]), String(r[3]), Number(r[4]) || 0, String(r[5]), String(r[6])]; });
+}
 function noteList(id) {
   var s = sheet('풀이', N_HEAD), n = s.getLastRow() - 1;
   if (n < 1) return [];
@@ -85,14 +97,12 @@ function noteList(id) {
 }
 
 function handle(q) {
-  var id = String(q.id || '').trim().toLowerCase();
+  var id = tidy(q.id);
   if (q.do === 'login') {
-    if (!/^[a-z0-9]{2,20}$/.test(id)) return { error: 'login' };
-    if (locked(id)) return { error: 'locked' };
-    var s = student(id);
-    if (!s || !s.pw || s.pw !== String(q.pw || '').trim()) { failed(id); return { error: 'login' }; }
+    var s = IDOK.test(id) && student(id);
+    if (!s) return { error: 'noid' };
     if (!s.on) return { error: 'off' };
-    return { token: ticket(s.id, s.pw, 60), name: s.name, grade: s.grade, id: s.id };
+    return { token: ticket(s.id, 'student', 60), grade: s.grade, id: s.id };
   }
   if (q.do === 'teacher') {
     if (locked('*')) return { error: 'locked' };
@@ -107,7 +117,7 @@ function handle(q) {
 }
 
 function learner(q, me) {
-  if (q.do === 'mine') return { name: me.name, grade: me.grade, id: me.id, log: logOf(me.id), notes: noteList(me.id).map(function (n) { return n[1]; }) };
+  if (q.do === 'mine') return { grade: me.grade, id: me.id, log: logOf(me.id), notes: noteList(me.id).map(function (n) { return n[1]; }) };
   if (q.do === 'save') return withLock(function () {
     var s = sheet('답 기록', L_HEAD), last = s.getLastRow(), from = Math.max(2, last - 400), old = {};
     if (last >= 2) s.getRange(from, 1, last - from + 1, 8).getValues().forEach(function (r) { old[r[1] + '|' + r[7]] = 1; });
@@ -119,10 +129,25 @@ function learner(q, me) {
     if (add.length) s.getRange(last + 1, 1, add.length, 8).setValues(add);
     return { ok: true };
   });
+  if (q.do === 'act') return withLock(function () {
+    var s = sheet('활동', A_HEAD), last = s.getLastRow(), from = Math.max(2, last - 400), old = {};
+    if (last >= 2) s.getRange(from, 2, last - from + 1, 7).getValues().forEach(function (r) { old[r[0] + '|' + r[6]] = 1; });
+    var now = Utilities.formatDate(new Date(), 'Asia/Seoul', 'yyyy-MM-dd HH:mm:ss');
+    var add = (q.items || []).slice(0, 50).filter(function (x) {
+      return ['문제집', '시간 실험실', '유리수 풀이'].indexOf(x.w) >= 0 && /^\d{13}-\d{1,6}$/.test(x.k) && x.s >= 0 && x.s < 86400 && !old[me.id + '|' + x.k];
+    }).map(function (x) {
+      var o = x.o || {}, ops = Object.keys(o).slice(0, 30).map(function (k) { return k.replace(/\//g, ' ').slice(0, 20) + ' ' + Math.floor(Number(o[k]) || 0); }).join(' / ');
+      return [t(now), t(me.id), t(me.name), t(x.w), t(String(x.q).slice(0, 60)), Math.round(x.s), t(ops), t(x.k)];
+    });
+    if (add.length) { room(s, last + add.length); s.getRange(last + 1, 1, add.length, 8).setValues(add); }
+    return { ok: true };
+  });
   if (q.do === 'note') {
     if (!/^[a-z]\d+-\d+$/.test(q.q)) return { error: 'bad' };
     var d = String(q.data || ''); if (d.length > NOTE_MAX) return { error: 'big' };
     return withLock(function () {
+      // 학생 화면에는 사진을 내려보내지 않으므로, keep이면 전에 올린 사진을 그대로 둔다
+      if (q.keep) { var o = {}, was = {}; try { o = JSON.parse(d || '{}'); was = JSON.parse(readNote(me.id, q.q).data || '{}'); } catch (e) {} if (was.photo) { o.photo = was.photo; d = JSON.stringify(o); if (d.length > NOTE_MAX) return { error: 'big' }; } }
       var s = sheet('풀이', N_HEAD), n = s.getLastRow() - 1, at = 0;
       if (n > 0) s.getRange(2, 1, n, 3).getValues().forEach(function (r, i) { if (r[1] === me.id && r[2] === q.q) at = i + 2; });
       var row = [Utilities.formatDate(new Date(), 'Asia/Seoul', 'yyyy-MM-dd HH:mm:ss'), me.id, q.q, String(q.text || '').slice(0, 2000)];
@@ -133,7 +158,10 @@ function learner(q, me) {
       return { ok: true };
     });
   }
-  if (q.do === 'readnote') return readNote(me.id, q.q);
+  if (q.do === 'readnote') {
+    var r = readNote(me.id, q.q), x = {}; try { x = JSON.parse(r.data || '{}'); } catch (e) {}
+    return { text: r.text, data: JSON.stringify({ ink: x.ink || [] }), photo: !!x.photo };
+  }
   return { error: 'bad' };
 }
 function readNote(id, qid) {
@@ -144,31 +172,27 @@ function readNote(id, qid) {
   return { text: String(r[0]), data: r.slice(1).join('') };
 }
 
-function newPw() { return String(100000 + parseInt(Utilities.getUuid().replace(/-/g, '').slice(0, 8), 16) % 900000); }
 function teacher(q, id) {
-  if (q.do === 'all') return { students: students().map(function (s) { delete s.row; return s; }), log: logOf(), notes: noteList() };
+  if (q.do === 'all') return { students: students().map(function (s) { delete s.row; return s; }), log: logOf(), notes: noteList(), acts: acts() };
   if (q.do === 'readnote') return readNote(id, q.q);
   if (q.do === 'issue') return withLock(function () {
-    var s = sheet('학생', S_HEAD), used = {}, made = [], bad = [], g = String(q.grade || '').slice(0, 4), pre = /^초/.test(g) ? 'e' : /^고/.test(g) ? 'h' : 'm';
+    var s = sheet('학생', S_HEAD), used = {}, made = [], bad = [], g = String(q.grade || '').slice(0, 4);
     students().forEach(function (x) { used[x.id] = 1; });
     (q.list || []).slice(0, 60).forEach(function (x) {
-      var name = String(x.name || '').trim().slice(0, 20), sid = String(x.id || '').trim().toLowerCase();
-      if (!name) return;
-      if (sid && (!/^[a-z0-9]{2,20}$/.test(sid) || used[sid])) { bad.push(sid); return; }
-      if (!sid) { var i = 1; do sid = pre + (g.replace(/\D/g, '') || '0') + ('0' + i++).slice(-2); while (used[sid]); }
-      used[sid] = 1; made.push({ id: sid, name: name, grade: g, pw: newPw(), on: true });
+      var name = String(x.name || '').trim().slice(0, 20), sid = tidy(x.id);
+      if (!IDOK.test(sid) || used[sid]) { bad.push(sid); return; }
+      used[sid] = 1; made.push({ id: sid, name: name, grade: g, on: true });
     });
     var now = Utilities.formatDate(new Date(), 'Asia/Seoul', 'yyyy-MM-dd');
     if (made.length) room(s, s.getLastRow() + made.length);
-    if (made.length) s.getRange(s.getLastRow() + 1, 1, made.length, 6).setValues(made.map(function (m) { return [m.id, m.name, m.grade, m.pw, '사용', now].map(t); }));
+    if (made.length) s.getRange(s.getLastRow() + 1, 1, made.length, 6).setValues(made.map(function (m) { return [m.id, m.name, m.grade, '', '사용', now].map(t); }));
     return { made: made, bad: bad };
   });
   if (q.do === 'change') return withLock(function () {
     var x = student(id), s = sheet('학생', S_HEAD); if (!x) return { error: 'none' };
-    if (q.what === 'pw') { var p = newPw(); s.getRange(x.row, 4, 1, 1).setValues([[t(p)]]); return { pw: p }; }
     if (q.what === 'on' || q.what === 'off') { s.getRange(x.row, 5, 1, 1).setValues([[q.what === 'on' ? '사용' : '중지']]); return { ok: true }; }
     if (q.what === 'delete') {
-      [['답 기록', L_HEAD], ['풀이', N_HEAD]].forEach(function (a) {
+      [['답 기록', L_HEAD], ['풀이', N_HEAD], ['활동', A_HEAD]].forEach(function (a) {
         var sh = sheet(a[0], a[1]), v = rows(sh);
         for (var i = v.length - 1; i >= 0; i--) if (v[i][1] === id) sh.deleteRow(i + 2);
       });
