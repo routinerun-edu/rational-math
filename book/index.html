@@ -22,7 +22,7 @@
 .in .ch{min-height:58px;font-size:21px;min-width:130px}.ch[aria-pressed=true]{background:var(--sun)}
 .keys{display:flex;gap:8px;margin-top:10px}.keys .btn{min-width:58px;font-size:20px;padding:4px 10px}
 #do{margin-top:18px}
-#fb{min-height:148px;margin-top:16px;border-radius:12px;background:#f3f6fb;padding:14px 16px}#fb.ok{background:#dbe7ff}#fb.no{background:#ffe6de}#fb p{margin:0 0 6px}
+#fb{min-height:148px;margin-top:16px;border-radius:12px;background:#f3f6fb;padding:14px 16px}#fb.ok{background:#dbe7ff}#fb.no{background:#ffe6de}#fb p{margin:0 0 6px;white-space:pre-line}
 .pen{margin:8px 0}#cv{height:360px;touch-action:none;cursor:crosshair}#ph img{max-width:100%;border-radius:10px;margin-top:10px;display:block}
 input[type=file]{position:absolute;opacity:0;width:1px;min-height:0;height:1px;padding:0}input[type=file]:focus-visible+.btn{outline:3px solid var(--blue)}
 @media(max-width:820px){.two,.plan{grid-template-columns:minmax(0,1fr);gap:24px}}
@@ -31,7 +31,7 @@ input[type=file]{position:absolute;opacity:0;width:1px;min-height:0;height:1px;p
 <header><div class="w"><h1>매쓰런 문제집</h1><div class="acts" id="who"></div></div></header>
 <div id="demo" hidden><div class="w">미리보기예요. 기록은 이 기기에만 남아요. 아이디 <b>m101</b>(중1), <b>e301</b>(초3). <a href="../teacher/?demo">선생님 화면 미리보기</a></div></div>
 <main class="w" id="m"></main>
-<script src="../class/config.js?v=2"></script><script src="../class/books.js?v=2"></script><script src="../class/core.js?v=3"></script><script src="../class/demo.js?v=5"></script><script src="../class/track.js?v=1"></script>
+<script src="../class/config.js?v=2"></script><script src="../class/books.js?v=3"></script><script src="../class/core.js?v=3"></script><script src="../class/demo.js?v=5"></script><script src="../class/track.js?v=1"></script>
 <script>
 {
 let W=[],DB={},ym=today().slice(0,7),loaded=0;

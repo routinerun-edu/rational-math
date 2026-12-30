@@ -28,7 +28,7 @@ form.mk{display:grid;gap:16px;max-width:520px}form.mk label{display:grid;gap:5px
 <header><div class="w"><h1>매쓰런 선생님</h1><div class="acts" id="who"></div></div></header>
 <div id="demo" hidden><div class="w">미리보기예요. 예시 학생과 예시 기록이고, 이 기기에만 남아요. 비밀번호 <b>demo1234</b>. <a href="../book/?demo">학생 화면 미리보기</a></div></div>
 <main class="w" id="m"></main>
-<script src="../class/config.js?v=2"></script><script src="../class/books.js?v=2"></script><script src="../class/core.js?v=3"></script><script src="../class/demo.js?v=5"></script><script src="../class/stats.js?v=2"></script>
+<script src="../class/config.js?v=2"></script><script src="../class/books.js?v=3"></script><script src="../class/core.js?v=3"></script><script src="../class/demo.js?v=5"></script><script src="../class/stats.js?v=3"></script>
 <script>
 {
 let ACT=[],per=7,pick='';
@@ -89,32 +89,34 @@ const dayBox=()=>{const L=W.filter(w=>w.d===sel&&(!cw||w.id===cw)),P=id=>nm(D.st
  document.querySelectorAll('[data-x]').forEach(b=>b.onclick=()=>{b.disabled=true;replan([b.dataset.x],'','달력에서 뺐어요. 푼 기록은 그대로 있어요.')});
  if($('mb8'))$('mb8').onclick=()=>{const d=$('md').value;if(!isDay(d))return say('옮길 날짜를 골라 주세요.');$('mb8').disabled=true;replan(L.map(w=>w.k),d,`${mdw(d)}로 옮겼어요.`)};put()};
 // 넣기 상자. F는 고른 값
-const F={from:1,days:10,rest:false,book:'m2',n:TYPES.map(()=>0),wrong:20};
-const MODE={set:'매일 50문제 세트',type:'유형 골라 담기',book:'문제집 한 권',wrong:'틀렸던 문제 다시'};
+// 곱셈, 나눗셈이 들어간 문제(풀이에 나오는 것까지)
+const isMul=q=>/[×÷]|\[\d\]/.test(PQ[q].p.q+PQ[q].p.s),SET=id=>BOOKS.filter(b=>b.set&&b.set===BK[id].set),LEFT=()=>SET(F.from).length+1-BK[F.from].day;
+const F={from:'u1',days:5,rest:false,nomul:true,book:'m2',n:TYPES.map(()=>0),wrong:20};
+const MODE={set:'50문제 세트',type:'유형 골라 담기',book:'문제집 한 권',wrong:'틀렸던 문제 다시'};
 const dates=n=>{const o=[];let d=sel;while(o.length<n){if(!F.rest||dt(d).getDay()%6)o.push(d);d=plus(d,1)}return o};
 const opt=(a,b,v,f=x=>x)=>Array.from({length:b-a+1},(_,i)=>`<option value="${a+i}" ${a+i===v?'selected':''}>${f(a+i)}</option>`).join('');
-const put=()=>{const A=actives(),rest=`<label class="ck"><input type="checkbox" id="fr"${F.rest?' checked':''}>토요일, 일요일은 쉬기</label>`,days=`<label>며칠 동안 <select id="fd">${opt(1,mode==='set'?11-F.from:10,Math.min(F.days,mode==='set'?11-F.from:10),x=>x+'일')}</select></label>`;
+const put=()=>{const A=actives(),rest=`<label class="ck"><input type="checkbox" id="fr"${F.rest?' checked':''}>토요일, 일요일은 쉬기</label>`,days=`<label>며칠 동안 <select id="fd">${opt(1,mode==='set'?LEFT():10,Math.min(F.days,mode==='set'?LEFT():10),x=>x+'일')}</select></label>`;
  $('pi').innerHTML=`<h3>${mdw(sel)}부터 문제 넣기</h3><div><h4>누구에게</h4><div class="ln">${A.map(s=>`<label class="ck"><input type="checkbox" data-w="${esc(s.id)}"${who.has(s.id)?' checked':''}>${esc(nm(s))} <span class="soft">${esc(s.grade)}</span></label>`).join('')}</div></div>
  <div><h4>무엇을</h4><div class="acts modes">${Object.entries(MODE).map(([k,t])=>`<button class="btn" data-m="${k}" aria-pressed="${k===mode}">${t}</button>`).join('')}</div></div>
- <div>${mode==='set'?`<p class="soft">정수와 유리수의 덧셈, 뺄셈, 혼합 계산이 하루 50문제씩 10일치 있어요.</p><div class="ln"><label>시작 <select id="ff">${opt(1,10,F.from,x=>BK['d'+x].title)}</select></label>${days}${rest}</div>`
+ <div>${mode==='set'?`<p class="soft">하루에 50문제씩 들어가요. 며칠을 고르면 다음 날에는 이어지는 세트가 들어가요.</p><div class="ln"><label>세트 <select id="ff">${[...new Set(BOOKS.filter(b=>b.set).map(b=>b.set))].sort((a,b)=>/^매일/.test(a)-/^매일/.test(b)).map(g=>`<optgroup label="${esc(g)}">${BOOKS.filter(b=>b.set===g).map(b=>`<option value="${b.id}" ${b.id===F.from?'selected':''}>${esc(b.title)}</option>`).join('')}</optgroup>`).join('')}</select></label>${days}${rest}</div>`
  :mode==='type'?`<p class="soft">하루에 유형마다 몇 문제씩 넣을지 적어요. 안 풀어 본 문제부터 골라요.</p><div class="ty">${TYPES.map((t,i)=>`<label>${t}<input type="number" min="0" max="50" data-t="${i}" value="${F.n[i]}"></label>`).join('')}</div><div class="ln" style="margin-top:14px">${days}${rest}</div>`
  :mode==='book'?`<div class="ln"><select id="fb" aria-label="문제집">${[...new Set(BOOKS.filter(b=>!b.day).map(b=>b.grade+' '+b.sub))].map(g=>`<optgroup label="${esc(g)}">${BOOKS.filter(b=>!b.day&&b.grade+' '+b.sub===g).map(b=>`<option value="${b.id}" ${b.id===F.book?'selected':''}>${esc(b.title)} (${b.p.length}문제)</option>`).join('')}</optgroup>`).join('')}</select></div>`
- :`<p class="soft">학생마다 처음에 틀렸던 문제를 골라 다시 풀게 해요.</p><div class="ln"><label>최대 <select id="fw">${[10,20,30,50].map(x=>`<option ${x===F.wrong?'selected':''}>${x}</option>`).join('')}</select>문제</label></div>`}</div><p id="pv" style="margin:0;font-weight:700" role="status"></p><div><button class="btn go" id="go8">달력에 넣기</button></div>`;
+ :`<p class="soft">학생마다 처음에 틀렸던 문제를 골라 다시 풀게 해요.</p><div class="ln"><label>최대 <select id="fw">${[10,20,30,50].map(x=>`<option ${x===F.wrong?'selected':''}>${x}</option>`).join('')}</select>문제</label></div>`}<div class="ln" style="margin-top:14px"><label class="ck"><input type="checkbox" id="fm"${F.nomul?' checked':''}>곱셈, 나눗셈 문제는 빼기</label></div></div><p id="pv" style="margin:0;font-weight:700" role="status"></p><div><button class="btn go" id="go8">달력에 넣기</button></div>`;
  const on=(i,e,f)=>{if($(i))$(i)[e]=f};
  document.querySelectorAll('[data-w]').forEach(c=>c.onchange=()=>{c.checked?who.add(c.dataset.w):who.delete(c.dataset.w);view8()});document.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{mode=b.dataset.m;put()});
  document.querySelectorAll('[data-t]').forEach(e=>e.oninput=()=>{F.n[+e.dataset.t]=Math.min(50,Math.max(0,Math.floor(+e.value)||0));view8()});
- on('ff','onchange',()=>{F.from=+$('ff').value;put()});on('fd','onchange',()=>{F.days=+$('fd').value;view8()});on('fr','onchange',()=>{F.rest=$('fr').checked;view8()});on('fb','onchange',()=>{F.book=$('fb').value;view8()});on('fw','onchange',()=>{F.wrong=+$('fw').value;view8()});
+ on('ff','onchange',()=>{F.from=$('ff').value;F.days=LEFT();put()});on('fd','onchange',()=>{F.days=+$('fd').value;view8()});on('fr','onchange',()=>{F.rest=$('fr').checked;view8()});on('fm','onchange',()=>{F.nomul=$('fm').checked;view8()});on('fb','onchange',()=>{F.book=$('fb').value;view8()});on('fw','onchange',()=>{F.wrong=+$('fw').value;view8()});
  $('go8').onclick=async()=>{const {items}=planned();if(!items.length)return;$('go8').disabled=true;const r=await call({do:'assign',items});if(!K)return;if(r.error){$('go8').disabled=false;return say(errText())}W=readWork(r.work);const sk=items.length-r.added;draw();say(r.added?`달력에 넣었어요.${sk?` 이미 있던 ${sk}개는 그대로 두었어요.`:''}`:'같은 날에 같은 문제가 이미 들어 있어요.',r.added);$('say').scrollIntoView({block:'center'})};view8()};
 // 고른 값으로 학생마다, 날마다 넣을 문제를 정한다
-const planned=()=>{const S=actives().filter(s=>who.has(s.id)),items=[];let again=0,short=0;
- for(const s of S){const g=G[s.id]||{};if(mode==='set')dates(Math.min(F.days,11-F.from)).forEach((d,i)=>{const b=BK['d'+(F.from+i)];items.push({id:s.id,d,t:b.title,q:pack(b.p.map(p=>p.id))})});
-  else if(mode==='book'){const b=BK[F.book];items.push({id:s.id,d:sel,t:b.title,q:pack(b.p.map(p=>p.id))})}
-  else if(mode==='wrong'){const L=Object.keys(g).filter(q=>PQ[q]&&'xb'.includes(state(g[q])||'-')).sort((a,b)=>(state(g[b])==='x')-(state(g[a])==='x')||g[b].at(-1).at-g[a].at(-1).at).slice(0,F.wrong);if(L.length)items.push({id:s.id,d:sel,t:'틀렸던 문제 다시',q:pack(L)});else short++}
+const planned=()=>{const S=actives().filter(s=>who.has(s.id)),items=[],may=q=>!F.nomul||!isMul(q);let again=0,short=0;
+ for(const s of S){const g=G[s.id]||{};if(mode==='set')dates(Math.min(F.days,LEFT())).forEach((d,i)=>{const b=SET(F.from)[BK[F.from].day-1+i];items.push({id:s.id,d,t:b.title,q:pack(b.p.map(p=>p.id))})});
+  else if(mode==='book'){const b=BK[F.book],L=b.p.map(p=>p.id).filter(may);if(L.length)items.push({id:s.id,d:sel,t:b.title,q:pack(L)})}
+  else if(mode==='wrong'){const L=Object.keys(g).filter(q=>PQ[q]&&may(q)&&'xb'.includes(state(g[q])||'-')).sort((a,b)=>(state(g[b])==='x')-(state(g[a])==='x')||g[b].at(-1).at-g[a].at(-1).at).slice(0,F.wrong);if(L.length)items.push({id:s.id,d:sel,t:'틀렸던 문제 다시',q:pack(L)});else short++}
   else if(F.n.some(x=>x)){const have=new Set(W.filter(w=>w.id===s.id).flatMap(w=>w.q)),pool=TYPES.map((_,k)=>{const L=BOOKS.filter(b=>b.day).flatMap(b=>b.p).filter(p=>p.k===k).map(p=>p.id),seen=q=>have.has(q)||g[q];return[...L.filter(q=>!seen(q)),...L.filter(seen)].map(q=>[q,seen(q)])});
    for(const d of dates(F.days)){const L=[];F.n.forEach((n,k)=>{const c=pool[k].splice(0,n);if(c.length<n)short++;c.forEach(([q,s])=>{if(s)again++;L.push(q)})});if(L.length)items.push({id:s.id,d,t:F.n.map((n,k)=>n?TYPES[k]:'').filter(Boolean).join(', ').slice(0,58),q:pack(L)})}}}
  return{S,items,again,short}};
 const view8=()=>{const {S,items,again,short}=planned(),ds=[...new Set(items.map(x=>x.d))].sort(),c=[...new Set(items.map(x=>unpack(x.q).length))].sort((a,b)=>a-b);let t='';
- if(!S.length)t='학생을 먼저 골라 주세요.';else if(!items.length)t=mode==='wrong'?'틀렸던 문제가 아직 없어요.':'유형마다 문제 수를 적어 주세요.';
+ if(!S.length)t='학생을 먼저 골라 주세요.';else if(!items.length)t=mode==='wrong'?'다시 풀 문제가 아직 없어요.':mode==='book'?'곱셈, 나눗셈 문제집이에요. 넣으려면 위의 "곱셈, 나눗셈 문제는 빼기"를 꺼 주세요.':'유형마다 문제 수를 적어 주세요.';
  else{t=`${ds.length>1?`${mdw(ds[0])}부터 ${mdw(ds.at(-1))}까지 ${ds.length}일`:mdw(ds[0])}, 학생 ${new Set(items.map(x=>x.id)).size}명, 하루 ${c.length>1?`${c[0]}~${c.at(-1)}`:c[0]}문제`;if(mode==='type'){if(short)t+='. 고른 유형의 문제가 모자라서 있는 만큼만 넣어요';else if(again)t+='. 새 문제가 모자라서 전에 나온 문제도 들어가요'}}
  $('pv').textContent=t;$('go8').disabled=!items.length};
 const miss=()=>{const M={};for(const s of D.students)for(const [q,t] of Object.entries(G[s.id]||{})){const m=M[q]??={n:0,x:0,w:{},who:[]};m.n++;if(state(t)!=='a'){m.x++;m.who.push(nm(s));const v=t.find(x=>x.r==='틀림')?.v;if(v)m.w[v]=(m.w[v]||0)+1}}
