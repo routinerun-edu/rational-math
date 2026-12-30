@@ -1,6 +1,6 @@
 // 미리보기(?demo): 실제 서버 코드 Code.gs를 이 기기 안의 가짜 시트로 돌린다. 어디에도 보내지 않는다.
 let demoP;const demoServer=()=>demoP??=(async()=>{
-const KEY='mr-demo-sheets5',src=await(await fetch('../class/Code.gs',{cache:'no-cache'})).text();
+const KEY='mr-demo-sheets6',src=await(await fetch('../class/Code.gs',{cache:'no-cache'})).text();
 const db=jget(KEY)||{s:{},p:{}},save=()=>jset(KEY,db);
 const Sh=n=>{const d=()=>db.s[n];return{getMaxRows:()=>1e6,insertRowsAfter(){},setFrozenRows(){},getLastRow:()=>d().length,getLastColumn:()=>Math.max(...d().map(r=>r.length)),getDataRange:()=>({getValues:()=>d().map(r=>[...r])}),
  deleteRow(i){d().splice(i-1,1);save()},
@@ -16,6 +16,8 @@ if(!db.p.teacher){m.saveTeacherPassword('demo1234');const T=m.handle({do:'teache
  let n=0,now=Date.now()-864e5;const put=(id,nm,q,v,r)=>db.s['답 기록'].push(['',id,nm,q.split('-')[0],q,v,r,`${now+=47000}-${++n}`]);
  const fill=(id,nm,bk,cnt,bad)=>BK[bk].p.slice(0,cnt).forEach((p,i)=>{const good=p.c?p.c[p.a[0]]:p.a.map((x,j)=>x+(p.f[j]?p.f[j]:'')).join(' '),w=Object.keys(p.w||{})[0];if(bad.includes(i+1)&&w){put(id,nm,p.id,w.split('|').map((x,j)=>x+(p.f[j]||'')).join(' '),'틀림');if(i%2)put(id,nm,p.id,good,'맞음')}else put(id,nm,p.id,good,'맞음')});
  fill('m101','예시 하나','m2',20,[7,10,18]);fill('m101','예시 하나','m3',14,[11,12,13]);fill('m102','예시 둘','m2',12,[7,8]);fill('m102','예시 둘','m3',13,[11,13]);fill('e301','예시 셋','t1',15,[7,10]);fill('e301','예시 셋','t2',8,[5,8]);
+ const D0=today();m.handle({do:'assign',token:T,items:Array.from({length:10},(_,i)=>({id:'m101',d:plus(D0,i-2),t:BK['d'+(i+1)].title,q:`d${i+1}-1~50`})).concat({id:'m102',d:D0,t:BK.d1.title,q:'d1-1~50'})});
+ db.s['달력'].slice(1).forEach((r,i)=>r[5]=`${Date.now()-3*864e5}-${i+1}`);now=Date.now()-2*864e5;fill('m101','예시 하나','d1',50,[14,21,33]);fill('m101','예시 하나','d2',31,[22,24,29]);
  m.handle({do:'all',token:T});let an=0;const A=(id,nm,w,q,s,o,ago)=>db.s['활동'].push(['',id,nm,w,q,s,Object.entries(o).map(x=>x.join(' ')).join(' / '),`${Date.now()-ago*36e5}-${++an}`]);
  for(const [id,nm,q,s,h,ago] of [['m101','예시 하나','m2-7',95,1,70],['m101','예시 하나','m2-10',60,1,70],['m101','예시 하나','m3-11',214,2,46],['m101','예시 하나','m3-12',131,1,46],['m101','예시 하나','m3-13',176,1,22],['m102','예시 둘','m2-7',6,0,30],['m102','예시 둘','m2-8',5,0,30],['m102','예시 둘','m3-11',8,0,3],['m102','예시 둘','m3-13',7,0,3],['e301','예시 셋','t1-7',74,1,25],['e301','예시 셋','t1-10',88,0,25],['e301','예시 셋','t2-5',142,2,2]])A(id,nm,'문제집',q,s,{...(h?{'힌트 보기':h}:{}),'틀린 답 내기':1,'답 지우기':h+1,...(h>1?{'손글씨 획':18,'풀이 보기':1}:{})},ago);
  for(let i=1;i<=12;i++)A('m101','예시 하나','문제집','m2-'+i,18+i*3,{'맞은 답 내기':1},70),A('m102','예시 둘','문제집','m2-'+i,9+i,{'맞은 답 내기':1},30);

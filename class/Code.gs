@@ -8,6 +8,7 @@ var S_HEAD = ['아이디', '이름', '학년', '(안 씀)', '상태', '만든 �
 var L_HEAD = ['시각', '아이디', '이름', '문제집', '문제', '답', '결과', '기록 번호'];
 var N_HEAD = ['시각', '아이디', '문제', '풀이 글'];
 var A_HEAD = ['시각', '아이디', '이름', '화면', '항목', '걸린 초', '조작', '기록 번호'];
+var W_HEAD = ['넣은 때', '아이디', '날짜', '제목', '문제', '번호'];
 // 학생은 아이디만으로 들어온다. 그래서 학생에게 보내는 답에는 이름과 공책 사진을 넣지 않는다
 var IDOK = /^[가-힣a-z0-9_-]{2,20}$/;
 function tidy(v) { return String(v || '').normalize('NFC').trim().toLowerCase(); }
@@ -96,6 +97,13 @@ function noteList(id) {
   return s.getRange(2, 1, n, 3).getValues().filter(function (r) { return !id || r[1] === id; }).map(function (r) { return [String(r[1]), String(r[2])]; });
 }
 
+// 달력: 어느 학생이 어느 날 어떤 문제를 푸는지. 문제는 "d1-1~50,m5-3"처럼 줄여 적는다
+var DAYOK = /^20\d\d-\d\d-\d\d$/, SPECOK = /^[a-z]\d+-\d+(~\d+)?(,[a-z]\d+-\d+(~\d+)?)*$/;
+function works(id) {
+  return rows(sheet('달력', W_HEAD)).filter(function (r) { return r[1] && (!id || String(r[1]) === id); })
+    .map(function (r) { return [String(r[1]), String(r[2]), String(r[3]), String(r[4]), String(r[5])]; });
+}
+
 function handle(q) {
   var id = tidy(q.id);
   if (q.do === 'login') {
@@ -117,7 +125,7 @@ function handle(q) {
 }
 
 function learner(q, me) {
-  if (q.do === 'mine') return { grade: me.grade, id: me.id, log: logOf(me.id), notes: noteList(me.id).map(function (n) { return n[1]; }) };
+  if (q.do === 'mine') return { grade: me.grade, id: me.id, work: works(me.id), log: logOf(me.id), notes: noteList(me.id).map(function (n) { return n[1]; }) };
   if (q.do === 'save') return withLock(function () {
     var s = sheet('답 기록', L_HEAD), last = s.getLastRow(), from = Math.max(2, last - 400), old = {};
     if (last >= 2) s.getRange(from, 1, last - from + 1, 8).getValues().forEach(function (r) { old[r[1] + '|' + r[7]] = 1; });
@@ -173,7 +181,34 @@ function readNote(id, qid) {
 }
 
 function teacher(q, id) {
-  if (q.do === 'all') return { students: students().map(function (s) { delete s.row; return s; }), log: logOf(), notes: noteList(), acts: acts() };
+  if (q.do === 'all') return { students: students().map(function (s) { delete s.row; return s; }), log: logOf(), notes: noteList(), acts: acts(), work: works() };
+  if (q.do === 'assign') return withLock(function () {
+    var s = sheet('달력', W_HEAD), known = {}, old = {}, stamp = Date.now();
+    students().forEach(function (x) { known[x.id] = 1; });
+    works().forEach(function (w) { old[w[0] + '|' + w[1] + '|' + w[3]] = 1; });
+    var now = Utilities.formatDate(new Date(), 'Asia/Seoul', 'yyyy-MM-dd HH:mm:ss');
+    var add = (q.items || []).slice(0, 1000).filter(function (x) {
+      var k = tidy(x.id) + '|' + x.d + '|' + x.q;
+      if (!known[tidy(x.id)] || !DAYOK.test(x.d) || String(x.q).length > 4000 || !SPECOK.test(x.q) || old[k]) return false;
+      return (old[k] = 1);
+    }).map(function (x, i) { return [now, tidy(x.id), x.d, String(x.t || '').slice(0, 60), x.q, stamp + '-' + (i + 1)]; });
+    if (add.length) { var last = s.getLastRow(); room(s, last + add.length); s.getRange(last + 1, 1, add.length, 6).setValues(add.map(function (r) { return r.map(t); })); }
+    return { ok: true, added: add.length, work: works() };
+  });
+  // 달력에서 빼거나(d 없음) 다른 날로 옮긴다. 푼 기록은 건드리지 않는다
+  if (q.do === 'replan') return withLock(function () {
+    if (q.d && !DAYOK.test(q.d)) return { error: 'bad' };
+    var s = sheet('달력', W_HEAD), v = rows(s), n = v.length, hit = {}, keep = [];
+    (q.keys || []).forEach(function (k) { hit[k] = 1; });
+    v.forEach(function (r) {
+      r = r.slice(0, 6); if (!r[1]) return;
+      if (hit[r[5]]) { if (!q.d) return; r[2] = q.d; }
+      keep.push(r.map(t));
+    });
+    while (keep.length < n) keep.push(['', '', '', '', '', '']);
+    if (n) s.getRange(2, 1, n, 6).setValues(keep);
+    return { ok: true, work: works() };
+  });
   if (q.do === 'readnote') return readNote(id, q.q);
   if (q.do === 'issue') return withLock(function () {
     var s = sheet('학생', S_HEAD), used = {}, made = [], bad = [], g = String(q.grade || '').slice(0, 4);
@@ -192,7 +227,7 @@ function teacher(q, id) {
     var x = student(id), s = sheet('학생', S_HEAD); if (!x) return { error: 'none' };
     if (q.what === 'on' || q.what === 'off') { s.getRange(x.row, 5, 1, 1).setValues([[q.what === 'on' ? '사용' : '중지']]); return { ok: true }; }
     if (q.what === 'delete') {
-      [['답 기록', L_HEAD], ['풀이', N_HEAD], ['활동', A_HEAD]].forEach(function (a) {
+      [['답 기록', L_HEAD], ['풀이', N_HEAD], ['활동', A_HEAD], ['달력', W_HEAD]].forEach(function (a) {
         var sh = sheet(a[0], a[1]), v = rows(sh);
         for (var i = v.length - 1; i >= 0; i--) if (v[i][1] === id) sh.deleteRow(i + 2);
       });

@@ -12,7 +12,7 @@ const read=s=>{s=String(s).trim().replace(/[−–—]/g,'-').replace(/^\+/,'').
  if(m=/^(-?)(\d{1,7})(?:\.(\d{1,5}))?$/.exec(s)){const d=10**(m[3]||'').length,n=+(m[2]+(m[3]||''));return q(m[1]&&n?-n:n,d)}
  if(m=/^(-?)(?:(\d{1,5})\s+)?(\d{1,6})\/(\d{1,6})$/.exec(s)){const n=(+(m[2]||0))*+m[4]+ +m[3];return q(m[1]&&n?-n:n,+m[4])}
  return null};
-const ansText=p=>p.c?p.c[p.a[0]]:p.a.map((x,i)=>{const m=/^(-?)(\d+)\/(\d+)$/.exec(x);let t=m?`${m[1]?'−':''}{${m[2]}/${m[3]}}`:x.replace('-','−');if(m&&/\d\.\d/.test(p.q))t=String(m[2]/m[3]*(m[1]?-1:1)).replace('-','−');return t+(p.f[i]?' '+p.f[i]:'')}).join(' ');
+const ansText=p=>p.c?p.c[p.a[0]]:p.a.map((x,i)=>{const m=/^(-?)(\d+)\/(\d+)$/.exec(x);let t=m?`${m[1]?'−':''}{${m[2]}/${m[3]}}`:x.replace('-','−');if(m&&/\d\.\d/.test(p.q)&&!/\{/.test(p.q))t=String(m[2]/m[3]*(m[1]?-1:1)).replace('-','−');return t+(p.f[i]?' '+p.f[i]:'')}).join(' ');
 // 문제 하나의 상태: a 한 번에 맞음, b 고쳐서 맞음, x 아직 틀림, '' 안 풂
 const MARK={a:'○',b:'△',x:'✕','':''},WORD={a:'한 번에 맞음',b:'고쳐서 맞음',x:'아직 틀림','':'안 풂'};
 const state=t=>!t||!t.length?'':t[0].r==='맞음'?'a':t.some(x=>x.r==='맞음')?'b':'x';
@@ -30,3 +30,18 @@ const PRE=DEMO?'mr-demo-':'mr-';
 const drawInk=(cv,ink)=>{const r=devicePixelRatio||1,w=cv.clientWidth;if(!w)return;const h=cv.clientHeight;cv.width=w*r;cv.height=h*r;const c=cv.getContext('2d'),k=w*r/1000;c.lineWidth=Math.max(2*r,3.2*k);c.lineCap=c.lineJoin='round';c.strokeStyle='#17213a';
  for(const s of ink||[]){if(!Array.isArray(s))continue;c.beginPath();c.moveTo(s[0]*k,s[1]*k);if(s.length<4)c.lineTo(s[0]*k+.1,s[1]*k);for(let i=2;i<s.length;i+=2)c.lineTo(s[i]*k,s[i+1]*k);c.stroke()}};
 const noteData=d=>{try{const o=JSON.parse(d||'{}');return{ink:Array.isArray(o.ink)?o.ink:[],photo:/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(o.photo||'')?o.photo:''}}catch(e){return{ink:[],photo:''}}};
+
+// ── 달력. 날짜는 '2026-12-31' 글자로 다룬다
+const ymd=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`,dt=s=>{const [y,m,d]=s.split('-');return new Date(+y,m-1,+d)},plus=(s,n)=>{const d=dt(s);d.setDate(d.getDate()+n);return ymd(d)},today=()=>ymd(new Date);
+const WD='일월화수목금토',mdw=s=>{const d=dt(s);return`${d.getMonth()+1}월 ${d.getDate()}일 (${WD[d.getDay()]})`},isDay=s=>/^20\d\d-\d\d-\d\d$/.test(s||'');
+// "d1-1~50,m5-3" ↔ ['d1-1', … ]
+const unpack=s=>s.split(',').flatMap(x=>{const m=/^([a-z]\d+)-(\d+)(?:~(\d+))?$/.exec(x);if(!m)return[];const o=[];for(let i=+m[2];i<=Math.min(+(m[3]||m[2]),+m[2]+300);i++)o.push(m[1]+'-'+i);return o}).filter(q=>PQ[q]);
+const pack=L=>{const o=[];for(const q of L){const [b,n]=q.split('-'),l=o.at(-1);if(l&&l[0]===b&&+n===l[2]+1)l[2]++;else o.push([b,+n,+n])}return o.map(([b,x,y])=>`${b}-${x}${y>x?'~'+y:''}`).join(',')};
+// 달력 줄 [아이디, 날짜, 제목, 문제, 번호]. at은 넣은 때이고, 그 뒤에 푼 것만 이 날의 기록으로 센다
+const readWork=w=>(w||[]).map(([id,d,t,q,k])=>({id,d,t,q:unpack(q),k,at:parseInt(k)}));
+const since=(t,at)=>(t||[]).filter(x=>x.at>=at);
+const doneOf=(w,g)=>w.q.filter(q=>'ab'.includes(state(since(g[q],w.at))||'x')).length;
+// 한 달 그림. 줄 수를 늘 여섯으로 두어 단추 자리가 바뀌지 않는다. cell(날짜)는 {c,h,off,l}
+const month=(ym,cell)=>{const [y,m]=ym.split('-').map(Number),s=ymd(new Date(y,m-1,1-new Date(y,m-1,1).getDay())),T=today();
+ return`<div class="calh"><button class="btn" data-mv="-1" aria-label="지난달">◀</button><b>${y}년 ${m}월</b><button class="btn" data-mv="1" aria-label="다음 달">▶</button><button class="btn" data-mv="0">이번 달</button></div><div class="cal">${[...WD].map(w=>`<span class="wd">${w}</span>`).join('')}${Array.from({length:42},(_,i)=>{const d=plus(s,i),x=cell(d)||{};return`<button class="${x.c||''}${d.slice(0,7)===ym?'':' o'}${d===T?' t':''}" data-d8="${d}"${x.off?' disabled':''} aria-label="${mdw(d)}${d===T?' 오늘':''} ${x.l||'문제 없음'}"${x.on?' aria-current="true"':''}><b>${d.slice(8)==='01'?`${+d.slice(5,7)}/1`:+d.slice(8)}</b>${x.h||''}</button>`}).join('')}</div>`};
+const mvMonth=(ym,n)=>{if(!n)return today().slice(0,7);const [y,m]=ym.split('-').map(Number);return ymd(new Date(y,m-1+n,1)).slice(0,7)};
